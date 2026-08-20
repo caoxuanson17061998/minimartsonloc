@@ -1,0 +1,370 @@
+// Prisma Schema for Minimart Sonloc
+// Database: PostgreSQL (Neon)
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// --------------------------------------------------------
+// Enums
+// --------------------------------------------------------
+
+enum Role {
+  OWNER
+  STAFF
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  LOCKED
+}
+
+enum OrderStatus {
+  PENDING    // Chờ xác nhận
+  CONFIRMED  // Đã xác nhận
+  SHIPPING   // Đang giao
+  DELIVERED  // Đã giao
+  CANCELLED  // Đã hủy
+}
+
+enum PaymentMethod {
+  COD
+  SEPAY
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
+}
+
+enum ActorType {
+  OWNER
+  STAFF
+  CUSTOMER
+  SYSTEM
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum PromotionScope {
+  PRODUCT
+  CATEGORY
+  ORDER
+}
+
+enum InventoryChangeReason {
+  MANUAL
+  ORDER_CONFIRMED
+  ORDER_CANCELLED
+}
+
+// --------------------------------------------------------
+// Models
+// --------------------------------------------------------
+
+// 1. User
+model User {
+  id           String     @id @default(cuid())
+  email        String?    @unique
+  phone        String?
+  passwordHash String
+  name         String
+  role         Role       @default(STAFF)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  customer             Customer?
+  orderStatusHistories OrderStatusHistory[]
+  inventoryLogs        InventoryLog[]
+
+  @@index([role])
+  @@index([status])
+}
+
+// 2. Customer
+model Customer {
+  id              String   @id @default(cuid())
+  phoneNormalized String   @unique // Chuẩn hóa SĐT VN duy nhất
+  name            String
+  lastAddress     String?
+  userId          String?  @unique
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  orders Order[]
+
+  @@index([phoneNormalized])
+}
+
+// 3. Category
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  imageUrl  String?
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products         Product[]
+  promotionTargets PromotionTarget[]
+
+  @@index([sortOrder])
+  @@index([isVisible])
+}
+
+// 4. Product
+model Product {
+  id                    String   @id @default(cuid())
+  name                  String
+  nameNormalized        String   // Hạ thường, bỏ dấu tiếng Việt để tìm kiếm
+  slug                  String   @unique
+  categoryId            String
+  description           String?  @db.Text
+  specs                 String?  @db.Text // Thông số kỹ thuật (dạng văn bản hoặc JSON)
+  isVisible             Boolean  @default(true)
+  variantAttributeName  String?  // Tên thuộc tính: "Dung tích", "Kích thước", null nếu ko có biến thể
+  minPrice              Int      @default(0) // Giá thấp nhất trong các biến thể (Int VNĐ)
+  totalStock            Int      @default(0) // Tổng tồn kho các biến thể
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  category         Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images           ProductImage[]
+  variants         ProductVariant[]
+  promotionTargets PromotionTarget[]
+
+  @@index([categoryId, isVisible, totalStock, minPrice])
+  @@index([nameNormalized])
+  @@index([slug])
+  @@index([isVisible])
+}
+
+// 5. ProductImage
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  url       String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, sortOrder])
+}
+
+// 6. ProductVariant
+model ProductVariant {
+  id          String   @id @default(cuid())
+  productId   String
+  optionValue String?  // Giá trị biến thể: "500ml", "24cm", null nếu là biến thể mặc định
+  price       Int      // Giá gốc (VNĐ)
+  salePrice   Int?     // Giá khuyến mãi riêng nếu có (VNĐ)
+  stockQty    Int      @default(0)
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product       Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  inventoryLogs InventoryLog[]
+  orderItems    OrderItem[]
+
+  @@index([productId])
+  @@index([stockQty])
+}
+
+// 7. Banner
+model Banner {
+  id        String    @id @default(cuid())
+  imageUrl  String
+  title     String?
+  linkUrl   String?
+  sortOrder Int       @default(0)
+  startAt   DateTime?
+  endAt     DateTime?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+// 8. Order
+model Order {
+  id              String        @id @default(cuid())
+  code            String        @unique // SLyymmdd-xxx
+  customerId      String
+  recipientName   String
+  phone           String
+  phoneNormalized String
+  address         String
+  note            String?       @db.Text
+  subtotal        Int           // Tiền hàng (VNĐ)
+  shippingFee     Int           @default(0) // Phí ship (VNĐ)
+  discountAmount  Int           @default(0) // Tiền giảm giá (VNĐ)
+  total           Int           // Tổng thanh toán (VNĐ)
+  paymentMethod   PaymentMethod @default(COD)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  status          OrderStatus   @default(PENDING)
+  couponCode      String?
+  cancelReason    String?       @db.Text
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  customer            Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items               OrderItem[]
+  statusHistories     OrderStatusHistory[]
+  paymentTransactions PaymentTransaction[]
+  inventoryLogs       InventoryLog[]
+
+  @@index([status, createdAt])
+  @@index([code])
+  @@index([phoneNormalized])
+  @@index([customerId])
+  @@index([createdAt])
+}
+
+// 9. OrderItem (Snapshot bất biến)
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  variantId    String? // Tham chiếu mềm (nullable khi biến thể bị xóa)
+  productName  String
+  variantLabel String?
+  imageUrl     String?
+  unitPrice    Int     // Đơn giá tại thời điểm mua (VNĐ)
+  quantity     Int
+  lineTotal    Int     // Thành tiền = unitPrice * quantity (VNĐ)
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([variantId])
+}
+
+// 10. OrderStatusHistory
+model OrderStatusHistory {
+  id          String       @id @default(cuid())
+  orderId     String
+  fromStatus  OrderStatus?
+  toStatus    OrderStatus
+  actorUserId String?
+  actorType   ActorType    @default(SYSTEM)
+  note        String?      @db.Text
+  createdAt   DateTime     @default(now())
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actorUser User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+// 11. PaymentTransaction (Đối soát thanh toán SePay)
+model PaymentTransaction {
+  id            String   @id @default(cuid())
+  orderId       String
+  provider      String   @default("SEPAY")
+  providerRefId String   @unique // Mã giao dịch SePay (chống duplicate webhook)
+  amount        Int      // Số tiền chuyển thực tế (VNĐ)
+  status        String   // SUCCESS, FAILED, MISMATCH
+  rawPayload    String?  @db.Text // JSON raw payload từ SePay
+  createdAt     DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([providerRefId])
+}
+
+// 12. Promotion
+model Promotion {
+  id             String         @id @default(cuid())
+  name           String
+  discountType   DiscountType   @default(PERCENT)
+  discountValue  Int            // Giá trị giảm (% hoặc số tiền VNĐ)
+  scope          PromotionScope @default(ORDER)
+  couponCode     String?        @unique // Mã voucher (null nếu áp dụng tự động)
+  minOrderValue  Int?           // Giá trị đơn hàng tối thiểu
+  maxUses        Int?           // Số lượt dùng tối đa
+  usedCount      Int            @default(0) // Số lượt đã dùng
+  startAt        DateTime
+  endAt          DateTime
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  targets PromotionTarget[]
+
+  @@index([couponCode])
+  @@index([isActive, startAt, endAt])
+}
+
+// 13. PromotionTarget
+model PromotionTarget {
+  id          String  @id @default(cuid())
+  promotionId String
+  productId   String?
+  categoryId  String?
+
+  promotion Promotion @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  product   Product?  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category  Category? @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([promotionId])
+  @@index([productId])
+  @@index([categoryId])
+}
+
+// 14. InventoryLog
+model InventoryLog {
+  id          String                @id @default(cuid())
+  variantId   String
+  beforeQty   Int
+  changeQty   Int                   // Số lượng thay đổi (+ hoặc -)
+  afterQty    Int
+  reason      InventoryChangeReason
+  orderId     String?
+  actorUserId String?
+  createdAt   DateTime              @default(now())
+
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  order     Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  actorUser User?          @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([variantId, createdAt])
+  @@index([orderId])
+}
+
+// 15. StoreSettings (Bảng 1 dòng duy nhất)
+model StoreSettings {
+  id                    Int      @id @default(1)
+  storeName             String   @default("Minimart Sonloc")
+  logoUrl               String?
+  phone                 String   @default("0912345678")
+  address               String   @default("123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh")
+  openingHours          String   @default("8:00 - 21:30 hàng ngày")
+  shippingFee           Int      @default(30000) // 30.000đ
+  freeShippingThreshold Int      @default(500000) // 500.000đ
+  lowStockThreshold     Int      @default(5)
+  codEnabled            Boolean  @default(true)
+  sepayEnabled          Boolean  @default(true)
+  shippingPolicy        String?  @db.Text
+  returnPolicy          String?  @db.Text
+  updatedAt             DateTime @updatedAt
+}

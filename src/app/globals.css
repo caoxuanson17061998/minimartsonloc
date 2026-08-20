@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* --- shadcn/ui base --- */
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #ea580c;
+    --accent-foreground: #ffffff;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #1d4ed8;
+    --radius: 0.5rem;
+
+    /* --- Bổ sung riêng của Sonloc --- */
+    --primary-hover: #1e40af;
+    --primary-surface: #eff6ff;
+    --accent-surface: #fff7ed;
+    --placeholder: #94a3b8;
+
+    --success: #16a34a;
+    --success-surface: #f0fdf4;
+    --warning: #d97706;
+    --warning-surface: #fffbeb;
+    --destructive-surface: #fef2f2;
+    --info: #0284c7;
+    --info-surface: #f0f9ff;
+
+    /* Trạng thái đơn hàng — dùng thống nhất Storefront + Admin */
+    --status-pending: #d97706;
+    --status-pending-surface: #fffbeb;
+    --status-confirmed: #2563eb;
+    --status-confirmed-surface: #eff6ff;
+    --status-shipping: #7c3aed;
+    --status-shipping-surface: #f5f3ff;
+    --status-delivered: #16a34a;
+    --status-delivered-surface: #f0fdf4;
+    --status-cancelled: #64748b;
+    --status-cancelled-surface: #f1f5f9;
+
+    /* Chữ & bóng */
+    --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 2px 8px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --shadow-top: 0 -2px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Support tabular figures for financial/number columns */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hệ thống quản trị cửa hàng - Đăng nhập</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF'
+                        },
+                        accent: '#EA580C',
+                        bg: '#F8FAFC',
+                        surface: '#FFFFFF',
+                        text: {
+                            DEFAULT: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8'
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: {
+                            DEFAULT: '#16A34A',
+                            bg: '#F0FDF4'
+                        },
+                        warning: {
+                            DEFAULT: '#D97706',
+                            bg: '#FFFBEB'
+                        },
+                        danger: {
+                            DEFAULT: '#DC2626',
+                            bg: '#FEF2F2'
+                        },
+                        info: {
+                            DEFAULT: '#0284C7',
+                            bg: '#F0F9FF'
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "8px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro", "sans-serif"],
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Be Vietnam Pro", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-bg min-h-screen flex items-center justify-center p-4 md:p-8">
+<!-- Suppress TopAppBar and Footer as this is a transactional Login screen -->
+<main class="w-full max-w-md">
+<!-- Login Card -->
+<div class="bg-surface rounded-lg border border-border shadow-sm p-8 md:p-10 w-full">
+<!-- Header Section -->
+<div class="flex flex-col items-center mb-8">
+<!-- Logo Container -->
+<div class="w-32 h-32 mb-6 rounded-full overflow-hidden flex items-center justify-center bg-white border border-border/50 shadow-sm">
+<img alt="Minimart Sonloc Logo" class="w-full h-full object-contain p-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSkevRU1heRqZnvvcilA7sXtuuKJgb8nfMwCF0rEqvQI7_MClgz38O8KIWwjGzsoEjoixY6w5cUs2C-ZCCAXyapGqMVSzhGRkSFVy7vbK8rJZzOpmMWsSpPBdqSyC__VYjalFiUUeuf1fD6rw0-kdosDpQXlE1M_vWxQ0Jnc_0E9Cnk0nguJd5kEu6bnIzHBQ_GNHlvM0C6lvYv13cwycleZjOAYqJAe4AGY3QBU-L9oLTirkgQFzA"/>
+</div>
+<!-- Subtitle -->
+<h1 class="font-headline text-[24px] leading-[32px] font-bold text-primary text-center">
+                    Hệ thống quản trị cửa hàng
+                </h1>
+</div>
+<!-- Login Form -->
+<form class="space-y-6" onsubmit="event.preventDefault(); alert('Login submitted!');">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block font-body text-[14px] leading-[22px] font-medium text-text" for="email">
+                        Email đăng nhập
+                    </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-border rounded-DEFAULT bg-white text-text placeholder-text-placeholder focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-[16px] transition-colors" id="email" name="email" placeholder="admin@sonloc.vn" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<label class="block font-body text-[14px] leading-[22px] font-medium text-text" for="password">
+                        Mật khẩu
+                    </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 border border-border rounded-DEFAULT bg-white text-text placeholder-text-placeholder focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-[16px] transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text transition-colors" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-[44px] bg-primary hover:bg-primary-hover active:scale-95 transition-all duration-200 text-white font-body text-[16px] leading-[24px] font-semibold rounded-DEFAULT flex items-center justify-center shadow-sm" type="submit">
+                    Đăng nhập
+                </button>
+</form>
+<!-- Footer Section -->
+<div class="mt-8 text-center border-t border-border/50 pt-6">
+<p class="font-body text-[14px] leading-[22px] text-text-secondary">
+                    Quên mật khẩu hoặc cần hỗ trợ?<br/>Vui lòng liên hệ Chủ cửa hàng
+                </p>
+</div>
+</div>
+</main>
+<script>
+        // Simple password toggle logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            togglePassword.addEventListener('click', function () {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'password') {
+                    eyeIcon.textContent = 'visibility_off';
+                } else {
+                    eyeIcon.textContent = 'visibility';
+                }
+            });
+        });
+    </script>
+</body></html>

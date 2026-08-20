@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimart Sonloc</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF',
+                        },
+                        accent: '#EA580C',
+                        surface: {
+                            bg: '#F8FAFC',
+                            card: '#FFFFFF',
+                        },
+                        text: {
+                            main: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8',
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: { text: '#16A34A', bg: '#F0FDF4' },
+                        warning: { text: '#D97706', bg: '#FFFBEB' },
+                        danger: { text: '#DC2626', bg: '#FEF2F2' },
+                        info: { text: '#0284C7', bg: '#F0F9FF' }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "8px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Be Vietnam Pro", "sans-serif"],
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"],
+                        label: ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    fontSize: {
+                        'page-title': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+                        'page-title-sm': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+                        'section-title': ['28px', { lineHeight: '36px', fontWeight: '600' }],
+                        'section-title-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'body': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+                        'secondary': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+                        'caption': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+                        'btn': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-20 md:pb-0">
+<!-- Mobile Header (TopNavBar) -->
+<header class="bg-[#FFFFFF] text-[#1D4ED8] font-body text-[16px] leading-[26px] max-w-[1280px] mx-auto px-4 md:px-8 flex justify-between items-center h-16 border-b border-[#E2E8F0] sticky top-0 z-50">
+<button class="md:hidden p-2 -ml-2 text-text-main hover:bg-muted rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#1D4ED8] font-semibold border-b-2 border-[#1D4ED8] pb-1" href="#">Trang chủ</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 cursor-pointer active:scale-95 px-2 py-1 rounded" href="#">Sản phẩm</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 cursor-pointer active:scale-95 px-2 py-1 rounded" href="#">Khuyến mãi</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 cursor-pointer active:scale-95 px-2 py-1 rounded" href="#">Tin tức</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 cursor-pointer active:scale-95 px-2 py-1 rounded" href="#">Liên hệ</a>
+</nav>
+<a class="flex items-center justify-center md:hidden" href="#">
+<img alt="Minimart Sonloc Logo" class="h-8 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvkN7-6n1gKiWEdIXKm-IJtMgOCLdi1zNX5QocqaFPNedW0DOzEdbULn8ICtwOk7O8YH8xzdUm0sLFl92oMWqyUQYChFK1bOo7Tn-tGIabDBwLq3oOzIlqOxY-LRMS33xC9n-LQzcVOzy8O86Li37v3ImRYE6s5wp8UwXJ_cmQ76xf5CfPUqMLa78Gvqgt-jEUd4dPMgvS4Ioo2tXSRPTg629aTFNx-qq5hlz_6Akq4I5dr5qMrosnfNnk"/>
+</a>
+<a class="hidden md:flex items-center text-[24px] font-bold text-[#1D4ED8]" href="#">
+<img alt="Minimart Sonloc Logo" class="h-10 mr-2 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvkN7-6n1gKiWEdIXKm-IJtMgOCLdi1zNX5QocqaFPNedW0DOzEdbULn8ICtwOk7O8YH8xzdUm0sLFl92oMWqyUQYChFK1bOo7Tn-tGIabDBwLq3oOzIlqOxY-LRMS33xC9n-LQzcVOzy8O86Li37v3ImRYE6s5wp8UwXJ_cmQ76xf5CfPUqMLa78Gvqgt-jEUd4dPMgvS4Ioo2tXSRPTg629aTFNx-qq5hlz_6Akq4I5dr5qMrosnfNnk"/>
+             Minimart Sonloc
+        </a>
+<div class="flex items-center gap-1 md:gap-4">
+<button class="p-2 text-text-main hover:bg-muted rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="relative hidden md:block">
+<button class="p-2 text-text-main hover:bg-muted rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+<button class="p-2 text-text-main hover:bg-muted rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center relative transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-1 bg-danger-bg text-danger-text text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-surface-card">3</span>
+</button>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto">
+<!-- Hero Banner -->
+<section class="w-full relative bg-white">
+<img alt="Banner Khuyến Mãi" class="w-full h-auto object-cover aspect-video md:aspect-[21/9]" src="https://lh3.googleusercontent.com/aida/AP1WRLtk6pxU2VRe8M792WqsEDL2uAS-woCtDBS87f7cQTLirU1c9OafH2sRXvUsNRs1cKRXcluhCw4HfUzD4gwgz0bcGi5-Br2QqGGEUzsRE2zsSstgTiejeeKlIkpAbtXmyE6yeNxaDWEPes9vYS8XaM1n5hVu-G1usknocOhjLhp4jZFMNu5bfhjLcydreMmArd3JKqR2YwmZGX7CRFg_Br06N81db67HasIqEbC4y1Bk9OaqpmfldPl4YhE"/>
+</section>
+<div class="px-4 md:px-8 py-6 space-y-8">
+<!-- Danh mục -->
+<section>
+<h2 class="text-section-title-sm md:text-section-title text-text-main mb-4">Danh mục</h2>
+<div class="grid grid-cols-4 md:grid-cols-8 gap-4">
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">cooking</span>
+</div>
+<span class="text-caption text-center text-text-main">Nồi chảo</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">electrical_services</span>
+</div>
+<span class="text-caption text-center text-text-main">Đồ điện</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">recycling</span>
+</div>
+<span class="text-caption text-center text-text-main">Đồ nhựa</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+</div>
+<span class="text-caption text-center text-text-main">Hóa phẩm</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">mop</span>
+</div>
+<span class="text-caption text-center text-text-main">Vệ sinh</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">bathtub</span>
+</div>
+<span class="text-caption text-center text-text-main">Phòng tắm</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<span class="text-caption text-center text-text-main">Tiện ích</span>
+</a>
+<a class="flex flex-col items-center gap-2 group" href="#">
+<div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary-surface text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">more_horiz</span>
+</div>
+<span class="text-caption text-center text-text-main">Khác</span>
+</a>
+</div>
+</section>
+<!-- Sản phẩm nổi bật -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-section-title-sm md:text-section-title text-text-main">Sản phẩm nổi bật</h2>
+<a class="text-primary text-secondary hover:underline font-medium" href="#">Xem thêm</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Product Card 1 -->
+<div class="bg-surface-card rounded-lg border border-border overflow-hidden flex flex-col relative group">
+<div class="absolute top-2 left-2 bg-danger-bg text-danger-text text-caption px-2 py-0.5 rounded-full font-bold z-10 border border-danger-text/20">-20%</div>
+<div class="aspect-square relative overflow-hidden bg-white flex items-center justify-center p-2">
+<img alt="Chảo chống dính sâu lòng cao cấp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/AP1WRLsY2HlWf8YodJiwrjmJfbRbT7DdeO8-ZW2s_X08SDCzc-a8bueGMsCj3nEjOPEaYczpoVhqoqKbLK5sEKuutpuBzM4n5GbcpIjLr3FhEn2aeOuiJOHSdtV4wggp17Tt02wdhHHJzG5SlSgHKct93CQ76Ra4tgFy5codWRNo8NgoTq4mMWVjlAzldm4fPyhxLj0LnlRVZ-aYriY8fh2Ic-NPR7IYj42z8E2vGFQ5lE4qoBPFPAzsFVPhSFY"/>
+</div>
+<div class="p-3 flex flex-col flex-grow">
+<h3 class="text-secondary text-text-main line-clamp-2 mb-2 font-medium flex-grow">Chảo chống dính sâu lòng cao cấp Vân Đá 28cm</h3>
+<div class="mt-auto">
+<div class="text-[16px] font-bold text-accent leading-tight">450.000 ₫</div>
+<div class="text-caption text-text-placeholder line-through">560.000 ₫</div>
+</div>
+</div>
+<button class="w-full bg-primary text-white text-btn py-2 flex items-center justify-center gap-2 hover:bg-primary-hover transition-colors min-h-[44px]">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Mua ngay
+                        </button>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-card rounded-lg border border-border overflow-hidden flex flex-col relative group">
+<div class="absolute top-2 left-2 bg-danger-bg text-danger-text text-caption px-2 py-0.5 rounded-full font-bold z-10 border border-danger-text/20">-15%</div>
+<div class="aspect-square relative overflow-hidden bg-white flex items-center justify-center p-2">
+<img alt="Nồi chiên không dầu hiện đại" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/AP1WRLugsuTorDqFa7-wfNUFx3NqLYD_R7w4sSsXBRPPjnRISXLm82Ec5Zw_qbFW4d06uliNOVNKEmqb-2CK-7QP7vCYqzTWYyYjTATqI-q82gDjCI44jYrZ5GJrbgtIg3hnBzIEx3oX_KWALTUJP8HTj_H84XiyZaB71WdcLwgKnr1_-POCdYQxOgKj7HNp_QVB_ASMJHQNAvUhi6qlmke0z0VRrZC0koIkNCYQ8Zp0CS1Xi1D7MJ6WARPcTg"/>
+</div>
+<div class="p-3 flex flex-col flex-grow">
+<h3 class="text-secondary text-text-main line-clamp-2 mb-2 font-medium flex-grow">Nồi chiên không dầu điện tử thông minh 6.5L</h3>
+<div class="mt-auto">
+<div class="text-[16px] font-bold text-accent leading-tight">1.250.000 ₫</div>
+<div class="text-caption text-text-placeholder line-through">1.470.000 ₫</div>
+</div>
+</div>
+<button class="w-full bg-primary text-white text-btn py-2 flex items-center justify-center gap-2 hover:bg-primary-hover transition-colors min-h-[44px]">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Mua ngay
+                        </button>
+</div>
+</div>
+</section>
+<button class="w-full bg-white border border-primary text-primary text-btn py-3 rounded-DEFAULT hover:bg-primary-surface transition-colors min-h-[44px] flex items-center justify-center font-semibold">
+                Xem tất cả 200+ sản phẩm đồ gia dụng
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#FFFFFF] text-[#1D4ED8] font-body text-[14px] leading-[22px] text-[#64748B] border-t border-[#E2E8F0] max-w-[1280px] mx-auto px-4 md:px-8 py-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-6 mb-16 md:mb-0">
+<div class="flex flex-col items-center md:items-start text-center md:text-left gap-2">
+<span class="text-[20px] font-semibold text-[#0F172A] mb-1">Minimart Sonloc</span>
+<div class="flex items-center gap-2 text-text-main font-medium">
+<span class="material-symbols-outlined text-primary text-[20px]">call</span>
+<span class="text-[16px]">Hotline: 0912.345.678</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Mở cửa: 8:00 - 21:30</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>123 Đường ABC, Quận XYZ, TP.HCM</span>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-2">
+<div class="flex gap-4 mb-2">
+<a class="text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer" href="#">Về chúng tôi</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer" href="#">Chính sách bảo mật</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer" href="#">Điều khoản dịch vụ</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer" href="#">Hướng dẫn mua hàng</a>
+</div>
+<span class="text-caption">© 2024 Minimart Sonloc. Bảo lưu mọi quyền.</span>
+</div>
+</footer>
+<!-- Mobile Bottom Navigation Shell Placeholder (Not explicit in prompt but good practice for mobile commerce) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-border flex justify-around items-center h-16 z-50 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-medium mt-1">Trang chủ</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-[10px] font-medium mt-1">Danh mục</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium mt-1">Khuyến mãi</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium mt-1">Tài khoản</span>
+</a>
+</nav>
+</body></html>

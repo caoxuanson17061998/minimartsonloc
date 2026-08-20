@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimart Sơn Lộc - Thanh toán</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                DEFAULT: '#1D4ED8',
+                hover: '#1E40AF',
+                surface: '#EFF6FF'
+              },
+              accent: '#EA580C',
+              background: '#F8FAFC',
+              surface: '#FFFFFF',
+              text: {
+                DEFAULT: '#0F172A',
+                secondary: '#64748B',
+                placeholder: '#94A3B8'
+              },
+              border: '#E2E8F0',
+              muted: '#F1F5F9',
+              success: {
+                DEFAULT: '#16A34A',
+                bg: '#F0FDF4'
+              },
+              warning: {
+                DEFAULT: '#D97706',
+                bg: '#FFFBEB'
+              },
+              danger: {
+                DEFAULT: '#DC2626',
+                bg: '#FEF2F2'
+              },
+              info: {
+                DEFAULT: '#0284C7',
+                bg: '#F0F9FF'
+              }
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px",
+              "btn": "8px",
+              "card": "12px"
+            },
+            fontFamily: {
+              headline: ["Be Vietnam Pro", "sans-serif"],
+              display: ["Be Vietnam Pro", "sans-serif"],
+              body: ["Be Vietnam Pro", "sans-serif"],
+              label: ["Be Vietnam Pro", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pt-[72px]">
+<!-- Shared Header (Predicted Navigation Component Placeholder) -->
+<!-- Note: TopNavBar component from JSON will be injected or represented structurally here -->
+<header class="fixed top-0 w-full z-50 bg-[#FFFFFF] border-b border-[#E2E8F0] shadow-sm">
+<div class="max-w-[1280px] mx-auto px-4 md:px-8 flex items-center justify-between h-[72px]">
+<div class="text-[24px] font-[700] text-[#1D4ED8]">Minimart Sonloc</div>
+<nav class="hidden md:flex gap-6 font-body text-[16px] leading-[26px]">
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] px-3 py-1 rounded transition-colors duration-200" href="#">Sản phẩm</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] px-3 py-1 rounded transition-colors duration-200" href="#">Khuyến mãi</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] px-3 py-1 rounded transition-colors duration-200" href="#">Tin tức</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] px-3 py-1 rounded transition-colors duration-200" href="#">Liên hệ</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="text-[#1D4ED8] hover:bg-[#EFF6FF] p-2 rounded-full transition-colors duration-200 flex items-center" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-[1280px] mx-auto w-full px-4 md:px-8 py-8">
+<div class="mb-8">
+<h1 class="text-[24px] md:text-[32px] font-bold text-text mb-2">Thanh toán</h1>
+<p class="text-[16px] text-text-secondary">Vui lòng điền thông tin bên dưới để hoàn tất đơn hàng của bạn.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Shipping & Payment Info -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Shipping Info Card -->
+<div class="bg-surface rounded-card border border-border p-6 shadow-sm">
+<h2 class="text-[20px] font-semibold text-text mb-6 flex items-center gap-2 border-b border-border pb-4">
+<span class="material-symbols-outlined text-primary" data-weight="fill">local_shipping</span>
+                        Thông tin giao hàng
+                    </h2>
+<form class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-[14px] font-medium text-text mb-1" for="fullname">Họ và tên <span class="text-danger">*</span></label>
+<input class="w-full rounded-btn border-border focus:border-primary focus:ring focus:ring-primary/20 text-[16px] p-3" id="fullname" placeholder="Nhập họ tên người nhận" required="" type="text"/>
+</div>
+<div>
+<label class="block text-[14px] font-medium text-text mb-1" for="phone">Số điện thoại <span class="text-danger">*</span></label>
+<input class="w-full rounded-btn border-border focus:border-primary focus:ring focus:ring-primary/20 text-[16px] p-3" id="phone" placeholder="Ví dụ: 0912345678" required="" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-medium text-text mb-1" for="address">Địa chỉ chi tiết <span class="text-danger">*</span></label>
+<textarea class="w-full rounded-btn border-border focus:border-primary focus:ring focus:ring-primary/20 text-[16px] p-3 resize-none" id="address" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố" required="" rows="3"></textarea>
+</div>
+<div>
+<label class="block text-[14px] font-medium text-text mb-1" for="notes">Ghi chú đơn hàng</label>
+<textarea class="w-full rounded-btn border-border focus:border-primary focus:ring focus:ring-primary/20 text-[16px] p-3 resize-none" id="notes" placeholder="Ghi chú thêm về thời gian giao hàng, hướng dẫn chỉ đường... (Tùy chọn)" rows="2"></textarea>
+</div>
+</form>
+</div>
+<!-- Payment Methods Card -->
+<div class="bg-surface rounded-card border border-border p-6 shadow-sm">
+<h2 class="text-[20px] font-semibold text-text mb-6 flex items-center gap-2 border-b border-border pb-4">
+<span class="material-symbols-outlined text-primary" data-weight="fill">payment</span>
+                        Phương thức thanh toán
+                    </h2>
+<div class="space-y-4">
+<!-- COD Option -->
+<label class="flex items-start gap-4 p-4 border border-border rounded-lg cursor-pointer hover:border-primary hover:bg-primary-surface transition-colors">
+<div class="flex items-center h-6">
+<input checked="" class="text-primary focus:ring-primary/20 h-5 w-5" name="payment_method" type="radio" value="cod"/>
+</div>
+<div class="flex-grow">
+<span class="block text-[16px] font-medium text-text mb-1">Thanh toán khi nhận hàng (COD)</span>
+<span class="block text-[14px] text-text-secondary">Bạn sẽ thanh toán bằng tiền mặt khi shipper giao hàng tới.</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary" data-icon="payments">payments</span>
+</label>
+<!-- VietQR Option -->
+<label class="flex items-start gap-4 p-4 border border-border rounded-lg cursor-pointer hover:border-primary hover:bg-primary-surface transition-colors">
+<div class="flex items-center h-6">
+<input class="text-primary focus:ring-primary/20 h-5 w-5" name="payment_method" type="radio" value="bank_transfer"/>
+</div>
+<div class="flex-grow">
+<span class="block text-[16px] font-medium text-text mb-1">Chuyển khoản VietQR qua SePay</span>
+<span class="block text-[14px] text-text-secondary">Quét mã QR để thanh toán nhanh chóng, an toàn.</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="qr_code_scanner">qr_code_scanner</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-5">
+<div class="bg-surface rounded-card border border-border shadow-sm sticky top-[100px]">
+<div class="p-6 border-b border-border">
+<h2 class="text-[20px] font-semibold text-text mb-4">Tóm tắt đơn hàng</h2>
+<!-- Cart Items -->
+<div class="space-y-4 max-h-[300px] overflow-y-auto pr-2">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<img class="w-16 h-16 object-cover rounded-lg border border-border" data-alt="A small thumbnail image of a fresh, bright red apple in a modern, clean grocery store setting. High-key lighting, bright white background, crisp details, fresh produce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRM107yzrX5UpuuMeOiWTK_BeuONbtjZv4j4iYsz1-4omyqHzYY4EOfDbcHg8G4xGoulAKWKF0nLUfqA359O_reSHxD7V-Db-dWDpgNm424SfB2zn8422zwLuXnlAqg0oenmbAzGWMVvyWkNALtWPzAhCEgZ47ZSf9xkUE5YjE4uPyyyEd3bCEGIH_u3EjbJIurMHEE3UMVOQ2cnytjZBPUEGA7OaPdWkRsgzls8LSPh2AS3D-sy4ItyKTRYsqs1_YJDk9Xm94z8"/>
+<div class="flex-grow flex flex-col justify-between">
+<h3 class="text-[14px] font-medium text-text line-clamp-2">Táo Fuji nhập khẩu loại 1 - Ngon ngọt giòn</h3>
+<div class="flex justify-between items-center mt-1">
+<span class="text-[12px] text-text-secondary">SL: 2</span>
+<span class="text-[14px] font-semibold text-text">300.000đ</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<img class="w-16 h-16 object-cover rounded-lg border border-border" data-alt="A small thumbnail image of a bottle of premium extra virgin olive oil against a clean white background. Modern grocery store aesthetic, bright lighting, crisp label details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhIHSav15dnhyuel4G71NNxXffN4GxHYS_jG9xNwMe003Zr69jSvqQFa6C0M5iA0K1UPBkYxqmeDV6lwUY_VRndlQSXa7gj0GfwmRWLgMfHQuVD2dwcceTlXDXzwChhdQZhPH3-cFtJMA-kflptkJt_O1xWNtRv8wSVYahd6YIxpLnr8MTXa20ZeQsTAn_wOKOPOSEWGpV2GM79FK9vmwMWkOBgzhlIje1gmROJMcfRj4uenMyK7rJqc0HqgqKgryR4oeuJsg43iA"/>
+<div class="flex-grow flex flex-col justify-between">
+<h3 class="text-[14px] font-medium text-text line-clamp-2">Dầu Oliu Extra Virgin nguyên chất 500ml</h3>
+<div class="flex justify-between items-center mt-1">
+<span class="text-[12px] text-text-secondary">SL: 1</span>
+<span class="text-[14px] font-semibold text-text">450.000đ</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4">
+<img class="w-16 h-16 object-cover rounded-lg border border-border" data-alt="A small thumbnail image of a box of organic oat milk against a clean white background. Modern grocery store aesthetic, bright lighting, crisp packaging details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDODjF1w9Mf2jzjtGUWzfnHXbuDGTSOVuQ10hpmgbfZFZ2s2SWLLuZAHeCMFXwQGLefDj1JgSFetNJ4X-X8k0d9u5SpfH774cUvdmIDKgSZ_gEkr3InYFYidjIrAfFrm3J1hVTm1sqK0_duKBvpYHwOOubLslbd2qrinN9N-Quce5oZk6zL4pAWFmCR1EofK11ASj38c9yNP-ZwuBSqgmpY70bSbgX5pwrOo4aHilyPQWQhd6xV8sU-91EmORn0haTXU_CasiLOLQI"/>
+<div class="flex-grow flex flex-col justify-between">
+<h3 class="text-[14px] font-medium text-text line-clamp-2">Sữa Yến Mạch Hữu Cơ TH True Oat 1L</h3>
+<div class="flex justify-between items-center mt-1">
+<span class="text-[12px] text-text-secondary">SL: 5</span>
+<span class="text-[14px] font-semibold text-text">500.000đ</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-b border-border bg-muted/30">
+<div class="flex gap-2">
+<input class="flex-grow rounded-btn border-border focus:border-primary focus:ring focus:ring-primary/20 text-[14px] px-3 py-2" placeholder="Nhập mã giảm giá (nếu có)" type="text"/>
+<button class="bg-muted text-text hover:bg-border px-4 py-2 rounded-btn text-[14px] font-medium transition-colors whitespace-nowrap">Áp dụng</button>
+</div>
+</div>
+<div class="p-6 space-y-3 border-b border-border">
+<div class="flex justify-between text-[14px] text-text-secondary">
+<span>Tạm tính</span>
+<span class="font-medium text-text">1.250.000đ</span>
+</div>
+<div class="flex justify-between text-[14px] text-success">
+<span>Giảm giá</span>
+<span class="font-medium">-20.000đ</span>
+</div>
+<div class="flex justify-between text-[14px] text-text-secondary">
+<span>Phí vận chuyển</span>
+<span class="font-medium text-text">Miễn phí</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-end mb-6">
+<span class="text-[16px] font-medium text-text">Tổng thanh toán</span>
+<span class="text-[24px] font-bold text-primary">1.230.000đ</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-hover text-surface text-[16px] font-semibold py-4 rounded-btn transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+                            Đặt hàng ngay
+                        </button>
+<p class="text-center text-[12px] text-text-secondary mt-3 mt-4 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span>
+                             Thanh toán an toàn &amp; bảo mật
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Shared Footer -->
+<footer class="w-full mt-auto bg-[#FFFFFF] border-t border-[#E2E8F0]">
+<div class="max-w-[1280px] mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="text-[20px] font-[700] text-[#1D4ED8] mb-4">Minimart Sonloc</div>
+<p class="font-body text-[14px] leading-[22px] text-[#64748B]">© 2024 Minimart Sonloc. Bản quyền thuộc về Sonloc Group.</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline transition-all cursor-pointer" href="#">Chính sách bảo mật</a>
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline transition-all cursor-pointer" href="#">Điều khoản dịch vụ</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline transition-all cursor-pointer" href="#">Chính sách đổi trả</a>
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline transition-all cursor-pointer" href="#">Hướng dẫn mua hàng</a>
+</div>
+</div>
+</footer>
+</body></html>

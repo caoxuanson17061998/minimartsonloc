@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thêm sản phẩm mới - Minimart Sơn Lộc</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF',
+                        },
+                        accent: '#EA580C',
+                        surface: '#FFFFFF',
+                        background: '#F8FAFC',
+                        text: {
+                            main: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8',
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: {
+                            DEFAULT: '#16A34A',
+                            surface: '#F0FDF4',
+                        },
+                        warning: {
+                            DEFAULT: '#D97706',
+                            surface: '#FFFBEB',
+                        },
+                        danger: {
+                            DEFAULT: '#DC2626',
+                            surface: '#FEF2F2',
+                        },
+                        info: {
+                            DEFAULT: '#0284C7',
+                            surface: '#F0F9FF',
+                        }
+                    },
+                    fontFamily: {
+                        headline: ["Be Vietnam Pro", "sans-serif"],
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"],
+                        label: ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        button: '8px',
+                        input: '8px',
+                        card: '12px',
+                        modal: '16px',
+                        full: '9999px'
+                    },
+                    spacing: {
+                        'page-mobile': '16px',
+                        'page-desktop': '32px'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom Scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #1D4ED8;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #1D4ED8;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-text-main h-screen flex overflow-hidden">
+<!-- SideNavBar (Predicted Component) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface flex flex-col py-6 px-4 border-r border-border z-20 transition-transform duration-300 md:translate-x-0 -translate-x-full">
+<!-- Brand / Header -->
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-surface rounded-lg flex items-center justify-center text-primary font-headline font-bold text-xl shrink-0">
+                M
+            </div>
+<div>
+<h1 class="text-xl font-headline font-bold text-primary truncate">Minimart Sơn Lộc</h1>
+<p class="text-xs text-text-secondary">Chủ cửa hàng (OWNER)</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">shopping_cart</span>
+<span>Đơn hàng</span>
+</a>
+<!-- Active Tab: Sản phẩm -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-surface text-primary font-semibold border-r-4 border-primary font-body text-base leading-relaxed opacity-90 scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">category</span>
+<span>Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">layers</span>
+<span>Tồn kho</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">group</span>
+<span>Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">sell</span>
+<span>Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">bar_chart</span>
+<span>Báo cáo</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors">settings</span>
+<span>Cài đặt</span>
+</a>
+</nav>
+<!-- Footer Tab -->
+<div class="mt-auto pt-4 border-t border-border">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted hover:text-danger transition-colors font-body text-base leading-relaxed group" href="#">
+<span class="material-symbols-outlined group-hover:text-danger transition-colors">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-0 md:ml-[260px] w-full md:w-[calc(100%-260px)] min-h-screen">
+<!-- TopNavBar (Predicted Component) -->
+<header class="bg-surface docked full-width top-0 border-b border-border flex justify-between items-center h-16 px-4 md:px-8 sticky z-10">
+<!-- Mobile Menu Button (Hidden on Desktop) -->
+<button class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Navigation Links (Left) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-text-secondary hover:text-primary transition-all font-body text-sm cursor-pointer" href="#">Trang chủ</a>
+<a class="text-text-main font-semibold font-body text-sm cursor-pointer" href="#">Sản phẩm</a>
+</nav>
+<!-- Actions (Right) -->
+<div class="flex items-center gap-4 ml-auto">
+<span class="hidden sm:block text-sm font-medium text-text-secondary font-body">0912.345.678</span>
+<button class="p-2 text-text-secondary hover:text-primary transition-all rounded-full hover:bg-muted cursor-pointer relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border cursor-pointer">
+<img alt="Sơn Lộc Admin" class="w-full h-full object-cover" data-alt="A small, professional portrait photograph of an Asian male store administrator in his 30s. He is smiling warmly, wearing a neat navy blue polo shirt. The background is a brightly lit, clean, and modern office setting with white walls and subtle lighting. The image style is bright, clean, high-contrast light mode aesthetic, suitable for a professional avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG13TpVIdR-2O_5pIvMQ6T1faqGlhtnzZW2Q5Bq54nGru6ZqhNbYFQFzoyfyXN8NBl3CR_7dlZ6BRUhn5viGMalxhE8-knFnsYy9jSJAjSyRHGcvCHuoLSsMRXRaomTTMo79IUiegxP4ZN-qu6NV6Qpg1awlIUdlUvLn7mXjTfNRWsg-Cdv2AV46ay2-mC1hgwfEDgprN8J-8JMIU8U-r07jJqYWi_CCQZeEICJRMvKm-eMs2avAQ1OJXDUm8m-_s30OugenxbVG0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-4 md:p-page-desktop pb-24">
+<div class="max-w-[1280px] mx-auto">
+<!-- Header Section -->
+<div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex text-sm text-text-secondary mb-2 font-body">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
+<li class="inline-flex items-center">
+<a class="hover:text-primary transition-colors" href="#">Quản trị</a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Sản phẩm</a>
+</div>
+</li>
+<li aria-current="page">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+<span class="text-text-main font-medium">Thêm sản phẩm mới</span>
+</div>
+</li>
+</ol>
+</nav>
+<!-- Page Title -->
+<h2 class="text-2xl md:text-[32px] font-bold font-headline text-text-main leading-tight">Thêm sản phẩm mới</h2>
+</div>
+<!-- Top Action Bar (Desktop) -->
+<div class="hidden md:flex items-center gap-3">
+<button class="px-4 py-2 border border-border text-text-main font-semibold text-base rounded-button hover:bg-muted transition-colors font-body" type="button">Hủy</button>
+<button class="px-6 py-2 bg-primary hover:bg-primary-hover text-surface font-semibold text-base rounded-button transition-colors font-body shadow-sm" type="button">Lưu sản phẩm</button>
+</div>
+</div>
+<!-- 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column (65%) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Card 1: Thông tin cơ bản -->
+<div class="bg-surface rounded-card border border-border p-6">
+<h3 class="text-xl font-semibold text-text-main mb-6 font-headline">Thông tin cơ bản</h3>
+<div class="space-y-5">
+<!-- Tên sản phẩm -->
+<div>
+<label class="block text-sm font-medium text-text-main mb-2 font-body" for="product_name">Tên sản phẩm <span class="text-danger">*</span></label>
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-base py-2.5 px-3 font-body" id="product_name" placeholder="Nhập tên sản phẩm" required="" type="text" value="Nồi chiên không dầu Lock&amp;Lock"/>
+</div>
+<!-- Danh mục -->
+<div>
+<label class="block text-sm font-medium text-text-main mb-2 font-body" for="category">Danh mục <span class="text-danger">*</span></label>
+<select class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-base py-2.5 px-3 font-body bg-white" id="category" required="">
+<option value="">Chọn danh mục</option>
+<option selected="" value="electronics">Đồ điện gia dụng</option>
+<option value="kitchen">Đồ dùng nhà bếp</option>
+<option value="cleaning">Dụng cụ vệ sinh</option>
+</select>
+</div>
+<!-- Mô tả sản phẩm -->
+<div>
+<label class="block text-sm font-medium text-text-main mb-2 font-body">Mô tả sản phẩm</label>
+<div class="border border-border rounded-input overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-shadow">
+<!-- Fake Toolbar -->
+<div class="bg-muted px-3 py-2 border-b border-border flex items-center gap-1">
+<button class="p-1.5 rounded hover:bg-border text-text-secondary transition-colors" title="In đậm" type="button"><span class="material-symbols-outlined text-xl">format_bold</span></button>
+<button class="p-1.5 rounded hover:bg-border text-text-secondary transition-colors" title="In nghiêng" type="button"><span class="material-symbols-outlined text-xl">format_italic</span></button>
+<button class="p-1.5 rounded hover:bg-border text-text-secondary transition-colors" title="Gạch chân" type="button"><span class="material-symbols-outlined text-xl">format_underlined</span></button>
+<div class="w-px h-5 bg-border mx-1"></div>
+<button class="p-1.5 rounded hover:bg-border text-text-secondary transition-colors" title="Danh sách" type="button"><span class="material-symbols-outlined text-xl">format_list_bulleted</span></button>
+<button class="p-1.5 rounded hover:bg-border text-text-secondary transition-colors" title="Danh sách số" type="button"><span class="material-symbols-outlined text-xl">format_list_numbered</span></button>
+</div>
+<textarea class="w-full border-none focus:ring-0 text-base p-3 font-body resize-y" id="description" placeholder="Nhập mô tả chi tiết sản phẩm..." rows="4"></textarea>
+</div>
+</div>
+<!-- Thông số kỹ thuật -->
+<div>
+<label class="block text-sm font-medium text-text-main mb-2 font-body" for="specs">Thông số kỹ thuật</label>
+<textarea class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-base p-3 font-body resize-y" id="specs" rows="4">Dung tích: 5.2L
+Công suất: 1800W
+Chất liệu: Lòng nồi chống dính</textarea>
+</div>
+</div>
+</div>
+<!-- Card 2: Biến thể sản phẩm -->
+<div class="bg-surface rounded-card border border-border p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-semibold text-text-main font-headline">Biến thể sản phẩm</h3>
+<!-- Toggle Switch -->
+<div class="flex items-center cursor-pointer">
+<div class="relative">
+<input checked="" class="sr-only toggle-checkbox" id="has_variants" type="checkbox"/>
+<div class="block bg-border w-10 h-6 rounded-full transition-colors toggle-label bg-primary"></div>
+<div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform transform translate-x-4"></div>
+</div>
+<label class="ml-3 text-sm font-medium text-text-main cursor-pointer font-body" for="has_variants">Sản phẩm có nhiều biến thể</label>
+</div>
+</div>
+<p class="text-sm text-text-secondary mb-5 font-body">Ví dụ: Kích thước, màu sắc, dung tích...</p>
+<div class="space-y-5 border border-border rounded-lg p-4 bg-background">
+<!-- Attribute Name -->
+<div class="flex items-start gap-4">
+<div class="w-1/3">
+<label class="block text-sm font-medium text-text-main mb-2 font-body">Tên thuộc tính</label>
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-base py-2 px-3 font-body bg-white" type="text" value="Dung tích"/>
+</div>
+<div class="w-2/3">
+<label class="block text-sm font-medium text-text-main mb-2 font-body">Giá trị</label>
+<div class="flex items-center gap-2 flex-wrap bg-white border border-border rounded-input p-1.5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-muted text-text-main font-body">5.2L <button class="ml-1 text-text-secondary hover:text-danger" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-muted text-text-main font-body">6.5L <button class="ml-1 text-text-secondary hover:text-danger" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></span>
+<input class="border-none focus:ring-0 text-sm py-1 px-2 flex-1 min-w-[120px] font-body bg-transparent" placeholder="Thêm giá trị..." type="text"/>
+</div>
+</div>
+<button class="mt-8 p-2 text-text-secondary hover:text-danger transition-colors rounded-button hover:bg-muted" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<button class="text-primary hover:text-primary-hover font-semibold text-sm flex items-center gap-1 font-body transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">add</span> Thêm thuộc tính khác
+                                </button>
+</div>
+<!-- Variants Table -->
+<div class="mt-6 overflow-x-auto border border-border rounded-lg">
+<table class="w-full text-left border-collapse min-w-[600px]">
+<thead>
+<tr class="bg-muted border-b border-border">
+<th class="p-3 text-sm font-semibold text-text-main font-body whitespace-nowrap">Giá trị</th>
+<th class="p-3 text-sm font-semibold text-text-main font-body whitespace-nowrap">Giá gốc (đ)</th>
+<th class="p-3 text-sm font-semibold text-text-main font-body whitespace-nowrap">Giá khuyến mãi (đ)</th>
+<th class="p-3 text-sm font-semibold text-text-main font-body whitespace-nowrap w-24">Tồn kho</th>
+<th class="p-3 text-sm font-semibold text-text-main font-body text-center w-16">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<!-- Row 1 -->
+<tr class="hover:bg-background transition-colors">
+<td class="p-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-muted text-text-main font-body">5.2L</span>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body" type="text" value="1.650.000"/>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body" type="text" value="1.450.000"/>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body text-center" type="number" value="12"/>
+</td>
+<td class="p-3 text-center">
+<button class="text-text-secondary hover:text-danger transition-colors p-1 rounded hover:bg-muted" title="Xóa dòng" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background transition-colors">
+<td class="p-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-sm font-medium bg-muted text-text-main font-body">6.5L</span>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body" type="text" value="1.950.000"/>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body" placeholder="-" type="text"/>
+</td>
+<td class="p-3">
+<input class="w-full rounded-input border-border focus:border-primary focus:ring focus:ring-primary-surface text-sm py-1.5 px-2 font-body text-center" type="number" value="8"/>
+</td>
+<td class="p-3 text-center">
+<button class="text-text-secondary hover:text-danger transition-colors p-1 rounded hover:bg-muted" title="Xóa dòng" type="button">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4">
+<button class="px-4 py-2 border border-primary text-primary hover:bg-primary-surface font-semibold text-sm rounded-button transition-colors font-body inline-flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+                                    Thêm dòng biến thể
+                                </button>
+</div>
+</div>
+</div>
+<!-- Right Column (35%) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Card 3: Hình ảnh sản phẩm -->
+<div class="bg-surface rounded-card border border-border p-6">
+<h3 class="text-xl font-semibold text-text-main mb-4 font-headline">Hình ảnh sản phẩm</h3>
+<p class="text-xs text-text-secondary mb-4 font-body font-medium bg-info-surface text-info p-2 rounded border border-info/20 inline-block">
+                                Ảnh 1:1, tối đa 5MB. Ảnh đầu tiên là ảnh đại diện.
+                            </p>
+<!-- Upload Zone -->
+<div class="border-2 border-dashed border-border rounded-lg p-6 text-center hover:bg-muted hover:border-primary transition-colors cursor-pointer group mb-4 flex flex-col items-center justify-center min-h-[140px]">
+<div class="w-12 h-12 rounded-full bg-primary-surface flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[28px]">cloud_upload</span>
+</div>
+<p class="text-sm font-medium text-text-main font-body">Kéo thả ảnh hoặc chọn từ máy</p>
+<p class="text-xs text-text-secondary mt-1 font-body">hoặc chụp ảnh từ thiết bị</p>
+</div>
+<!-- Image Grid -->
+<div class="grid grid-cols-3 gap-3">
+<!-- Main Image -->
+<div class="relative aspect-square rounded-lg overflow-hidden border-2 border-primary group">
+<img alt="Ảnh 1" class="w-full h-full object-cover" data-alt="A high quality product photograph of a modern black air fryer on a clean white background. Studio lighting, sharp focus, vibrant and crisp. The aesthetic is clean, e-commerce light mode style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7LEc8hmj_BdR9sAP9BrFy5c4-uObo2XOZLHnBgGHm7sJE9W0DU_A6VR8go_v0RkZ6J7xQO5wrYaoJttTUfpr0nkOCs4jS2AauGtrKPzHvGkbpBsqqQPBan6rybFbCbkSxOZPsXvJLtaqnXVLjEc3SChvRZSPPjpNuHgKgWFAnsMifCOy4g4g-c0KGj8DSzbPgCiu_p0UQHhXvA5OvLEoutUDfL0l1AukkxvkcxXgs0GAAfAQbQ0BNmAHKncpFbX_b3o_2iQzISks"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded-full bg-white text-text-main hover:text-danger flex items-center justify-center shadow-sm" title="Xóa"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+<div class="absolute bottom-0 left-0 right-0 bg-primary/90 text-white text-[10px] font-bold text-center py-1 font-body tracking-wider uppercase backdrop-blur-sm">Đại diện</div>
+</div>
+<!-- Secondary Images -->
+<div class="relative aspect-square rounded-lg overflow-hidden border border-border group cursor-move">
+<img alt="Ảnh 2" class="w-full h-full object-cover" data-alt="A detailed close-up shot of the digital control panel of a modern air fryer. Bright, clean light mode aesthetic, studio lighting, crisp focus on the buttons and display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4rRG34oJrduPDCNDTn55sqHhdoccuvzVYrW6hNEc7g6bXXEqnwdabKfClYdNq5BEhijvLcaEDmh5MehFHB0V5kQftSpgzRgB0WgMoCmSmExzokY0hLmbgSuCGBhupEiv0HxB4yR5JRBbGQpyNe1_lsimjqurjZV1sr8ktwC0NR8S2dX7O3dmChsWQVGvE20Ckxr8LmZStLnWalRiCDQTBEI77GL7r9A__UCRVLJieqgJwPHXCtUqmm5YsaN1sN6ebapOSGe-7aDI"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded-full bg-white text-text-main hover:text-danger flex items-center justify-center shadow-sm" title="Xóa"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg overflow-hidden border border-border group cursor-move">
+<img alt="Ảnh 3" class="w-full h-full object-cover" data-alt="A lifestyle product shot showing an open air fryer with golden crispy fries inside. Clean modern kitchen counter background, bright natural lighting, appetizing and fresh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJzEUDwqQ_PPpdUQ078eXw4r067uuwADx5n1S-GHDTt1SXBl9ZH5yWTLTG5Zg-RYOI9C-nx33UzDtVo2vUvLjlS9mVZ58dLpPX9yqPcbain6rvZvfSjsxhjrJDF37xzJBYNia_eLkuSXQTH2t0gwIaOe8G3XFEXD31IRFhjQIvik4t1EE4Zh8JwVtWFXeGra1XpU-tcAWb0Y1kdet4wqN6tcSs9aDVFari20lDebgr1ScClNLCgnIcxc4lLmbxKsvGIqrEbhu_GuA"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded-full bg-white text-text-main hover:text-danger flex items-center justify-center shadow-sm" title="Xóa"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Giá & Tồn kho mặc định (Disabled look) -->
+<div class="bg-surface rounded-card border border-border p-6 opacity-70 relative">
+<!-- Overlay to prevent interaction when variants are on -->
+<div class="absolute inset-0 z-10 cursor-not-allowed bg-white/20 rounded-card"></div>
+<div class="flex items-start justify-between mb-4">
+<h3 class="text-xl font-semibold text-text-main font-headline">Giá &amp; Tồn kho chung</h3>
+<span class="material-symbols-outlined text-text-secondary" title="Đang sử dụng giá theo biến thể">lock</span>
+</div>
+<p class="text-xs text-text-secondary mb-4 font-body">Mục này bị khóa vì sản phẩm đang bật chế độ biến thể.</p>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-text-main mb-1.5 font-body">Giá bán (đ)</label>
+<input class="w-full rounded-input border-border bg-muted text-text-secondary text-base py-2 px-3 font-body cursor-not-allowed" disabled="" placeholder="---" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main mb-1.5 font-body">Giá khuyến mãi (đ)</label>
+<input class="w-full rounded-input border-border bg-muted text-text-secondary text-base py-2 px-3 font-body cursor-not-allowed" disabled="" placeholder="---" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-main mb-1.5 font-body">Tồn kho chung</label>
+<input class="w-full rounded-input border-border bg-muted text-text-secondary text-base py-2 px-3 font-body cursor-not-allowed" disabled="" placeholder="---" type="text"/>
+</div>
+</div>
+</div>
+<!-- Card 5: Trạng thái -->
+<div class="bg-surface rounded-card border border-border p-6">
+<h3 class="text-xl font-semibold text-text-main mb-4 font-headline">Trạng thái</h3>
+<div class="flex items-center justify-between p-3 border border-border rounded-lg bg-background">
+<div>
+<p class="font-medium text-text-main text-sm font-body">Hiển thị trên website</p>
+<p class="text-xs text-text-secondary font-body mt-0.5">Cho phép khách hàng nhìn thấy sản phẩm này</p>
+</div>
+<!-- Toggle Switch ON -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in cursor-pointer">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer" id="visibility_toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-border cursor-pointer" for="visibility_toggle"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar (Mobile Sticky) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-border p-4 flex gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-20">
+<button class="flex-1 py-3 border border-border text-text-main font-semibold text-base rounded-button hover:bg-muted transition-colors font-body text-center" type="button">Hủy</button>
+<button class="flex-1 py-3 bg-primary hover:bg-primary-hover text-surface font-semibold text-base rounded-button transition-colors font-body text-center shadow-sm" type="button">Lưu sản phẩm</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

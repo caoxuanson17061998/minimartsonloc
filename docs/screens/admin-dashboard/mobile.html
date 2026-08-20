@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimart Sơn Lộc - Admin Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with specific configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF'
+                        },
+                        accent: '#EA580C',
+                        surface: {
+                            DEFAULT: '#FFFFFF',
+                            page: '#F8FAFC'
+                        },
+                        text: {
+                            main: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8'
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        status: {
+                            success: '#16A34A',
+                            successBg: '#F0FDF4',
+                            warning: '#D97706',
+                            warningBg: '#FFFBEB',
+                            danger: '#DC2626',
+                            dangerBg: '#FEF2F2',
+                            info: '#0284C7',
+                            infoBg: '#F0F9FF'
+                        }
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "0.75rem",
+                        xl: "1rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        '44': '2.75rem'
+                    },
+                    fontFamily: {
+                        headline: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'card': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                        'nav': '0 -1px 3px 0 rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-page min-h-screen pb-24 md:pb-0">
+<!-- Top AppBar (JSON Component Driven) -->
+<header class="bg-surface sticky top-0 z-50 border-b border-border">
+<div class="flex items-center justify-between px-4 md:px-8 h-16 w-full max-w-[1280px] mx-auto">
+<!-- Leading Icon -->
+<button aria-label="Menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-text-secondary active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<!-- Headline / Brand -->
+<h1 class="font-headline text-[20px] md:text-[24px] font-bold leading-[32px] text-primary truncate px-2">
+                Minimart Sơn Lộc
+            </h1>
+<!-- Trailing Actions (Notifications + Avatar) -->
+<div class="flex items-center gap-2">
+<button aria-label="Thông báo" class="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-text-secondary active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-status-danger rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border shrink-0 ml-1">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A close-up, professional portrait of a Vietnamese shop owner in a clean, well-lit modern minimart setting. The lighting is soft and bright, highlighting a friendly expression. The background is slightly blurred showing neat store shelves. High-end photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-nr3AnLvLifbKwB2vlkdID0dYY9Ty8qZYnRN1i01_UW3FU-HUIrr8f5VH19M3F-dirzray8U223CNyc-6Zv3um4mgZvDZpmWTjobst8JDlEpPT19rcBcSgHFA70UPoKk_QKrpePWq949fTTQGW03yojirCIfPfGKlN6N_6qFymdWWiP8bG9XktbrqggBjI_B0dzefkCzUgtLhJzOKRPyckMIfcMbXFsqCmqY0o28ZKTWfo2u2kZzkDAFm6UmdnppV9cHh8tIkUA8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[1280px] mx-auto px-4 md:px-8 py-6 flex flex-col gap-6">
+<!-- Greeting Banner -->
+<section>
+<h2 class="text-[20px] leading-[28px] font-semibold text-text-main">
+                Xin chào, Sơn Lộc (Chủ shop)
+            </h2>
+<p class="text-[14px] leading-[22px] text-text-secondary mt-1">
+                Chúc bạn một ngày kinh doanh thuận lợi!
+            </p>
+</section>
+<!-- Stat Cards (Bento Grid style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Revenue Card -->
+<div class="bg-surface rounded-lg p-5 shadow-card border border-border flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-[14px] leading-[22px] font-medium text-text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                        Doanh thu hôm nay
+                    </span>
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-status-successBg text-status-success text-[12px] font-medium leading-[18px]">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                        +12%
+                    </span>
+</div>
+<div class="text-[24px] md:text-[32px] font-bold text-text-main">
+                    2,450,000đ
+                </div>
+</div>
+<!-- Pending Orders Card -->
+<div class="bg-surface rounded-lg p-5 shadow-card border border-border flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-[14px] leading-[22px] font-medium text-text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                        Đơn chờ xác nhận
+                    </span>
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-status-warningBg text-status-warning text-[12px] font-medium">
+                        3
+                    </span>
+</div>
+<div class="text-[24px] md:text-[32px] font-bold text-text-main">
+                    3 đơn
+                </div>
+<a class="text-[14px] font-medium text-primary hover:text-primary-hover flex items-center gap-1 mt-auto w-max" href="#">
+                    Xem chi tiết
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Low Stock Card -->
+<div class="bg-surface rounded-lg p-5 shadow-card border border-border flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-[14px] leading-[22px] font-medium text-text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+                        Sản phẩm sắp hết
+                    </span>
+</div>
+<div class="text-[24px] md:text-[32px] font-bold text-text-main">
+                    5 sản phẩm
+                </div>
+<a class="text-[14px] font-medium text-primary hover:text-primary-hover flex items-center gap-1 mt-auto w-max" href="#">
+                    Nhập hàng ngay
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="bg-primary hover:bg-primary-hover text-surface text-[16px] leading-[24px] font-semibold rounded min-h-[44px] py-3 px-6 flex items-center justify-center gap-2 transition-colors active:scale-95 duration-200 shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                + Thêm sản phẩm
+            </button>
+<button class="bg-surface hover:bg-muted border border-border text-text-main text-[16px] leading-[24px] font-semibold rounded min-h-[44px] py-3 px-6 flex items-center justify-center gap-2 transition-colors active:scale-95 duration-200 shadow-sm">
+<span class="material-symbols-outlined">check_circle</span>
+                Xử lý đơn mới
+            </button>
+</section>
+<!-- Recent Orders Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-[20px] leading-[28px] font-semibold text-text-main">
+                    Danh sách đơn hàng mới
+                </h3>
+<a class="text-[14px] font-medium text-primary hover:text-primary-hover" href="#">Xem tất cả</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Order Item 1 -->
+<div class="bg-surface rounded-lg p-4 border border-border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-muted rounded flex items-center justify-center text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_mall</span>
+</div>
+<div>
+<h4 class="text-[16px] font-medium text-text-main">Đơn hàng #DH-1023</h4>
+<p class="text-[14px] text-text-secondary">Nguyễn Văn A • 3 sản phẩm</p>
+<p class="text-[12px] text-text-placeholder mt-1">10 phút trước</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 border-border pt-3 sm:pt-0">
+<span class="text-[16px] font-semibold text-text-main">450,000đ</span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-warningBg text-status-warning text-[12px] font-medium">Chờ xác nhận</span>
+</div>
+</div>
+<!-- Order Item 2 -->
+<div class="bg-surface rounded-lg p-4 border border-border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-muted rounded flex items-center justify-center text-text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_mall</span>
+</div>
+<div>
+<h4 class="text-[16px] font-medium text-text-main">Đơn hàng #DH-1022</h4>
+<p class="text-[14px] text-text-secondary">Trần Thị B • 1 sản phẩm</p>
+<p class="text-[12px] text-text-placeholder mt-1">35 phút trước</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 border-border pt-3 sm:pt-0">
+<span class="text-[16px] font-semibold text-text-main">120,000đ</span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-warningBg text-status-warning text-[12px] font-medium">Chờ xác nhận</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface shadow-nav border-t border-border pb-safe">
+<ul class="flex items-center justify-around h-16 px-2">
+<!-- Active Item: Tổng quan -->
+<li class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px]">
+<a class="flex flex-col items-center justify-center gap-1 text-primary active:scale-95 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[12px] font-medium leading-[18px]">Tổng quan</span>
+</a>
+</li>
+<!-- Inactive Item: Đơn hàng (with badge) -->
+<li class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px]">
+<a class="relative flex flex-col items-center justify-center gap-1 text-text-secondary hover:text-primary transition-colors active:scale-95 duration-200 w-full h-full" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[24px]">list_alt</span>
+<span class="absolute -top-1 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-status-warning text-[10px] font-bold text-surface">3</span>
+</div>
+<span class="text-[12px] font-medium leading-[18px]">Đơn hàng</span>
+</a>
+</li>
+<!-- Inactive Item: Sản phẩm -->
+<li class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px]">
+<a class="flex flex-col items-center justify-center gap-1 text-text-secondary hover:text-primary transition-colors active:scale-95 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+<span class="text-[12px] font-medium leading-[18px]">Sản phẩm</span>
+</a>
+</li>
+<!-- Inactive Item: Tồn kho -->
+<li class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px]">
+<a class="flex flex-col items-center justify-center gap-1 text-text-secondary hover:text-primary transition-colors active:scale-95 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined text-[24px]">warehouse</span>
+<span class="text-[12px] font-medium leading-[18px]">Tồn kho</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Global Footer (JSON Component Driven - Hidden on Mobile to avoid nav collision) -->
+<footer class="hidden md:flex flex-col md:flex-row justify-between items-center py-6 px-8 w-full max-w-[1280px] mx-auto gap-4 bg-surface border-t border-border mt-12">
+<div class="font-body text-[14px] leading-[22px] text-text-secondary">
+            © 2024 Minimart Sonloc. Bảo lưu mọi quyền.
+        </div>
+<ul class="flex flex-wrap items-center gap-6">
+<li>
+<a class="font-body text-[14px] leading-[22px] text-text-secondary hover:text-primary transition-colors cursor-pointer" href="#">
+                    Hướng dẫn sử dụng
+                </a>
+</li>
+<li>
+<a class="font-body text-[14px] leading-[22px] text-text-secondary hover:text-primary transition-colors cursor-pointer" href="#">
+                    Chính sách bảo mật
+                </a>
+</li>
+<li>
+<a class="font-body text-[14px] leading-[22px] text-text-secondary hover:text-primary transition-colors cursor-pointer" href="#">
+                    Liên hệ hỗ trợ
+                </a>
+</li>
+</ul>
+</footer>
+</body></html>

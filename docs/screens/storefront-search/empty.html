@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimart Sonloc - Không tìm thấy kết quả</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Be Vietnam Pro & Public Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config based on Design System -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF',
+                        },
+                        accent: {
+                            DEFAULT: '#EA580C', // RESERVED for promotions only
+                        },
+                        background: '#F8FAFC',
+                        surface: '#FFFFFF',
+                        text: {
+                            DEFAULT: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8',
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: {
+                            DEFAULT: '#16A34A',
+                            bg: '#F0FDF4',
+                        },
+                        warning: {
+                            DEFAULT: '#D97706',
+                            bg: '#FFFBEB',
+                        },
+                        danger: {
+                            DEFAULT: '#DC2626',
+                            bg: '#FEF2F2',
+                        },
+                        info: {
+                            DEFAULT: '#0284C7',
+                            bg: '#F0F9FF',
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "0.75rem", // 12px for cards
+                        "3xl": "1rem", // 16px for modals
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        '1': '4px',
+                        '2': '8px',
+                        '3': '12px',
+                        '4': '16px',
+                        '5': '20px',
+                        '6': '24px',
+                        '8': '32px',
+                        '10': '40px',
+                        '12': '48px',
+                        '16': '64px',
+                    },
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro", "sans-serif"],
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Be Vietnam Pro", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        'xs': ['12px', '18px'],     // caption
+                        'sm': ['14px', '22px'],     // secondary
+                        'base': ['16px', '26px'],   // body / button label
+                        'lg': ['20px', '28px'],     // section title
+                        'xl': ['24px', '32px'],     // page title
+                        '2xl': ['32px', '40px'],    // page title bold
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body bg-background text-text">
+<!-- TopNavBar (From JSON) -->
+<header class="bg-[#FFFFFF] docked full-width top-0 border-b border-[#E2E8F0] flat no shadows z-50">
+<div class="max-w-[1280px] mx-auto px-4 md:px-8 flex justify-between items-center h-16">
+<!-- Brand Logo -->
+<div class="text-[24px] font-bold text-[#1D4ED8] tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-[32px] filled-icon">storefront</span>
+                Minimart Sonloc
+            </div>
+<!-- Navigation Links (Hidden on Mobile, visible on md) -->
+<nav class="hidden md:flex items-center gap-6">
+<!-- None of these match an 'Empty Search' intent perfectly, so we leave them all inactive as it's a search results page -->
+<a class="font-body text-[16px] leading-[26px] text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 px-3 py-2 rounded-md" href="#">Trang chủ</a>
+<a class="font-body text-[16px] leading-[26px] text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 px-3 py-2 rounded-md" href="#">Sản phẩm</a>
+<a class="font-body text-[16px] leading-[26px] text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 px-3 py-2 rounded-md" href="#">Khuyến mãi</a>
+<a class="font-body text-[16px] leading-[26px] text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 px-3 py-2 rounded-md" href="#">Tin tức</a>
+<a class="font-body text-[16px] leading-[26px] text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors duration-200 px-3 py-2 rounded-md" href="#">Liên hệ</a>
+</nav>
+<!-- Trailing Icons / Search -->
+<div class="flex items-center gap-2 md:gap-4">
+<!-- Expanded Search Bar for this specific page intent -->
+<div class="relative hidden sm:block">
+<input class="w-64 pl-10 pr-4 py-2 bg-muted border-none rounded-lg text-base focus:ring-2 focus:ring-primary text-text placeholder:text-text-placeholder" placeholder="Tìm kiếm sản phẩm..." type="text" value="xyz123"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+<!-- Clear icon because there's text -->
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-text-placeholder hover:text-text-secondary">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<button class="p-2 text-[#1D4ED8] cursor-pointer active:scale-95 hover:bg-[#EFF6FF] transition-colors duration-200 rounded-full sm:hidden min-w-[44px] min-h-[44px] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-[#1D4ED8] cursor-pointer active:scale-95 hover:bg-[#EFF6FF] transition-colors duration-200 rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full"></span>
+</button>
+<button class="p-2 text-[#1D4ED8] cursor-pointer active:scale-95 hover:bg-[#EFF6FF] transition-colors duration-200 rounded-full hidden md:flex min-w-[44px] min-h-[44px] items-center justify-center">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="p-2 text-[#1D4ED8] cursor-pointer active:scale-95 hover:bg-[#EFF6FF] transition-colors duration-200 rounded-full md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Search Bar (Visible only on very small screens) -->
+<div class="sm:hidden px-4 pb-4 w-full">
+<div class="relative w-full">
+<input class="w-full pl-10 pr-4 py-3 bg-muted border-none rounded-lg text-base focus:ring-2 focus:ring-primary text-text placeholder:text-text-placeholder" placeholder="Tìm kiếm sản phẩm..." type="text" value="xyz123"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow max-w-[1280px] mx-auto w-full px-4 md:px-8 py-8 md:py-12 flex flex-col gap-12">
+<!-- Empty State Section -->
+<section class="flex flex-col items-center justify-center py-16 px-4 bg-surface rounded-2xl border border-border text-center">
+<div class="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[48px] text-text-placeholder">search_off</span>
+</div>
+<h1 class="text-xl font-bold text-text mb-2">Không tìm thấy sản phẩm nào phù hợp với 'xyz123'</h1>
+<p class="text-base text-text-secondary mb-8 max-w-md">Rất tiếc, chúng tôi không tìm thấy kết quả nào. Vui lòng thử lại với các gợi ý bên dưới.</p>
+<div class="flex flex-col sm:flex-row gap-4 bg-muted p-6 rounded-xl text-left max-w-lg w-full">
+<span class="material-symbols-outlined text-primary mt-1">lightbulb</span>
+<div>
+<h3 class="text-base font-semibold text-text mb-2">Mẹo tìm kiếm:</h3>
+<ul class="text-sm text-text-secondary list-disc pl-5 space-y-1">
+<li>Kiểm tra lại lỗi chính tả của từ khóa.</li>
+<li>Sử dụng các từ khóa tổng quát hơn.</li>
+<li>Thử các từ đồng nghĩa hoặc tên gọi khác của sản phẩm.</li>
+<li>Duyệt qua danh mục sản phẩm của chúng tôi.</li>
+</ul>
+</div>
+</div>
+<div class="mt-8">
+<button class="bg-primary hover:bg-primary-hover text-surface text-base font-semibold py-3 px-6 rounded-lg transition-colors flex items-center gap-2 mx-auto min-h-[44px]">
+                    Về trang chủ
+                </button>
+</div>
+</section>
+<!-- Recommended / Best Sellers Section -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-semibold text-text flex items-center gap-2">
+<span class="material-symbols-outlined text-primary filled-icon">local_fire_department</span>
+                    Sản phẩm bán chạy
+                </h2>
+<a class="text-sm font-medium text-primary hover:text-primary-hover flex items-center gap-1" href="#">
+                    Xem tất cả <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+<!-- Product Card 1 -->
+<div class="bg-surface border border-border rounded-2xl overflow-hidden hover:border-primary transition-colors group flex flex-col">
+<div class="relative aspect-square bg-muted overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean, bright product shot of a bottle of premium Vietnamese fish sauce on a white background, soft studio lighting, sharp focus, minimalist grocery aesthetic, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbjOsqGPMOPWwA5mjP3Dv2k39RKvEYZaxnhUMrYlU02V9TsuGLQ9khS_8SuMahjRPG4-86K72Fcd019nttjgg1TBgRWYJRiHIRutdce8ZBy-hXECct8S9o9Jbo0E7chM7KEUEXarEnReQz-b_AyEMbh5_5aULrGNQJj0uEdO2xAGr1QnGH8tuh_wjU78Gwp8zygUaNTZ80hb-UaZfsW41kcrQygLwnA5Dvv6RhERQrrEfv4gR5hO7SYabmMU_aTHDawl4jBzFGxrE"/>
+<div class="absolute top-2 left-2 bg-accent text-surface text-xs font-semibold px-2 py-1 rounded-full">-15%</div>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="text-sm font-medium text-text line-clamp-2 mb-1">Nước mắm Nam Ngư siêu hạng 500ml</h3>
+<p class="text-xs text-text-secondary mb-2">Nước chấm</p>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<span class="text-base font-semibold text-primary block">35.000đ</span>
+<span class="text-xs text-text-placeholder line-through">42.000đ</span>
+</div>
+<button aria-label="Thêm vào giỏ hàng" class="w-8 h-8 rounded-full bg-primary-surface text-primary flex items-center justify-center hover:bg-primary hover:text-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface border border-border rounded-2xl overflow-hidden hover:border-primary transition-colors group flex flex-col">
+<div class="relative aspect-square bg-muted overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean, bright product shot of a bundle of fresh green leafy vegetables tied with a simple band, resting on a white surface, soft studio lighting, sharp focus, fresh grocery aesthetic, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqZn31T172vvED_7PV5snWyok_EmEky8jtJFgJCEJbcwSpqE2u43Ja-h50aleShfYvCROO3U1NjvjufBVJvMSxgw6-XcrMVkG4wCEdIAClf9PDP41TOsYLbDsxdf_vkzNTwmpSwO8gZcNl6n7kj8xFLvRn7TZE1fx7g1WqlYaoIKRcSuhsNJwX5yOnBuSc308FGW7jklfIp5q5IBzRhSB7mOECuDSdH9DPRolN78dxFTCU_VCGkw5TJ_0aea4qAcG9La3RJbyxF4E"/>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="text-sm font-medium text-text line-clamp-2 mb-1">Rau muống sạch VietGAP loại 1</h3>
+<p class="text-xs text-text-secondary mb-2">Rau củ quả</p>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<span class="text-base font-semibold text-primary block">12.000đ</span>
+</div>
+<button aria-label="Thêm vào giỏ hàng" class="w-8 h-8 rounded-full bg-primary-surface text-primary flex items-center justify-center hover:bg-primary hover:text-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface border border-border rounded-2xl overflow-hidden hover:border-primary transition-colors group flex flex-col">
+<div class="relative aspect-square bg-muted overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean, bright product shot of a pack of instant noodles, colorful packaging, resting on a white background, soft studio lighting, sharp focus, minimalist grocery aesthetic, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIthWODz9-izIU9xqIkT4gzd_tSfvtQevExx6Bxl7VmBby-_hgTgYrBCi19OHXYCN5lclpJcN2AzQhxV1Cg9kB3aBx4LAYIkmaJrMF6eVXZvRG9eYHgxHzLTtFbS-CbkxmxpyqY7uA7OPSMbXhzxpMZq45ccCK9R7s2jDtlljFNWic4Mf4T2S_uHbZBSYoNyDueEYaODmAw3bgzHYsXBJJ74xvyAggsepwFYVB0jYsU_66aZVy6fsh44VqD4uR6IFNqLwNm1P4OTU"/>
+<div class="absolute top-2 left-2 bg-accent text-surface text-xs font-semibold px-2 py-1 rounded-full">Mua 2 tặng 1</div>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="text-sm font-medium text-text line-clamp-2 mb-1">Mì Hảo Hảo tôm chua cay thùng 30 gói</h3>
+<p class="text-xs text-text-secondary mb-2">Thực phẩm khô</p>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<span class="text-base font-semibold text-primary block">115.000đ</span>
+</div>
+<button aria-label="Thêm vào giỏ hàng" class="w-8 h-8 rounded-full bg-primary-surface text-primary flex items-center justify-center hover:bg-primary hover:text-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface border border-border rounded-2xl overflow-hidden hover:border-primary transition-colors group flex flex-col">
+<div class="relative aspect-square bg-muted overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean, bright product shot of a modern carton of fresh milk, resting on a white background, soft studio lighting, sharp focus, minimalist grocery aesthetic, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkFNoNptnP9HTS2LlctxRvqR9lqb2f17nn6CEAD8rr3L5DKItw__13ydATbX7JeNZPP7mwyZAeUhXh5L7RxvPknAk6M7SGo-J-w_B6d3Evl2GnmgR9O1vhALJXqzN7INUxewvLJ-NKSPKjaN6BAqkKMKnCP8nXtzXyOmaN2hg67xEQ_kIiCN7r_xT7XM3vd7CRq8_ElftLqYR4irF3EZa9iqAx7KJ19qQ4L931d5l-zgMlkKrqPaEm702pC07AvsXGpqOa6-L6hQ"/>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="text-sm font-medium text-text line-clamp-2 mb-1">Sữa tươi tiệt trùng Vinamilk 100% không đường 1L</h3>
+<p class="text-xs text-text-secondary mb-2">Sữa và các chế phẩm</p>
+<div class="mt-auto flex items-end justify-between">
+<div>
+<span class="text-base font-semibold text-primary block">34.500đ</span>
+</div>
+<button aria-label="Thêm vào giỏ hàng" class="w-8 h-8 rounded-full bg-primary-surface text-primary flex items-center justify-center hover:bg-primary hover:text-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="bg-[#FFFFFF] full-width border-t border-[#E2E8F0] flat no shadows mt-auto">
+<div class="max-w-[1280px] mx-auto px-8 py-12 flex flex-col items-center gap-6">
+<div class="text-[20px] font-semibold text-[#0F172A] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary filled-icon">storefront</span>
+                Minimart Sonloc
+            </div>
+<nav class="flex flex-wrap justify-center gap-4 md:gap-8">
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer transition-colors" href="#">Về chúng tôi</a>
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer transition-colors" href="#">Chính sách bảo mật</a>
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer transition-colors" href="#">Điều khoản dịch vụ</a>
+<a class="font-body text-[14px] leading-[22px] text-[#64748B] hover:text-[#1D4ED8] underline cursor-pointer transition-colors" href="#">Hướng dẫn mua hàng</a>
+</nav>
+<div class="font-body text-[14px] leading-[22px] text-[#64748B] text-center">
+                © 2024 Minimart Sonloc. Bảo lưu mọi quyền.
+            </div>
+</div>
+</footer>
+</body></html>

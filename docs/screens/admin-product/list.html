@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Sản phẩm - Minimart Sơn Lộc</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF'
+                        },
+                        accent: '#EA580C',
+                        page: '#F8FAFC',
+                        surface: '#FFFFFF',
+                        text: {
+                            main: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8'
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: {
+                            text: '#16A34A',
+                            bg: '#F0FDF4'
+                        },
+                        warning: {
+                            text: '#D97706',
+                            bg: '#FFFBEB'
+                        },
+                        danger: {
+                            text: '#DC2626',
+                            bg: '#FEF2F2'
+                        },
+                        info: {
+                            text: '#0284C7',
+                            bg: '#F0F9FF'
+                        }
+                    },
+                    fontFamily: {
+                        headline: ["Be Vietnam Pro", "sans-serif"],
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"],
+                        label: ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", // 8px for inputs/buttons
+                        "lg": "0.75rem",    // 12px for cards
+                        "xl": "1rem",       // 16px for modals
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+    </style>
+</head>
+<body class="bg-page text-text-main antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[260px] bg-surface flex flex-col py-6 px-4 border-r border-border z-20">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-surface flex items-center justify-center text-primary font-bold">ML</div>
+<div>
+<h1 class="text-xl font-headline font-bold text-primary">Minimart Sơn Lộc</h1>
+<p class="text-xs text-text-secondary">Chủ cửa hàng (OWNER)</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+                Đơn hàng
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-surface text-primary font-semibold border-r-4 border-primary font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Sản phẩm
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">category</span>
+                Danh mục
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">layers</span>
+                Tồn kho
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">group</span>
+                Khách hàng
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">sell</span>
+                Khuyến mãi
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                Báo cáo
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:bg-muted transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Cài đặt
+            </a>
+</div>
+<div class="mt-auto pt-4 border-t border-border">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-danger-text hover:bg-danger-bg transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Đăng xuất
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[260px] flex-1 flex flex-col w-[calc(100%-260px)]">
+<!-- TopNavBar -->
+<header class="h-16 bg-surface border-b border-border flex justify-between items-center px-8 z-10 sticky top-0">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-placeholder">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-muted border-none rounded-DEFAULT text-sm focus:ring-2 focus:ring-primary focus:bg-surface transition-all" placeholder="Tìm kiếm nhanh..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-text-secondary hover:text-primary transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-accent rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l border-border pl-6">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of an Asian male store manager in a bright modern retail environment. The lighting is clean and soft, typical of a professional business setting. He is smiling slightly, conveying trustworthiness. The background is slightly blurred showing neat store shelves. The overall color palette is light and crisp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyrnTmaIZCiaujRaRGsxuU55ivgpob8CBigSPPLDXfuVyJIZfKxSbtM9Yb-QnWn37wjoSQLgeXkZ-aKNtv9k2SRU-11mdi4l8srgPLeevTdA7OKhqt35YfHzAPr3TooCwTebtYDLZk9kzrJf-b9hquoa75kTi86YAkoM1CM2OaSdm0uZ9vJzGSLOsuFPX0R1VBP-4T9wuB0ZztyIpoLJd_uIaPHtgbsE_PmhDpbj5W26mShrIo38NRxNdxlRIkdYhuujBXxOuCXxg"/>
+<span class="font-medium text-sm text-text-main">0912.345.678</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="p-8 max-w-[1280px] mx-auto w-full flex-1">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<nav aria-label="Breadcrumb" class="flex text-sm text-text-secondary mb-2">
+<ol class="inline-flex items-center space-x-1 md:space-x-2">
+<li class="inline-flex items-center">
+<a class="hover:text-primary transition-colors" href="#">Quản trị</a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+<span class="text-text-main font-medium">Sản phẩm</span>
+</div>
+</li>
+</ol>
+</nav>
+<h2 class="text-[32px] font-bold text-text-main leading-tight">Quản lý Sản phẩm</h2>
+</div>
+<button class="bg-primary hover:bg-primary-hover text-surface px-5 py-2.5 rounded-DEFAULT font-semibold text-base flex items-center gap-2 transition-colors shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    Thêm sản phẩm
+                </button>
+</div>
+<!-- Filter Section -->
+<div class="bg-surface p-4 rounded-lg border border-border mb-6 flex flex-wrap gap-4 items-center">
+<div class="relative flex-1 min-w-[250px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-placeholder">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 border border-border rounded-DEFAULT text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Tìm theo tên sản phẩm, mã SKU..." type="text"/>
+</div>
+<select class="border border-border rounded-DEFAULT py-2.5 pl-4 pr-10 text-sm text-text-main focus:ring-2 focus:ring-primary outline-none bg-surface min-w-[160px]">
+<option>Tất cả danh mục</option>
+<option>Đồ gia dụng</option>
+<option>Thực phẩm</option>
+<option>Hóa phẩm</option>
+</select>
+<select class="border border-border rounded-DEFAULT py-2.5 pl-4 pr-10 text-sm text-text-main focus:ring-2 focus:ring-primary outline-none bg-surface min-w-[160px]">
+<option>Tất cả tồn kho</option>
+<option>Còn hàng</option>
+<option>Sắp hết</option>
+<option>Hết hàng</option>
+</select>
+<select class="border border-border rounded-DEFAULT py-2.5 pl-4 pr-10 text-sm text-text-main focus:ring-2 focus:ring-primary outline-none bg-surface min-w-[160px]">
+<option>Tất cả trạng thái</option>
+<option>Đang hiện</option>
+<option>Đang ẩn</option>
+</select>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface rounded-lg border border-border overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-text-main">
+<thead class="bg-muted text-text-secondary font-medium uppercase text-[12px] tracking-wider border-b border-border">
+<tr>
+<th class="px-6 py-4 w-12" scope="col">
+<input class="rounded text-primary focus:ring-primary border-border" type="checkbox"/>
+</th>
+<th class="px-6 py-4" scope="col">Sản phẩm</th>
+<th class="px-6 py-4" scope="col">Danh mục</th>
+<th class="px-6 py-4" scope="col">Giá bán</th>
+<th class="px-6 py-4" scope="col">Tồn kho</th>
+<th class="px-6 py-4 text-center" scope="col">Trạng thái</th>
+<th class="px-6 py-4 text-right" scope="col">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<!-- Row 1 -->
+<tr class="hover:bg-muted/50 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary border-border" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-muted flex-shrink-0 border border-border flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high quality product photography shot of a modern black air fryer isolated on a clean white background. The lighting is studio-quality, highlighting the glossy finish and digital display of the appliance. Crisp details, bright minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoPyBK1YiLZtOpDa6fB4j1ES9gn90VeUeF_uTLNastG5L7C_X-dpBl4Aq_W3IJZXz_pvA03Dt9YnUpdhrrOfRW28ZB36fFA7m7A2PGZTegLduCU5XQxW1Q7wjLGFWF7Arf_jW9MWeCn6Sg7CuZx8aLqhtqf33NTcpHC0Iqw4RIOxdBQzor8hN8uC18CexVgNEtIz0pFf5BqLwh1dxGmdiKHoXzPqLIDhhdCG17ty7AVLqjX77cEWs634YLQyqjH2HN4rS8dWUcAkA"/>
+</div>
+<div>
+<p class="font-medium text-text-main line-clamp-1">Nồi chiên không dầu Lock&amp;Lock 5.2L</p>
+<p class="text-xs text-text-secondary mt-0.5">SKU: LL-AF52-B</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Đồ gia dụng</td>
+<td class="px-6 py-4">
+<div class="font-medium text-text-main">1.890.000 ₫</div>
+<div class="text-xs text-text-secondary line-through mt-0.5">2.200.000 ₫</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-success-bg text-success-text">
+                                        Còn 15
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-secondary hover:text-primary transition-colors rounded hover:bg-muted" title="Sửa">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger-text transition-colors rounded hover:bg-danger-bg" title="Xóa">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-muted/50 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary border-border" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-muted flex-shrink-0 border border-border flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A set of 10 traditional Vietnamese Bat Trang ceramic rice bowls, arranged neatly on a crisp white surface. The bowls feature intricate blue patterns on white glaze. Studio lighting, high contrast, clean presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgPHbP9uVJOh6pw1RWXyGT6elVFBBTbQ8T1Fu3O2ae8kBGQmNXLcYk1mKsWgRcd4JPcyIY81gMWdEJFNfqSqi4vVBr7OkX-vEFWSQZ35eMj1lBIzZNNz2pa2aQ7m1A8F3LVu7vsIjHGVeRsxcbkwWUKEiev5QFw33tWXUfuNm_FCB5GItUqvTxqAD2pVr8E3FMGgEalaYJjxOO3vGLGGvJZyjSi9EjqHBIVq4ac9btdFC7mr3bGWMG8-u9_t9mAmTDqw-PPavrDtg"/>
+</div>
+<div>
+<p class="font-medium text-text-main line-clamp-1">Bộ 10 bát cơm sứ Bát Tràng</p>
+<p class="text-xs text-text-secondary mt-0.5">SKU: BT-B10-W</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Đồ gia dụng</td>
+<td class="px-6 py-4">
+<div class="font-medium text-text-main">250.000 ₫</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-warning-bg text-warning-text">
+                                        Sắp hết · còn 3
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-secondary hover:text-primary transition-colors rounded hover:bg-muted" title="Sửa">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger-text transition-colors rounded hover:bg-danger-bg" title="Xóa">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-muted/50 transition-colors bg-danger-bg/20">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary border-border" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-muted flex-shrink-0 border border-border flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-70" data-alt="A high quality product photo of a Sunhouse non-stick frying pan (26cm) with a black handle. Clean white background, overhead or slight angle shot to show the interior coating. Bright, professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjiYj_AzljRaA-TM29Tvz8JByE6L9CjeoSDu4EL9yh8fJDGji1o68afZ_dCy7AEGWJiJ-JhYNCc6fBQe7UiQxHVlckMd1YitPRR8yWJnnOnLY827ND2nNE2OcLQksbq8v0GGnS5j4yiPJaTWuaZyAxp25f5EzpHEpUPwM-j3g73vtincXPKrACRuvSWzuvUkiSEYzBfhEAn2Q8uKHqLm6oXbXev_oQQ_IBAqFsAii2dn5Vs0lWv1JxY1eGuwV0VAy0lsjcDBv9QVA"/>
+</div>
+<div>
+<p class="font-medium text-text-main line-clamp-1">Chảo chống dính Sunhouse 26cm</p>
+<p class="text-xs text-text-secondary mt-0.5">SKU: SH-P26-N</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Đồ gia dụng</td>
+<td class="px-6 py-4">
+<div class="font-medium text-text-main">185.000 ₫</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-danger-bg text-danger-text">
+                                        Hết hàng
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-secondary hover:text-primary transition-colors rounded hover:bg-muted" title="Sửa">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger-text transition-colors rounded hover:bg-danger-bg" title="Xóa">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-muted/50 transition-colors">
+<td class="px-6 py-4">
+<input class="rounded text-primary focus:ring-primary border-border" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-muted flex-shrink-0 border border-border flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bright yellow bottle of Sunlight dishwashing liquid (750ml) against a pure white background. The label is clear and vibrant. Crisp product photography, soft shadows, evoking a sense of cleanliness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_S0JKyYOTDqnU-TYU2t0PPcCaFIEyTdapoD3HbVzSgRAm3HC_2rJc_mPmF3TqHF3l2b3Dgj-JM2A6915lBRUpkY3HcynmPK4B15S5LPErgnJMxsqo24Q54Phb9k4A8calDsTIyTRBcVRksglShoZC91zC9W7AnfmYvbHsXCDZXxqkwBsitGe4AuOJV_SdGevbTwNWDrwGBxZbd6lAvTl5d0ThHHNXRj0Jxv8nxkYRcjejN3MszTp_7OBuiafv_HY3yHI-heaGKNk"/>
+</div>
+<div>
+<p class="font-medium text-text-main line-clamp-1">Dung dịch rửa bát Sunlight 750ml</p>
+<p class="text-xs text-text-secondary mt-0.5">SKU: SL-D750-L</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Hóa phẩm</td>
+<td class="px-6 py-4">
+<div class="font-medium text-text-main">35.000 ₫</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-success-bg text-success-text">
+                                        Còn 42
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-secondary hover:text-primary transition-colors rounded hover:bg-muted" title="Sửa">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-danger-text transition-colors rounded hover:bg-danger-bg" title="Xóa">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface px-6 py-4 border-t border-border flex items-center justify-between">
+<div class="text-sm text-text-secondary">
+                        Hiển thị <span class="font-medium text-text-main">1-10</span> trên tổng số <span class="font-medium text-text-main">48</span> sản phẩm
+                    </div>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded border border-border text-text-secondary hover:bg-muted hover:text-text-main transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded bg-primary text-surface font-medium text-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded border border-border text-text-main hover:bg-muted font-medium text-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded border border-border text-text-main hover:bg-muted font-medium text-sm flex items-center justify-center transition-colors">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-text-secondary">...</span>
+<button class="w-8 h-8 rounded border border-border text-text-main hover:bg-muted font-medium text-sm flex items-center justify-center transition-colors">5</button>
+</div>
+<button class="p-1 rounded border border-border text-text-secondary hover:bg-muted hover:text-text-main transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cài đặt cửa hàng - Minimart Sơn Lộc</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Be Vietnam Pro & Public Sans (as per config, but mostly Be Vietnam Pro) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF',
+                        },
+                        accent: '#EA580C',
+                        background: '#F8FAFC',
+                        surface: '#FFFFFF',
+                        text: {
+                            primary: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8',
+                        },
+                        muted: '#F1F5F9',
+                        border: '#E2E8F0',
+                        success: {
+                            DEFAULT: '#16A34A',
+                            bg: '#F0FDF4'
+                        },
+                        warning: {
+                            DEFAULT: '#D97706',
+                            bg: '#FFFBEB'
+                        },
+                        danger: {
+                            DEFAULT: '#DC2626',
+                            bg: '#FEF2F2'
+                        },
+                        info: {
+                            DEFAULT: '#0284C7',
+                            bg: '#F0F9FF'
+                        }
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.25rem',
+                        'button': '8px',
+                        'input': '8px',
+                        'card': '12px',
+                        'panel': '12px',
+                        'modal': '16px',
+                        'sheet': '16px',
+                        'full': '9999px'
+                    },
+                    spacing: {
+                        'page-mobile': '16px',
+                        'page-desktop': '32px',
+                    },
+                    fontFamily: {
+                        headline: ["Be Vietnam Pro", "sans-serif"],
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"],
+                        label: ["Public Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        'caption': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+                        'secondary': ['14px', { lineHeight: '22px' }],
+                        'body': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+                        'button': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+                        'section': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+                        'title': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+                        'title-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8FAFC;
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #1D4ED8;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #1D4ED8;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary min-h-screen font-body flex">
+<!-- JSON Injected Component: SideNavBar -->
+<nav class="bg-white fixed left-0 top-0 h-screen w-[260px] border-r border-[#E2E8F0] flex flex-col h-full py-6 px-4 hidden md:flex z-40">
+<div class="mb-8 px-4">
+<h1 class="text-xl font-headline font-bold text-[#1D4ED8]">Minimart Sơn Lộc</h1>
+<p class="text-secondary text-text-secondary mt-1">Chủ cửa hàng (OWNER)</p>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span>Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">category</span>
+<span>Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span>Tồn kho</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span>Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Báo cáo</span>
+</a>
+<!-- ACTIVE ITEM -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-button bg-[#EFF6FF] text-[#1D4ED8] font-semibold border-r-4 border-[#1D4ED8] font-body text-base leading-relaxed opacity-90 scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Cài đặt</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-border">
+<a class="flex items-center gap-3 px-4 py-3 rounded-button text-[#64748B] hover:bg-[#F1F5F9] transition-colors font-body text-base leading-relaxed" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-[260px] flex flex-col min-h-screen">
+<!-- JSON Injected Component: TopNavBar -->
+<header class="bg-white border-b border-[#E2E8F0] flex justify-between items-center h-16 px-8 docked full-width top-0 sticky z-30 font-body text-sm">
+<div class="flex items-center gap-4 hidden md:flex">
+<!-- Navigation links hidden on desktop as they are in SideNav, or as breadcrumbs if applicable.
+                     The JSON indicates navigation_links: ["Trang chủ", "Sản phẩm"], but layout instructions say 
+                     "hidden md:flex, TopAppBar". Following strict JSON for TopNavBar: -->
+<nav class="flex gap-6">
+<a class="text-[#64748B] hover:text-[#1D4ED8] cursor-pointer transition-all" href="#">Trang chủ</a>
+<a class="text-[#64748B] hover:text-[#1D4ED8] cursor-pointer transition-all" href="#">Sản phẩm</a>
+</nav>
+</div>
+<div class="flex items-center gap-6 ml-auto">
+<span class="text-[#64748B] font-semibold">0912.345.678</span>
+<button class="text-[#64748B] hover:text-[#1D4ED8] transition-colors h-11 w-11 flex items-center justify-center rounded-full hover:bg-muted">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-border">
+<img alt="Sơn Lộc Admin" class="w-full h-full object-cover" data-alt="A small, professional avatar portrait of a store administrator, brightly lit, high key lighting, clean corporate style, light mode aesthetic, crisp and clear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSe8sk5BMqqMCZVf9wIHv1H8Slu9Ci7cpvYvALXLo_mqxCzBd7PihIav-NTozVnC2CltxH5Eo2pAru89BjePdO2NKPCEOBZMVkRLJFmZ4t_Q3ETTo8FGdQqjme1bHCM6ddrjQhPnTzWAg53ynTWlL6JJEg5Tlgamabm5nlMgREQ74kftZ3ZGziXG3Gq5BqTDgpkgyOzPG8tFfg21smN0brblgM1KGLO_HdqVTkO6ViFWuWlcJR_OZNwcESEvzg02rLqhd9FTVr5ws"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-page-mobile md:p-page-desktop pb-24 md:pb-32 max-w-[1280px] w-full mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<nav class="text-secondary text-text-secondary mb-2 flex items-center gap-2">
+<span>Quản trị</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-text-primary">Cài đặt</span>
+</nav>
+<h1 class="text-title">Cài đặt cửa hàng</h1>
+<!-- Tab Navigation -->
+<div class="flex border-b border-border mt-6">
+<button class="px-6 py-3 font-semibold text-primary border-b-2 border-primary -mb-[1px]">Cửa hàng</button>
+<button class="px-6 py-3 text-secondary text-text-secondary hover:text-text-primary transition-colors">Nhân viên</button>
+</div>
+</div>
+<!-- Bento-style Grid Layout for Forms -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Wider for main details) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Thông tin chung Card -->
+<section class="bg-surface rounded-card border border-border p-6">
+<h2 class="text-section mb-6">Thông tin chung</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Tên cửa hàng</label>
+<input class="w-full h-11 px-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body" type="text" value="Minimart Sơn Lộc"/>
+</div>
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Hotline liên hệ</label>
+<input class="w-full h-11 px-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body" type="text" value="0912.345.678"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-secondary font-medium">Địa chỉ cửa hàng</label>
+<input class="w-full h-11 px-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body" type="text" value="123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-secondary font-medium">Giờ mở cửa</label>
+<input class="w-full h-11 px-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body" type="text" value="8:00 - 21:30 hàng ngày"/>
+</div>
+</div>
+</section>
+<!-- Chính sách cửa hàng Card -->
+<section class="bg-surface rounded-card border border-border p-6">
+<h2 class="text-section mb-6">Chính sách cửa hàng</h2>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Chính sách giao hàng</label>
+<textarea class="w-full p-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body resize-none" rows="4">Giao hàng trong vòng 2h nội thành TP.HCM. Đối với các khu vực khác, thời gian giao hàng từ 1-3 ngày làm việc.</textarea>
+</div>
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Chính sách đổi trả</label>
+<textarea class="w-full p-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body resize-none" rows="4">Đổi trả miễn phí trong vòng 7 ngày đối với các sản phẩm lỗi do nhà sản xuất. Sản phẩm đổi trả phải còn nguyên tem mác và hóa đơn mua hàng.</textarea>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Settings & Toggles) -->
+<div class="space-y-6">
+<!-- Vận chuyển & Tồn kho Card -->
+<section class="bg-surface rounded-card border border-border p-6">
+<h2 class="text-section mb-6">Vận chuyển &amp; Tồn kho</h2>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Phí vận chuyển cố định</label>
+<div class="relative">
+<input class="w-full h-11 pl-4 pr-12 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body text-right font-medium" type="text" value="30.000"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary">đ</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Ngưỡng miễn phí vận chuyển</label>
+<div class="relative">
+<input class="w-full h-11 pl-4 pr-12 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body text-right font-medium" type="text" value="500.000"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary">đ</span>
+</div>
+</div>
+<hr class="border-border"/>
+<div class="space-y-2">
+<label class="block text-secondary font-medium">Ngưỡng cảnh báo sắp hết hàng</label>
+<div class="flex items-center gap-3">
+<input class="w-24 h-11 px-4 rounded-input border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-body text-center" type="number" value="5"/>
+<span class="text-secondary text-text-secondary">sản phẩm</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Phương thức thanh toán Card -->
+<section class="bg-surface rounded-card border border-border p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h2 class="text-section">Phương thức thanh toán</h2>
+</div>
+<div class="space-y-5">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between">
+<span class="text-body font-medium">Thanh toán khi nhận hàng (COD)</span>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-border cursor-pointer transition-colors duration-200" for="toggle1"></label>
+</div>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between">
+<span class="text-body font-medium">Thanh toán online SePay (VietQR)</span>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-border cursor-pointer transition-colors duration-200" for="toggle2"></label>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 rounded-panel bg-info-bg flex items-start gap-3">
+<span class="material-symbols-outlined text-info text-xl mt-0.5">info</span>
+<p class="text-caption text-info">Ít nhất một phương thức thanh toán phải được bật để khách hàng có thể hoàn tất đơn đặt hàng.</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Action Bar -->
+<div class="sticky bottom-0 left-0 w-full bg-white border-t border-border p-4 px-8 flex justify-end items-center z-30 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<button class="bg-primary hover:bg-primary-hover text-white h-11 px-8 rounded-button text-button transition-colors min-w-[140px] flex items-center justify-center">
+                Lưu thay đổi
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Khuyến mãi - Minimart Sơn Lộc Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            surface: '#EFF6FF',
+                        },
+                        accent: {
+                            DEFAULT: '#EA580C',
+                        },
+                        page: {
+                            bg: '#F8FAFC',
+                        },
+                        surface: {
+                            DEFAULT: '#FFFFFF',
+                        },
+                        text: {
+                            DEFAULT: '#0F172A',
+                            secondary: '#64748B',
+                            placeholder: '#94A3B8',
+                        },
+                        muted: {
+                            DEFAULT: '#F1F5F9',
+                        },
+                        border: {
+                            DEFAULT: '#E2E8F0',
+                        },
+                        success: {
+                            DEFAULT: '#16A34A',
+                            bg: '#F0FDF4',
+                        },
+                        warning: {
+                            DEFAULT: '#D97706',
+                            bg: '#FFFBEB',
+                        },
+                        danger: {
+                            DEFAULT: '#DC2626',
+                            bg: '#FEF2F2',
+                        },
+                        info: {
+                            DEFAULT: '#0284C7',
+                            bg: '#F0F9FF',
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "8px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    spacing: {},
+                    fontFamily: {
+                        "headline": ["Be Vietnam Pro", "sans-serif"],
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Be Vietnam Pro", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        "page-title": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "section-title": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "body": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+                        "secondary": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+                        "caption": ["12px", { lineHeight: "18px", fontWeight: "500" }],
+                        "button": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    </style>
+</head>
+<body class="font-body bg-page-bg text-text text-body min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface flex flex-col py-6 px-4 border-r border-border z-20">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
+                M
+            </div>
+<div>
+<h1 class="text-xl font-headline font-bold text-primary truncate" title="Minimart Sơn Lộc">Minimart Sơn Lộc</h1>
+<p class="text-secondary text-text-secondary caption truncate">Chủ cửa hàng (OWNER)</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto overflow-x-hidden no-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+<span>Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span>Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span>
+<span>Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">layers</span>
+<span>Tồn kho</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span>Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-surface text-primary font-semibold border-r-4 border-primary transition-colors opacity-90 scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sell</span>
+<span>Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bar_chart</span>
+<span>Báo cáo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-muted hover:text-text transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Cài đặt</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-border">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-text-secondary hover:bg-danger-bg hover:text-danger transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span>Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface flex justify-between items-center h-16 px-8 border-b border-border sticky top-0 z-10 w-full">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-placeholder text-xl">search</span>
+<input class="w-full bg-muted border-none rounded-DEFAULT pl-10 pr-4 py-2 text-secondary focus:ring-1 focus:ring-primary outline-none" placeholder="Tìm kiếm nhanh..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-text-secondary hover:text-primary transition-all relative cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full"></span>
+</button>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold text-text">Sơn Lộc Admin</p>
+<p class="text-caption text-text-secondary">0912.345.678</p>
+</div>
+<img alt="Sơn Lộc Admin" class="w-10 h-10 rounded-full object-cover border border-border" data-alt="A professional headshot of a Vietnamese male store admin, well-lit, clean background, modern light-mode aesthetic, corporate style, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmZ_5vVhhsotcHO5yWsJ6AcwZKPpYQQfJeAZFJ4FM7yBt__B-qBqx5yhWxmC-ePhWoddnIwLdY1dIpmyb5lcHi8Wzo69p9IictSJqckKcFjz3M7Az9L7JJxIXivr85axRdauX6ANQNuhvUgAvuCakibQWPM8aqDQhe3TNE12GQhyl-zaoto-NV73HhAKkhrJIz9wH2MsXiYd4vXcqkLITJEr7fJWoBHBBLr1mUdB0Fug1YZly2tP6ZLmagscGs9LkkwHYOUR87FVQ"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-8 max-w-[1280px] w-full mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+<h2 class="text-page-title text-text font-headline">Khuyến mãi</h2>
+<button class="bg-primary hover:bg-primary-hover text-white rounded-DEFAULT px-4 py-2 text-button flex items-center gap-2 transition-colors min-h-[44px]">
+<span class="material-symbols-outlined">add</span>
+                    Tạo khuyến mãi
+                </button>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- Card 1 -->
+<div class="bg-surface p-5 rounded-lg border border-border flex flex-col gap-2">
+<div class="flex justify-between items-center text-text-secondary">
+<span class="text-secondary font-medium">Tổng khuyến mãi</span>
+<span class="material-symbols-outlined text-lg">local_offer</span>
+</div>
+<div class="text-[32px] font-bold text-text leading-none mt-2">124</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface p-5 rounded-lg border border-border flex flex-col gap-2">
+<div class="flex justify-between items-center text-text-secondary">
+<span class="text-secondary font-medium">Đang chạy</span>
+<span class="material-symbols-outlined text-lg text-success">play_circle</span>
+</div>
+<div class="flex items-end gap-3 mt-2">
+<span class="text-[32px] font-bold text-text leading-none">12</span>
+<span class="bg-success-bg text-success text-caption px-2 py-0.5 rounded-full font-semibold mb-1">Active</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface p-5 rounded-lg border border-border flex flex-col gap-2">
+<div class="flex justify-between items-center text-text-secondary">
+<span class="text-secondary font-medium">Sắp diễn ra</span>
+<span class="material-symbols-outlined text-lg text-info">schedule</span>
+</div>
+<div class="flex items-end gap-3 mt-2">
+<span class="text-[32px] font-bold text-text leading-none">5</span>
+<span class="bg-info-bg text-info text-caption px-2 py-0.5 rounded-full font-semibold mb-1">Upcoming</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface p-5 rounded-lg border border-border flex flex-col gap-2">
+<div class="flex justify-between items-center text-text-secondary">
+<span class="text-secondary font-medium">Đã kết thúc</span>
+<span class="material-symbols-outlined text-lg">stop_circle</span>
+</div>
+<div class="flex items-end gap-3 mt-2">
+<span class="text-[32px] font-bold text-text leading-none">107</span>
+<span class="bg-muted text-text-secondary text-caption px-2 py-0.5 rounded-full font-semibold mb-1">Ended</span>
+</div>
+</div>
+</div>
+<!-- Filter & List Area -->
+<div class="bg-surface rounded-lg border border-border flex flex-col">
+<!-- Filters -->
+<div class="p-4 border-b border-border flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/30 rounded-t-lg">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-placeholder text-xl">search</span>
+<input class="w-full bg-surface border border-border rounded-DEFAULT pl-10 pr-4 py-2 text-secondary focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Tìm tên khuyến mãi, mã voucher..." type="text"/>
+</div>
+<div class="flex w-full md:w-auto gap-3">
+<select class="flex-1 md:flex-none bg-surface border border-border rounded-DEFAULT px-3 py-2 text-secondary focus:ring-1 focus:ring-primary outline-none appearance-none pr-8 relative min-h-[44px]">
+<option>Tất cả trạng thái</option>
+<option>Đang chạy</option>
+<option>Sắp diễn ra</option>
+<option>Đã kết thúc</option>
+</select>
+<select class="flex-1 md:flex-none bg-surface border border-border rounded-DEFAULT px-3 py-2 text-secondary focus:ring-1 focus:ring-primary outline-none appearance-none pr-8 min-h-[44px]">
+<option>Tất cả loại</option>
+<option>Giảm theo %</option>
+<option>Giảm số tiền</option>
+</select>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead>
+<tr class="bg-page-bg border-b border-border text-text-secondary text-caption uppercase tracking-wider">
+<th class="px-6 py-4 font-semibold">Tên chương trình / Mã</th>
+<th class="px-6 py-4 font-semibold">Loại &amp; Mức giảm</th>
+<th class="px-6 py-4 font-semibold">Phạm vi</th>
+<th class="px-6 py-4 font-semibold">Lượt dùng</th>
+<th class="px-6 py-4 font-semibold">Thời gian</th>
+<th class="px-6 py-4 font-semibold">Trạng thái</th>
+<th class="px-6 py-4 font-semibold text-center">Bật/Tắt</th>
+<th class="px-6 py-4 font-semibold text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border text-secondary">
+<!-- Row 1 -->
+<tr class="hover:bg-muted/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-text mb-1">Mừng Lễ Quốc Khánh 2/9</div>
+<div class="inline-block bg-[#FFF0E6] text-accent border border-[#FED7AA] px-2 py-0.5 rounded text-caption font-bold tracking-wide">QUOCKHANH24</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-semibold text-text">-15%</span>
+<div class="text-caption text-text-secondary">Tối đa 50k</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-muted px-2 py-1 rounded text-caption">Toàn bộ đơn hàng</span>
+</td>
+<td class="px-6 py-4">
+<div class="w-full bg-muted rounded-full h-1.5 mb-1 mt-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 24%"></div>
+</div>
+<div class="text-caption text-text-secondary">12/50</div>
+</td>
+<td class="px-6 py-4 text-caption">
+<div>20/08/2026 00:00</div>
+<div class="text-text-secondary">30/08/2026 23:59</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-success-bg text-success px-2.5 py-1 rounded-full text-caption font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span> Đang chạy
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-primary p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-danger p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-muted/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium text-text mb-1">Giảm giá Nồi Chảo Sunhouse</div>
+<div class="inline-block bg-[#FFF0E6] text-accent border border-[#FED7AA] px-2 py-0.5 rounded text-caption font-bold tracking-wide">SUNHOUSE50K</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-semibold text-text">-50.000đ</span>
+<div class="text-caption text-text-secondary">Đơn từ 300k</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-muted px-2 py-1 rounded text-caption">DM: Nồi chảo</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-text">Không giới hạn</span>
+</td>
+<td class="px-6 py-4 text-caption">
+<div>01/09/2026 00:00</div>
+<div class="text-text-secondary">15/09/2026 23:59</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-info-bg text-info px-2.5 py-1 rounded-full text-caption font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-info"></span> Sắp diễn ra
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-secondary hover:text-primary p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-danger p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-muted/50 transition-colors bg-page-bg/30">
+<td class="px-6 py-4">
+<div class="font-medium text-text-secondary mb-1">Flash Sale Tháng 7</div>
+<div class="inline-block bg-muted text-text-secondary border border-border px-2 py-0.5 rounded text-caption font-bold tracking-wide">FSJULY</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">
+<span class="font-semibold">-20%</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-muted px-2 py-1 rounded text-caption text-text-secondary">Sản phẩm chọn lọc</span>
+</td>
+<td class="px-6 py-4 text-text-secondary">
+<div class="w-full bg-border rounded-full h-1.5 mb-1 mt-2">
+<div class="bg-text-secondary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<div class="text-caption">100/100</div>
+</td>
+<td class="px-6 py-4 text-caption text-text-secondary">
+<div>01/07/2026</div>
+<div>31/07/2026</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 bg-muted text-text-secondary px-2.5 py-1 rounded-full text-caption font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-text-secondary"></span> Đã kết thúc
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<label class="relative inline-flex items-center cursor-not-allowed opacity-50">
+<input class="sr-only peer" disabled="" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-border rounded-full peer after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-placeholder p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center cursor-not-allowed"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-placeholder p-1 min-w-[32px] min-h-[32px] inline-flex items-center justify-center cursor-not-allowed"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-secondary bg-surface rounded-b-lg">
+<div class="text-text-secondary">
+                        Hiển thị <span class="font-medium text-text">1-3</span> trên <span class="font-medium text-text">124</span> khuyến mãi
+                    </div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border text-text-placeholder hover:bg-muted transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-medium text-sm transition-colors">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border text-text hover:bg-muted transition-colors font-medium text-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border text-text hover:bg-muted transition-colors font-medium text-sm">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-text-secondary">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border text-text hover:bg-muted transition-colors font-medium text-sm">12</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border text-text hover:bg-muted transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
