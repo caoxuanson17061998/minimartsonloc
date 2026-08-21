@@ -52,9 +52,17 @@ export const authConfig: NextAuthConfig = {
         return Response.redirect(new URL("/tai-khoan", nextUrl));
       }
 
-      // If customer visits customer auth routes while logged in
+      // If user visits customer auth routes while logged in
       if (isCustomerAuthRoute && isLoggedIn) {
+        if (role === "OWNER" || role === "STAFF") {
+          return Response.redirect(new URL("/admin", nextUrl));
+        }
         return Response.redirect(new URL("/tai-khoan", nextUrl));
+      }
+
+      // If admin/staff visits customer account routes (/tai-khoan)
+      if (isCustomerAccountRoute && isLoggedIn && (role === "OWNER" || role === "STAFF")) {
+        return Response.redirect(new URL("/admin", nextUrl));
       }
 
       // If user visits protected customer account routes

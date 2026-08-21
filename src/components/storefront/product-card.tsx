@@ -8,7 +8,7 @@ import { formatVnd, formatDiscountPercent } from "@/shared/format";
 import { useCart } from "./cart-context";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import type { StorefrontProductItem } from "@/modules/catalog/product.service";
+import type { StorefrontProductItem } from "@/modules/catalog/types";
 
 interface ProductCardProps {
   product: StorefrontProductItem;
@@ -27,7 +27,11 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
     product?.stockStatus === "OUT_OF_STOCK" ||
     (product?.totalStock ?? 0) <= 0 ||
     variantStockSum <= 0;
-  const isLowStock = !isOutOfStock && product?.stockStatus === "LOW_STOCK";
+
+  // Ẩn sản phẩm hết hàng khỏi danh sách sản phẩm
+  if (isOutOfStock) {
+    return null;
+  }
 
   // Check if product has real variant options
   const hasMultipleVariants =
@@ -45,9 +49,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
 
   return (
     <div
-      className={`group relative flex flex-col bg-card rounded-xl border border-border overflow-hidden transition-all duration-200 hover:shadow-md hover:border-primary/30 ${
-        isOutOfStock ? "opacity-80" : ""
-      } ${className}`}
+      className={`group relative flex flex-col bg-card rounded-xl border border-border overflow-hidden transition-all duration-200 hover:shadow-md hover:border-primary/30 ${className}`}
     >
       {/* 1:1 Aspect Ratio Image Container */}
       <Link
@@ -76,17 +78,6 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
             {formatDiscountPercent(product.discountPercentage)}
           </Badge>
         )}
-
-        {/* Stock Badges (Only shown for Low Stock or Out of Stock) */}
-        {isOutOfStock ? (
-          <Badge variant="destructive" className="absolute bottom-2 left-2 right-2 font-bold text-xs py-1 rounded-md text-center justify-center shadow-md z-20 pointer-events-none">
-            Hết hàng
-          </Badge>
-        ) : isLowStock ? (
-          <Badge variant="warning" className="absolute bottom-2 left-2 font-semibold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
-            {product.stockLabel}
-          </Badge>
-        ) : null}
       </Link>
 
       {/* Product Information */}

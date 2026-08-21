@@ -15,6 +15,10 @@ export default async function CustomerAccountPage() {
     redirect("/tai-khoan/dang-nhap");
   }
 
+  if (actor.role === "OWNER" || actor.role === "STAFF") {
+    redirect("/admin");
+  }
+
   const customer = await customerService.getCustomerProfile(actor.userId);
   if (!customer) {
     redirect("/tai-khoan/dang-nhap");

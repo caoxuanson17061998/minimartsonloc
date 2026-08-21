@@ -7,7 +7,7 @@ import { calculateEffectivePrice } from "../promotion/pricing.engine";
 import { productSchema, type ProductInput, type ProductListFilter, type StorefrontProductFilter } from "./schema";
 import { toSlug, removeVietnameseTones } from "@/shared/vietnamese";
 import { runInTransaction } from "@/lib/transaction";
-import type { Banner, Category, StoreSettings, ProductVariant } from "@prisma/client";
+import type { Banner, Category, StoreSettings } from "@prisma/client";
 import type { PromotionWithTargets } from "../promotion/types";
 import {
   ForbiddenError,
@@ -16,31 +16,13 @@ import {
   NotFoundError,
 } from "@/shared/errors";
 import type { CurrentActor } from "@/lib/actor";
+import type {
+  StorefrontProductItem,
+  ProcessedVariant,
+  StorefrontProductDetail,
+} from "./types";
 
-export type StorefrontProductItem = ProductWithRelations & {
-  effectivePrice: number;
-  basePrice: number;
-  isDiscounted: boolean;
-  discountPercentage: number;
-  appliedPromotionName: string | null;
-  stockStatus: "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK";
-  stockLabel: string;
-  primaryImage: string;
-};
-
-export type ProcessedVariant = ProductVariant & {
-  effectivePrice: number;
-  basePrice: number;
-  isDiscounted: boolean;
-  discountPercentage: number;
-  appliedPromotionName: string | null;
-  stockStatus: "IN_STOCK" | "LOW_STOCK" | "OUT_OF_STOCK";
-  stockLabel: string;
-};
-
-export type StorefrontProductDetail = Omit<StorefrontProductItem, "variants"> & {
-  variants: ProcessedVariant[];
-};
+export type { StorefrontProductItem, ProcessedVariant, StorefrontProductDetail };
 
 export class ProductService {
   constructor(

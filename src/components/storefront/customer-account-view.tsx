@@ -22,11 +22,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Pagination } from "@/components/ui/pagination";
 import type { CustomerDetailDTO } from "@/modules/customer/types";
 
 interface CustomerAccountViewProps {
   customer: CustomerDetailDTO;
 }
+
+const ORDERS_PAGE_SIZE = 5;
 
 export function CustomerAccountView({ customer }: CustomerAccountViewProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -35,6 +38,7 @@ export function CustomerAccountView({ customer }: CustomerAccountViewProps) {
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [orderPage, setOrderPage] = useState(1);
 
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -219,57 +223,70 @@ export function CustomerAccountView({ customer }: CustomerAccountViewProps) {
                   </Button>
                 </div>
               ) : (
-                <div className="divide-y divide-border">
-                  {customer.orders.map((order) => {
-                    const firstItem = order.items[0];
-                    return (
-                      <div
-                        key={order.id}
-                        className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
-                      >
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2.5">
-                            <Link
-                              href={`/tai-khoan/don-hang/${order.code}`}
-                              className="font-bold text-primary text-sm hover:underline"
-                            >
-                              #{order.code}
-                            </Link>
-                            <OrderStatusBadge status={order.status} />
-                          </div>
-                          <p className="text-xs text-muted-foreground">
-                            {formatDateTime(order.createdAt)}
-                          </p>
-                          <p className="text-xs font-medium text-foreground">
-                            {firstItem?.productName || "Sản phẩm"}
-                            {order.items.length > 1 && ` (+${order.items.length - 1} sản phẩm khác)`}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between sm:justify-end gap-4">
-                          <div className="text-left sm:text-right">
-                            <span className="text-[11px] text-muted-foreground block">Tổng tiền:</span>
-                            <span className="text-sm font-bold text-foreground tabular-nums">
-                              {formatCurrency(order.total)}
-                            </span>
-                          </div>
-
-                          <Button
-                            asChild
-                            variant="secondary"
-                            size="sm"
-                            className="gap-1 shrink-0"
+                <>
+                  <div className="divide-y divide-border">
+                    {customer.orders
+                      .slice((orderPage - 1) * ORDERS_PAGE_SIZE, orderPage * ORDERS_PAGE_SIZE)
+                      .map((order) => {
+                        const firstItem = order.items[0];
+                        return (
+                          <div
+                            key={order.id}
+                            className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                           >
-                            <Link href={`/tai-khoan/don-hang/${order.code}`}>
-                              <Eye className="w-3.5 h-3.5" />
-                              <span>Chi tiết</span>
-                            </Link>
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2.5">
+                                <Link
+                                  href={`/tai-khoan/don-hang/${order.code}`}
+                                  className="font-bold text-primary text-sm hover:underline"
+                                >
+                                  #{order.code}
+                                </Link>
+                                <OrderStatusBadge status={order.status} />
+                              </div>
+                              <p className="text-xs text-muted-foreground">
+                                {formatDateTime(order.createdAt)}
+                              </p>
+                              <p className="text-xs font-medium text-foreground">
+                                {firstItem?.productName || "Sản phẩm"}
+                                {order.items.length > 1 && ` (+${order.items.length - 1} sản phẩm khác)`}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center justify-between sm:justify-end gap-4">
+                              <div className="text-left sm:text-right">
+                                <span className="text-[11px] text-muted-foreground block">Tổng tiền:</span>
+                                <span className="text-sm font-bold text-foreground tabular-nums">
+                                  {formatCurrency(order.total)}
+                                </span>
+                              </div>
+
+                              <Button
+                                asChild
+                                variant="secondary"
+                                size="sm"
+                                className="gap-1 shrink-0"
+                              >
+                                <Link href={`/tai-khoan/don-hang/${order.code}`}>
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>Chi tiết</span>
+                                </Link>
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+
+                  <Pagination
+                    currentPage={orderPage}
+                    totalPages={Math.ceil(customer.orders.length / ORDERS_PAGE_SIZE) || 1}
+                    totalItems={customer.orders.length}
+                    pageSize={ORDERS_PAGE_SIZE}
+                    itemLabel="đơn hàng"
+                    onPageChange={(p) => setOrderPage(p)}
+                  />
+                </>
               )}
             </CardContent>
           </Card>

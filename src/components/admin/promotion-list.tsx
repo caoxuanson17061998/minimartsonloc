@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Tag,
@@ -43,6 +43,7 @@ import {
   togglePromotionActiveAction,
   deletePromotionAction,
 } from "@/modules/promotion/promotion.actions";
+import { Pagination } from "@/components/ui/pagination";
 import type {
   PromotionItemDTO,
   PromotionStatsDTO,
@@ -54,12 +55,15 @@ interface PromotionListProps {
   initialStats: PromotionStatsDTO;
 }
 
+const PAGE_SIZE = 10;
+
 export function PromotionList({ initialItems, initialStats }: PromotionListProps) {
   const [items, setItems] = useState<PromotionItemDTO[]>(initialItems);
   const [stats, setStats] = useState<PromotionStatsDTO>(initialStats);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | PromotionDerivedStatus>("ALL");
   const [typeFilter, setTypeFilter] = useState<"ALL" | "PERCENT" | "FIXED">("ALL");
+  const [page, setPage] = useState(1);
 
   // Toggle switch state
   const [togglingId, setTogglingId] = useState<string | null>(null);
@@ -68,6 +72,11 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
   const [deletingPromo, setDeletingPromo] = useState<PromotionItemDTO | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+
+  // Reset page khi thay đổi bộ lọc
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery, statusFilter, typeFilter]);
 
   // Lọc client-side
   const filteredItems = items.filter((item) => {
@@ -88,6 +97,9 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
 
     return true;
   });
+
+  const totalPages = Math.ceil(filteredItems.length / PAGE_SIZE) || 1;
+  const displayedItems = filteredItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   // Toggle Active/Inactive
   const handleToggleActive = async (item: PromotionItemDTO) => {
@@ -370,7 +382,7 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredItems.map((item) => {
+                {displayedItems.map((item) => {
                   const isToggling = togglingId === item.id;
                   const usePercent =
                     item.maxUses && item.maxUses > 0
@@ -512,7 +524,7 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
 
           {/* Mobile Cards View */}
           <div className="md:hidden space-y-3">
-            {filteredItems.map((item) => {
+            {displayedItems.map((item) => {
               const isToggling = togglingId === item.id;
               const usePercent =
                 item.maxUses && item.maxUses > 0
@@ -617,6 +629,15 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
               );
             })}
           </div>
+
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalItems={filteredItems.length}
+            pageSize={PAGE_SIZE}
+            itemLabel="khuyến mãi"
+            onPageChange={setPage}
+          />
         </>
       )}
 

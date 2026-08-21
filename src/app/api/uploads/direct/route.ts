@@ -4,6 +4,9 @@ import { uploadToStorage, validateImageUpload } from "@/lib/r2";
 import { basename } from "path";
 import { randomUUID } from "crypto";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function POST(req: NextRequest) {
   try {
     const actor = await getCurrentActor();
@@ -25,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const contentType = file.type || "image/jpeg";
-    validateImageUpload(contentType, file.size);
+    validateImageUpload(contentType, file.size, file.name);
 
     const { searchParams } = new URL(req.url);
     const rawKey = searchParams.get("key");
@@ -43,6 +46,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, publicUrl });
   } catch (error: unknown) {
+    console.error("Lỗi tải ảnh /api/uploads/direct:", error);
     const message = error instanceof Error ? error.message : "Tải ảnh thất bại.";
     return NextResponse.json({ error: message }, { status: 400 });
   }

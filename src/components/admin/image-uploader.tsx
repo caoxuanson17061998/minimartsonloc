@@ -17,12 +17,13 @@ interface ImageUploaderProps {
   images: UploadedImageItem[];
   onChange: (images: UploadedImageItem[]) => void;
   maxImages?: number;
+  aspectRatio?: "square" | "banner";
 }
 
 /**
  * Nén ảnh client-side bằng HTML5 Canvas
  */
-async function compressImage(file: File, maxDimension = 1200, quality = 0.85): Promise<Blob> {
+async function compressImage(file: File, maxDimension = 1920, quality = 0.88): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const img = document.createElement("img");
     const reader = new FileReader();
@@ -75,7 +76,12 @@ async function compressImage(file: File, maxDimension = 1200, quality = 0.85): P
   });
 }
 
-export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploaderProps) {
+export function ImageUploader({
+  images,
+  onChange,
+  maxImages = 8,
+  aspectRatio = "square",
+}: ImageUploaderProps) {
   const [uploading, setUploading] = React.useState(false);
   const [uploadError, setUploadError] = React.useState<string | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -109,8 +115,12 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
         });
 
         if (!presignRes.ok) {
-          const errData = await presignRes.json();
-          throw new Error(errData.error || "Không thể cấp URL upload ảnh.");
+          let errMessage = "Không thể cấp URL upload ảnh.";
+          try {
+            const errData = await presignRes.json();
+            if (errData.error) errMessage = errData.error;
+          } catch {}
+          throw new Error(errMessage);
         }
 
         const presignData = await presignRes.json();
@@ -125,7 +135,12 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
         });
 
         if (!uploadRes.ok) {
-          throw new Error("Lỗi khi tải file lên máy chủ lưu trữ.");
+          let errMessage = "Lỗi khi tải file lên máy chủ lưu trữ.";
+          try {
+            const errData = await uploadRes.json();
+            if (errData.error) errMessage = errData.error;
+          } catch {}
+          throw new Error(errMessage);
         }
 
         const uploadData = await uploadRes.json();
@@ -182,8 +197,8 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          multiple={maxImages > 1}
           className="hidden"
           onChange={(e) => handleFiles(e.target.files)}
         />
@@ -205,7 +220,9 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
                 Kéo thả ảnh hoặc bấm để chọn từ máy
               </span>
               <span className="text-xs text-muted-foreground block mt-0.5">
-                Hỗ trợ JPG, PNG, WebP (Tối đa 5MB, tỉ lệ 1:1)
+                {aspectRatio === "banner"
+                  ? "Hỗ trợ JPG, PNG, WebP (Tối đa 10MB, tỷ lệ khuyến nghị 16:9 hoặc 3:1)"
+                  : "Hỗ trợ JPG, PNG, WebP (Tối đa 10MB, tỷ lệ 1:1)"}
               </span>
             </div>
             <div className="flex items-center gap-2 mt-2">
@@ -229,33 +246,47 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
 
       {/* Image Preview Grid */}
       {images.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div
+          className={cn(
+            "gap-3",
+            aspectRatio === "banner"
+              ? "grid grid-cols-1"
+              : "grid grid-cols-2 sm:grid-cols-3"
+          )}
+        >
           {images.map((image, index) => (
             <div
               key={image.url + index}
-              className="group relative aspect-square rounded-lg border border-border bg-card overflow-hidden shadow-sm"
+              className={cn(
+                "group relative rounded-lg border border-border bg-card overflow-hidden shadow-sm",
+                aspectRatio === "banner"
+                  ? "aspect-[16/9] sm:aspect-[2.4/1] md:aspect-[3/1] w-full"
+                  : "aspect-square"
+              )}
             >
               <Image
                 src={image.url}
-                alt={`Ảnh sản phẩm ${index + 1}`}
+                alt={aspectRatio === "banner" ? "Hình ảnh banner" : `Ảnh sản phẩm ${index + 1}`}
                 fill
-                sizes="(max-width: 768px) 50vw, 33vw"
+                sizes={aspectRatio === "banner" ? "100vw" : "(max-width: 768px) 50vw, 33vw"}
                 className="object-cover"
               />
 
               {/* Primary Image Badge */}
-              {index === 0 ? (
-                <div className="absolute top-2 left-2 z-10">
-                  <Badge className="bg-primary text-white text-[10px] px-2 py-0.5 shadow">
-                    Ảnh đại diện
-                  </Badge>
-                </div>
-              ) : (
-                <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded">
-                    #{index + 1}
-                  </span>
-                </div>
+              {aspectRatio !== "banner" && (
+                index === 0 ? (
+                  <div className="absolute top-2 left-2 z-10">
+                    <Badge className="bg-primary text-white text-[10px] px-2 py-0.5 shadow">
+                      Ảnh đại diện
+                    </Badge>
+                  </div>
+                ) : (
+                  <div className="absolute top-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded">
+                      #{index + 1}
+                    </span>
+                  </div>
+                )
               )}
 
               {/* Delete Button */}

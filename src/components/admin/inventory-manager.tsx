@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Search,
@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/dialog";
 import { formatVnd } from "@/shared/format";
 import { updateStockAction, getInventoryLogsAction } from "@/modules/inventory/inventory.actions";
+import { Pagination } from "@/components/ui/pagination";
 import type {
   InventoryItemDTO,
   InventoryStatsDTO,
@@ -51,6 +52,8 @@ interface InventoryManagerProps {
   lowStockThreshold: number;
 }
 
+const PAGE_SIZE = 15;
+
 export function InventoryManager({
   initialItems,
   initialStats,
@@ -61,6 +64,7 @@ export function InventoryManager({
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | StockStatus>("ALL");
   const [sortBy, setSortBy] = useState<"stock_asc" | "stock_desc" | "name_asc">("stock_asc");
+  const [page, setPage] = useState(1);
 
   // State quản lý số lượng đang sửa trên từng item
   const [editingStock, setEditingStock] = useState<Record<string, number>>(() => {
@@ -79,6 +83,11 @@ export function InventoryManager({
   const [selectedVariantForLogs, setSelectedVariantForLogs] = useState<InventoryItemDTO | null>(null);
   const [logs, setLogs] = useState<InventoryLogDTO[]>([]);
   const [loadingLogs, setLoadingLogs] = useState(false);
+
+  // Reset page khi thay đổi bộ lọc
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery, statusFilter, sortBy]);
 
   // Lọc và sắp xếp client-side cho mượt mà
   const filteredItems = items
@@ -106,6 +115,9 @@ export function InventoryManager({
       }
       return a.productName.localeCompare(b.productName, "vi");
     });
+
+  const totalPages = Math.ceil(filteredItems.length / PAGE_SIZE) || 1;
+  const displayedItems = filteredItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   // Điều chỉnh số lượng
   const handleStockChange = (variantId: string, delta: number) => {
@@ -404,7 +416,7 @@ export function InventoryManager({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredItems.map((item) => {
+                {displayedItems.map((item) => {
                   const currentEditQty = editingStock[item.variantId] ?? item.stockQty;
                   const isModified = currentEditQty !== item.stockQty;
                   const isSaving = savingVariantId === item.variantId;
@@ -557,7 +569,7 @@ export function InventoryManager({
 
           {/* Mobile Card View */}
           <div className="md:hidden space-y-3">
-            {filteredItems.map((item) => {
+            {displayedItems.map((item) => {
               const currentEditQty = editingStock[item.variantId] ?? item.stockQty;
               const isModified = currentEditQty !== item.stockQty;
               const isSaving = savingVariantId === item.variantId;
@@ -687,6 +699,15 @@ export function InventoryManager({
               );
             })}
           </div>
+
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalItems={filteredItems.length}
+            pageSize={PAGE_SIZE}
+            itemLabel="mặt hàng"
+            onPageChange={setPage}
+          />
         </>
       )}
 

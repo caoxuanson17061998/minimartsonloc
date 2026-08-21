@@ -14,7 +14,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ImageUploader, type UploadedImageItem } from "./image-uploader";
 import { VariantEditor } from "./variant-editor";
 import { createProductAction, updateProductAction } from "@/modules/catalog/product.actions";
-import type { ProductWithRelations } from "@/modules/catalog/product.repository";
+import type { ProductWithRelations } from "@/modules/catalog/types";
 import type { Category } from "@prisma/client";
 import type { ProductVariantInput } from "@/modules/catalog/schema";
 import { AlertCircle, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
@@ -135,7 +135,7 @@ export function ProductForm({ initialProduct, categories }: ProductFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6 pb-12 lg:pb-8">
       {/* Header with Back button */}
       <div className="flex items-center justify-between">
         <Button asChild variant="outline" size="sm">
@@ -329,7 +329,7 @@ export function ProductForm({ initialProduct, categories }: ProductFormProps) {
       </div>
 
       {/* Sticky Action Bar */}
-      <div className="sticky bottom-4 z-10 flex items-center justify-end gap-3 bg-card/80 backdrop-blur-md p-4 rounded-xl border border-border shadow-lg">
+      <div className="sticky bottom-20 lg:bottom-4 z-20 flex items-center justify-end gap-3 bg-card p-4 rounded-xl border border-border shadow-md mt-6">
         <Button asChild type="button" variant="outline">
           <Link href="/admin/san-pham">Hủy</Link>
         </Button>

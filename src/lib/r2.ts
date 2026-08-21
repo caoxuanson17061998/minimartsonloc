@@ -16,15 +16,29 @@ export interface PresignUploadResponse {
   method: "PUT" | "POST";
 }
 
-const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_MIME_TYPES = [
+  "image/jpeg",
+  "image/jpg",
+  "image/pjpeg",
+  "image/jfif",
+  "image/png",
+  "image/x-png",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+];
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
-export function validateImageUpload(contentType: string, size: number) {
-  if (!ALLOWED_MIME_TYPES.includes(contentType)) {
-    throw new Error("Định dạng ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP, GIF.");
+export function validateImageUpload(contentType: string, size: number, filename?: string) {
+  const cleanMime = (contentType || "").toLowerCase().split(";")[0].trim();
+  const ext = filename ? filename.split(".").pop()?.toLowerCase() : undefined;
+  const isAllowedExt = ext && ["jpg", "jpeg", "png", "webp", "gif", "avif"].includes(ext);
+
+  if (!ALLOWED_MIME_TYPES.includes(cleanMime) && !isAllowedExt) {
+    throw new Error("Định dạng ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP, GIF, AVIF.");
   }
   if (size > MAX_FILE_SIZE) {
-    throw new Error("Dung lượng ảnh vượt quá giới hạn 5MB.");
+    throw new Error("Dung lượng ảnh vượt quá giới hạn 10MB.");
   }
 }
 
@@ -55,10 +69,10 @@ export function getR2Client(): S3Client | null {
 export async function getPresignedUploadUrl(
   req: PresignUploadRequest
 ): Promise<PresignUploadResponse> {
-  validateImageUpload(req.contentType, req.size);
+  validateImageUpload(req.contentType, req.size, req.filename);
 
   const rawExt = (req.filename.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const allowedExts = ["jpg", "jpeg", "png", "webp", "gif"];
+  const allowedExts = ["jpg", "jpeg", "png", "webp", "gif", "avif"];
   const ext = allowedExts.includes(rawExt) ? rawExt : "jpg";
   const uniqueKey = `products/${Date.now()}-${randomUUID()}.${ext}`;
 
@@ -107,19 +121,23 @@ export async function uploadToStorage(
   const safeKey = `products/${safeFilename}`;
 
   if (s3 && bucket) {
-    await s3.send(
-      new PutObjectCommand({
-        Bucket: bucket,
-        Key: safeKey,
-        Body: buffer,
-        ContentType: contentType,
-      })
-    );
+    try {
+      await s3.send(
+        new PutObjectCommand({
+          Bucket: bucket,
+          Key: safeKey,
+          Body: buffer,
+          ContentType: contentType,
+        })
+      );
 
-    const r2PublicDomain = process.env.R2_PUBLIC_DOMAIN;
-    return r2PublicDomain
-      ? `${r2PublicDomain.replace(/\/$/, "")}/${safeKey}`
-      : `https://${bucket}.r2.dev/${safeKey}`;
+      const r2PublicDomain = process.env.R2_PUBLIC_DOMAIN;
+      return r2PublicDomain
+        ? `${r2PublicDomain.replace(/\/$/, "")}/${safeKey}`
+        : `https://${bucket}.r2.dev/${safeKey}`;
+    } catch (r2Error) {
+      console.warn("Cloudflare R2 upload failed, falling back to local upload storage:", r2Error);
+    }
   }
 
   return saveLocalUpload(safeKey, buffer);

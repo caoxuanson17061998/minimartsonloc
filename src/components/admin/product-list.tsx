@@ -32,7 +32,7 @@ import {
   toggleProductVisibilityAction,
   deleteProductAction,
 } from "@/modules/catalog/product.actions";
-import type { ProductWithRelations } from "@/modules/catalog/product.repository";
+import type { ProductWithRelations } from "@/modules/catalog/types";
 import type { Category } from "@prisma/client";
 import {
   Plus,

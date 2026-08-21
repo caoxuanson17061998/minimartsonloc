@@ -115,7 +115,7 @@ export function OrderDetailView({ order }: OrderDetailViewProps) {
   };
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <div className="space-y-6 mx-auto pb-12">
       {/* Top Navigation & Header */}
       <div className="space-y-4">
         <Button

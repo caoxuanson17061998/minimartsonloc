@@ -2,12 +2,9 @@ import { prisma } from "@/lib/prisma";
 import type { PrismaTransactionClient } from "@/lib/transaction";
 import type { Category } from "@prisma/client";
 import type { CategoryInput } from "./schema";
+import type { CategoryWithProductCount } from "./types";
 
-export interface CategoryWithProductCount extends Category {
-  _count: {
-    products: number;
-  };
-}
+export type { CategoryWithProductCount };
 
 export class CategoryRepository {
   /**

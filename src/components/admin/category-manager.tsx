@@ -30,7 +30,7 @@ import {
   toggleCategoryVisibilityAction,
   deleteCategoryAction,
 } from "@/modules/catalog/category.actions";
-import type { CategoryWithProductCount } from "@/modules/catalog/category.repository";
+import type { CategoryWithProductCount } from "@/modules/catalog/types";
 import {
   Plus,
   Pencil,

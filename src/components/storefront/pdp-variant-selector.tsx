@@ -2,7 +2,7 @@
 
 import React from "react";
 import { formatVnd } from "@/shared/format";
-import type { ProcessedVariant } from "@/modules/catalog/product.service";
+import type { ProcessedVariant } from "@/modules/catalog/types";
 
 interface PdpVariantSelectorProps {
   attributeName?: string | null;

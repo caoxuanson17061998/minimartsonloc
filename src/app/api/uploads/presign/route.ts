@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentActor } from "@/lib/actor";
 import { getPresignedUploadUrl } from "@/lib/r2";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function POST(req: NextRequest) {
   try {
     const actor = await getCurrentActor();
@@ -30,6 +33,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(presignedData);
   } catch (error: unknown) {
+    console.error("Lỗi cấp presign URL /api/uploads/presign:", error);
     const message = error instanceof Error ? error.message : "Không thể tạo URL tải ảnh.";
     return NextResponse.json({ error: message }, { status: 400 });
   }

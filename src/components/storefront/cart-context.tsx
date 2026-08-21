@@ -1,6 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
+import Link from "next/link";
+import { CheckCircle2, X, ArrowRight } from "lucide-react";
 
 export interface CartItem {
   variantId: string;
@@ -11,7 +13,7 @@ export interface CartItem {
 interface CartContextType {
   items: CartItem[];
   totalCount: number;
-  addItem: (variantId: string, productId: string, quantity?: number) => void;
+  addItem: (variantId: string, productId: string, quantity?: number, customMessage?: string) => void;
   removeItem: (variantId: string) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
   clearCart: () => void;
@@ -79,19 +81,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   const showToast = useCallback((msg: string) => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
     setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((current) => (current === msg ? null : current));
-    }, 3000);
+    toastTimeoutRef.current = setTimeout(() => {
+      setToastMessage(null);
+    }, 3500);
   }, []);
 
   const dismissToast = useCallback(() => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
     setToastMessage(null);
   }, []);
 
   const addItem = useCallback(
-    (variantId: string, productId: string, quantity: number = 1) => {
+    (variantId: string, productId: string, quantity: number = 1, customMessage?: string) => {
       if (quantity <= 0) return;
       setItems((prev) => {
         const index = prev.findIndex((i) => i.variantId === variantId);
@@ -106,7 +116,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           return [...prev, { variantId, productId, quantity }];
         }
       });
-      showToast("Đã thêm sản phẩm vào giỏ hàng!");
+      showToast(customMessage || "Đã thêm sản phẩm vào giỏ hàng thành công!");
     },
     [showToast]
   );
@@ -146,15 +156,40 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 bg-foreground text-background px-4 py-3 rounded-lg shadow-lg flex items-center justify-between z-50 animate-in fade-in slide-in-from-bottom-5 duration-200">
-          <span className="text-sm font-medium">{toastMessage}</span>
-          <button
-            onClick={dismissToast}
-            className="text-xs text-muted-foreground hover:text-background ml-3"
-            aria-label="Đóng"
-          >
-            ✕
-          </button>
+        <div className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-200">
+          <div className="bg-card text-card-foreground border border-border/80 shadow-2xl rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3.5 ring-1 ring-black/5">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-success-surface border border-success/20 text-success flex items-center justify-center shrink-0 shadow-2xs">
+                <CheckCircle2 className="w-5 h-5 text-success" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold text-success uppercase tracking-wider">
+                  Giỏ hàng
+                </p>
+                <p className="text-sm font-medium text-foreground truncate">
+                  {toastMessage}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/gio-hang"
+                onClick={dismissToast}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-semibold shadow-xs transition-colors"
+              >
+                <span>Xem giỏ</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <button
+                onClick={dismissToast}
+                className="w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted flex items-center justify-center transition-colors"
+                aria-label="Đóng"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </CartContext.Provider>

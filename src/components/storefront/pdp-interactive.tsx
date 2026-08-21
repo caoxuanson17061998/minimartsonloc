@@ -10,7 +10,7 @@ import { useCart } from "./cart-context";
 import { PdpVariantSelector } from "./pdp-variant-selector";
 import { PdpQuantitySelector } from "./pdp-quantity-selector";
 import { PdpMobileStickyBar } from "./pdp-mobile-sticky-bar";
-import type { StorefrontProductDetail, ProcessedVariant } from "@/modules/catalog/product.service";
+import type { StorefrontProductDetail, ProcessedVariant } from "@/modules/catalog/types";
 
 interface PdpInteractiveProps {
   product: StorefrontProductDetail;

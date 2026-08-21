@@ -96,7 +96,7 @@ export function VariantEditor({
       {/* Variant Table when Enabled */}
       {hasVariants && (
         <div className="space-y-4 p-4 border border-border rounded-xl bg-card animate-in fade-in-0 duration-200">
-          <div className="space-y-2 max-w-sm">
+          <div className="space-y-2 ">
             <Label htmlFor="variantAttributeName">
               Tên thuộc tính phân loại * (ví dụ: Dung tích, Kích thước, Màu sắc)
             </Label>

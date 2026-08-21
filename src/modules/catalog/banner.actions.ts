@@ -2,11 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentActor } from "@/lib/actor";
-import { bannerService, BannerInput } from "./banner.service";
+import { bannerService, type BannerInput } from "./banner.service";
 import { handleActionError, type ActionResponse } from "@/shared/action-response";
 import type { Banner } from "@prisma/client";
-
-export type BannerActionResult<T = Banner> = ActionResponse<T>;
 
 export async function createBannerAction(input: BannerInput): Promise<ActionResponse<Banner>> {
   try {

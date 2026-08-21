@@ -31,7 +31,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   );
 
   return (
-    <div className="space-y-12 pb-16 md:pb-6">
+    <div className="space-y-12 pb-28 md:pb-12">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <Link href="/" className="hover:text-primary transition-colors">
@@ -54,8 +54,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
       {/* Main PDP Section (2 Columns) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
-        {/* Left: Gallery */}
-        <div className="w-full">
+        {/* Left: Gallery (Sticky on desktop below header) */}
+        <div className="w-full md:sticky md:top-24">
           <PdpGallery images={product.images} productName={product.name} />
         </div>
 
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {/* Information Tabs / Details */}
       <div className="bg-card rounded-2xl border border-border p-6 md:p-8 space-y-8">
         {/* Section 1: Product Description */}
-        <div className="space-y-3">
+        <div id="mo-ta-san-pham" className="space-y-3 scroll-mt-24">
           <div className="flex items-center gap-2 pb-2 border-b border-border">
             <FileText className="w-5 h-5 text-primary" />
             <h2 className="text-lg font-bold text-foreground">Mô tả sản phẩm</h2>
@@ -80,7 +80,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
         {/* Section 2: Technical Specifications */}
         {product.specs && (
-          <div className="space-y-3 pt-4 border-t border-border">
+          <div id="thong-so-ky-thuat" className="space-y-3 pt-4 border-t border-border scroll-mt-24">
             <div className="flex items-center gap-2 pb-2 border-b border-border">
               <Layers className="w-5 h-5 text-primary" />
               <h2 className="text-lg font-bold text-foreground">Thông số kỹ thuật</h2>
@@ -94,7 +94,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section aria-label="Sản phẩm cùng danh mục" className="space-y-4">
+        <section aria-label="Sản phẩm cùng danh mục" className="space-y-4 scroll-mt-24">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />

@@ -1,13 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import type { PrismaTransactionClient } from "@/lib/transaction";
-import type { Prisma, Product, ProductVariant, ProductImage, Category } from "@prisma/client";
+import type { Prisma, Product } from "@prisma/client";
 import type { ProductListFilter, StorefrontProductFilter } from "./schema";
+import type { ProductWithRelations } from "./types";
 
-export type ProductWithRelations = Product & {
-  category: Category;
-  variants: ProductVariant[];
-  images: ProductImage[];
-};
+export type { ProductWithRelations };
 
 export class ProductRepository {
   /**
@@ -349,6 +346,7 @@ export class ProductRepository {
 
     const baseWhere: Prisma.ProductWhereInput = {
       isVisible: true,
+      totalStock: { gt: 0 },
       category: { isVisible: true },
     };
 
@@ -416,87 +414,19 @@ export class ProductRepository {
       },
     };
 
-    if (filter.inStockOnly) {
-      const whereInStock: Prisma.ProductWhereInput = {
-        ...baseWhere,
-        totalStock: { gt: 0 },
-      };
-
-      const [total, items] = await Promise.all([
-        db.product.count({ where: whereInStock }),
-        db.product.findMany({
-          where: whereInStock,
-          include,
-          orderBy: primaryOrderBy,
-          skip,
-          take: pageSize,
-        }),
-      ]);
-
-      const totalPages = Math.ceil(total / pageSize) || 1;
-      return { items, total, page, pageSize, totalPages };
-    }
-
-    const whereInStock: Prisma.ProductWhereInput = {
-      ...baseWhere,
-      totalStock: { gt: 0 },
-    };
-    const whereOutOfStock: Prisma.ProductWhereInput = {
-      ...baseWhere,
-      totalStock: { lte: 0 },
-    };
-
-    const [inStockCount, outOfStockCount] = await Promise.all([
-      db.product.count({ where: whereInStock }),
-      db.product.count({ where: whereOutOfStock }),
-    ]);
-
-    const total = inStockCount + outOfStockCount;
-    const totalPages = Math.ceil(total / pageSize) || 1;
-
-    let items: ProductWithRelations[] = [];
-
-    if (skip < inStockCount) {
-      const inStockTake = Math.min(pageSize, inStockCount - skip);
-      const inStockItems = await db.product.findMany({
-        where: whereInStock,
+    const [total, items] = await Promise.all([
+      db.product.count({ where: baseWhere }),
+      db.product.findMany({
+        where: baseWhere,
         include,
         orderBy: primaryOrderBy,
         skip,
-        take: inStockTake,
-      });
-
-      items = [...inStockItems];
-
-      if (items.length < pageSize && outOfStockCount > 0) {
-        const outOfStockTake = pageSize - items.length;
-        const outOfStockItems = await db.product.findMany({
-          where: whereOutOfStock,
-          include,
-          orderBy: primaryOrderBy,
-          skip: 0,
-          take: outOfStockTake,
-        });
-        items = [...items, ...outOfStockItems];
-      }
-    } else {
-      const outOfStockSkip = skip - inStockCount;
-      items = await db.product.findMany({
-        where: whereOutOfStock,
-        include,
-        orderBy: primaryOrderBy,
-        skip: outOfStockSkip,
         take: pageSize,
-      });
-    }
+      }),
+    ]);
 
-    return {
-      items,
-      total,
-      page,
-      pageSize,
-      totalPages,
-    };
+    const totalPages = Math.ceil(total / pageSize) || 1;
+    return { items, total, page, pageSize, totalPages };
   }
 
   /**
@@ -523,7 +453,7 @@ export class ProductRepository {
   }
 
   /**
-   * Gợi ý tìm kiếm nhanh (tối đa 8 kết quả)
+   * Gợi ý tìm kiếm nhanh (tối đa 8 kết quả, chỉ hiện sản phẩm còn hàng)
    */
   async findSearchSuggestions(keyword: string, limit: number = 8, tx?: PrismaTransactionClient): Promise<ProductWithRelations[]> {
     const db = tx ?? prisma;
@@ -533,6 +463,7 @@ export class ProductRepository {
     return db.product.findMany({
       where: {
         isVisible: true,
+        totalStock: { gt: 0 },
         category: { isVisible: true },
         nameNormalized: { contains: searchNormalized, mode: "insensitive" },
       },
@@ -547,7 +478,7 @@ export class ProductRepository {
   }
 
   /**
-   * Sản phẩm liên quan cùng danh mục
+   * Sản phẩm liên quan cùng danh mục (chỉ hiện sản phẩm còn hàng)
    */
   async findRelatedProducts(productId: string, categoryId: string, limit: number = 4, tx?: PrismaTransactionClient): Promise<ProductWithRelations[]> {
     const db = tx ?? prisma;
@@ -556,6 +487,7 @@ export class ProductRepository {
         id: { not: productId },
         categoryId,
         isVisible: true,
+        totalStock: { gt: 0 },
         category: { isVisible: true },
       },
       include: {
@@ -569,13 +501,14 @@ export class ProductRepository {
   }
 
   /**
-   * Sản phẩm nổi bật (Homepage)
+   * Sản phẩm nổi bật (Homepage, chỉ hiện sản phẩm còn hàng)
    */
   async findFeaturedProducts(limit: number = 8, tx?: PrismaTransactionClient): Promise<ProductWithRelations[]> {
     const db = tx ?? prisma;
     return db.product.findMany({
       where: {
         isVisible: true,
+        totalStock: { gt: 0 },
         category: { isVisible: true },
       },
       include: {
@@ -589,13 +522,14 @@ export class ProductRepository {
   }
 
   /**
-   * Sản phẩm bán chạy (Homepage / 30 ngày)
+   * Sản phẩm bán chạy (Homepage / 30 ngày, chỉ hiện sản phẩm còn hàng)
    */
   async findBestSellers(limit: number = 8, tx?: PrismaTransactionClient): Promise<ProductWithRelations[]> {
     const db = tx ?? prisma;
     return db.product.findMany({
       where: {
         isVisible: true,
+        totalStock: { gt: 0 },
         category: { isVisible: true },
       },
       include: {
@@ -609,13 +543,14 @@ export class ProductRepository {
   }
 
   /**
-   * Sản phẩm mới về (Homepage)
+   * Sản phẩm mới về (Homepage, chỉ hiện sản phẩm còn hàng)
    */
   async findNewArrivals(limit: number = 8, tx?: PrismaTransactionClient): Promise<ProductWithRelations[]> {
     const db = tx ?? prisma;
     return db.product.findMany({
       where: {
         isVisible: true,
+        totalStock: { gt: 0 },
         category: { isVisible: true },
       },
       include: {
