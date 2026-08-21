@@ -3,14 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentActor } from "@/lib/actor";
 import { bannerService, BannerInput } from "./banner.service";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
+import type { Banner } from "@prisma/client";
 
-export interface BannerActionResult<T = unknown> {
-  success: boolean;
-  data?: T;
-  error?: string;
-}
+export type BannerActionResult<T = Banner> = ActionResponse<T>;
 
-export async function createBannerAction(input: BannerInput): Promise<BannerActionResult> {
+export async function createBannerAction(input: BannerInput): Promise<ActionResponse<Banner>> {
   try {
     const actor = await getCurrentActor();
     const banner = await bannerService.createBanner(input, actor);
@@ -18,12 +16,11 @@ export async function createBannerAction(input: BannerInput): Promise<BannerActi
     revalidatePath("/");
     return { success: true, data: banner };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Thêm banner thất bại.";
-    return { success: false, error: message };
+    return handleActionError(err, "Thêm banner thất bại.");
   }
 }
 
-export async function updateBannerAction(id: string, input: BannerInput): Promise<BannerActionResult> {
+export async function updateBannerAction(id: string, input: BannerInput): Promise<ActionResponse<Banner>> {
   try {
     const actor = await getCurrentActor();
     const banner = await bannerService.updateBanner(id, input, actor);
@@ -31,12 +28,11 @@ export async function updateBannerAction(id: string, input: BannerInput): Promis
     revalidatePath("/");
     return { success: true, data: banner };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Cập nhật banner thất bại.";
-    return { success: false, error: message };
+    return handleActionError(err, "Cập nhật banner thất bại.");
   }
 }
 
-export async function deleteBannerAction(id: string): Promise<BannerActionResult> {
+export async function deleteBannerAction(id: string): Promise<ActionResponse<void>> {
   try {
     const actor = await getCurrentActor();
     await bannerService.deleteBanner(id, actor);
@@ -44,12 +40,11 @@ export async function deleteBannerAction(id: string): Promise<BannerActionResult
     revalidatePath("/");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Xóa banner thất bại.";
-    return { success: false, error: message };
+    return handleActionError(err, "Xóa banner thất bại.");
   }
 }
 
-export async function toggleBannerActiveAction(id: string): Promise<BannerActionResult> {
+export async function toggleBannerActiveAction(id: string): Promise<ActionResponse<Banner>> {
   try {
     const actor = await getCurrentActor();
     const banner = await bannerService.toggleBannerActive(id, actor);
@@ -57,7 +52,7 @@ export async function toggleBannerActiveAction(id: string): Promise<BannerAction
     revalidatePath("/");
     return { success: true, data: banner };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Đổi trạng thái banner thất bại.";
-    return { success: false, error: message };
+    return handleActionError(err, "Đổi trạng thái banner thất bại.");
   }
 }
+

@@ -7,6 +7,9 @@ import { formatVnd } from "@/shared/format";
 import { getPaymentStatusAction, switchToCodAction } from "@/modules/payment/payment.actions";
 import type { CreatePaymentQrResult } from "@/modules/payment/types";
 import type { OrderWithDetails } from "@/modules/order/types";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Copy,
   Check,
@@ -80,7 +83,7 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Top Banner */}
-      <div className="bg-card rounded-2xl border border-border p-6 md:p-8 text-center shadow-xs space-y-3">
+      <Card className="p-6 md:p-8 text-center shadow-xs space-y-3">
         {isPaidSuccess ? (
           <div className="space-y-2 animate-in zoom-in-95 duration-200">
             <div className="w-16 h-16 bg-success-surface text-success rounded-full flex items-center justify-center mx-auto">
@@ -121,38 +124,43 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
             <span>Đang kiểm tra thanh toán tự động...</span>
           </div>
         )}
-      </div>
+      </Card>
 
       {errorMsg && (
-        <div className="bg-destructive-surface text-destructive border border-destructive/20 rounded-xl p-3 text-xs font-medium">
-          {errorMsg}
-        </div>
+        <Alert variant="destructive">
+          <AlertTriangle className="w-4 h-4" />
+          <AlertDescription className="text-xs">{errorMsg}</AlertDescription>
+        </Alert>
       )}
 
       {/* Bank Account Transfer Details Card */}
-      <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-4">
-        <h2 className="font-bold text-base text-foreground border-b border-border pb-3">
-          Thông tin chuyển khoản thủ công
-        </h2>
+      <Card className="shadow-xs">
+        <CardHeader className="border-b border-border pb-3">
+          <CardTitle className="font-bold text-base">
+            Thông tin chuyển khoản thủ công
+          </CardTitle>
+        </CardHeader>
 
-        <div className="space-y-3 text-sm">
+        <CardContent className="space-y-3 text-sm pt-4">
           {/* Bank */}
           <div className="flex items-center justify-between p-3 rounded-xl bg-muted/40 border border-border">
             <div>
               <span className="text-xs text-muted-foreground block">Ngân hàng:</span>
               <span className="font-bold text-foreground">{qrData.bankName}</span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => handleCopy("bank", qrData.bankName)}
-              className="p-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+              className="h-8 w-8 text-muted-foreground hover:text-primary"
             >
               {copiedField === "bank" ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
-            </button>
+            </Button>
           </div>
 
           {/* Account Number */}
@@ -163,17 +171,19 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
                 {qrData.accountNumber}
               </span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => handleCopy("acc", qrData.accountNumber)}
-              className="p-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+              className="h-8 w-8 text-muted-foreground hover:text-primary"
             >
               {copiedField === "acc" ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
-            </button>
+            </Button>
           </div>
 
           {/* Account Holder */}
@@ -182,17 +192,19 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
               <span className="text-xs text-muted-foreground block">Chủ tài khoản:</span>
               <span className="font-bold text-foreground uppercase">{qrData.accountName}</span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => handleCopy("name", qrData.accountName)}
-              className="p-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+              className="h-8 w-8 text-muted-foreground hover:text-primary"
             >
               {copiedField === "name" ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
-            </button>
+            </Button>
           </div>
 
           {/* Transfer Amount */}
@@ -203,17 +215,19 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
                 {formatVnd(qrData.amount)}
               </span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => handleCopy("amount", String(qrData.amount))}
-              className="p-2 text-xs font-semibold text-primary hover:text-primary-hover transition-colors flex items-center gap-1"
+              className="h-8 w-8 text-primary hover:text-primary-hover"
             >
               {copiedField === "amount" ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
-            </button>
+            </Button>
           </div>
 
           {/* Transfer Description */}
@@ -226,37 +240,40 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
                 {qrData.orderCode}
               </span>
             </div>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => handleCopy("code", qrData.orderCode)}
-              className="p-2 text-xs font-semibold text-warning hover:text-warning/80 transition-colors flex items-center gap-1"
+              className="h-8 w-8 text-warning hover:text-warning/80"
             >
               {copiedField === "code" ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Copy className="w-4 h-4" />
               )}
-            </button>
+            </Button>
           </div>
-        </div>
 
-        {/* Warning Note */}
-        <div className="text-xs text-foreground/80 bg-muted/40 p-3 rounded-xl flex items-start gap-2 border border-border">
-          <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
-          <span>
-            <strong>Lưu ý quan trọng:</strong> Vui lòng giữ nguyên mã đơn hàng{" "}
-            <strong>{qrData.orderCode}</strong> trong nội dung chuyển khoản để hệ thống tự động nhận diện và xác nhận đơn hàng ngay lập tức.
-          </span>
-        </div>
-      </div>
+          {/* Warning Note */}
+          <div className="text-xs text-foreground/80 bg-muted/40 p-3 rounded-xl flex items-start gap-2 border border-border mt-2">
+            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+            <span>
+              <strong>Lưu ý quan trọng:</strong> Vui lòng giữ nguyên mã đơn hàng{" "}
+              <strong>{qrData.orderCode}</strong> trong nội dung chuyển khoản để hệ thống tự động nhận diện và xác nhận đơn hàng ngay lập tức.
+            </span>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Alternative Actions */}
-      <div className="bg-card rounded-2xl border border-border p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-        <button
+      <Card className="p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <Button
           type="button"
+          variant="outline"
           onClick={handleSwitchToCod}
           disabled={isSwitchingCod || isPaidSuccess}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-border bg-background hover:bg-muted text-xs md:text-sm font-semibold text-foreground transition-colors disabled:opacity-50"
+          className="w-full sm:w-auto gap-2 text-xs md:text-sm font-semibold"
         >
           {isSwitchingCod ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -264,16 +281,20 @@ export function SepayWaitingView({ qrData, order }: SepayWaitingViewProps) {
             <Banknote className="w-4 h-4 text-primary" />
           )}
           <span>Đổi sang thanh toán khi nhận hàng (COD)</span>
-        </button>
+        </Button>
 
-        <Link
-          href={`/tra-cuu-don-hang?code=${order.code}&phone=${order.phone}`}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs md:text-sm text-muted-foreground hover:text-primary hover:underline font-semibold"
+        <Button
+          asChild
+          variant="link"
+          className="w-full sm:w-auto text-xs md:text-sm text-muted-foreground hover:text-primary font-semibold"
         >
-          <span>Xem chi tiết đơn hàng</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
+          <Link href={`/tra-cuu-don-hang?code=${order.code}&phone=${order.phone}`}>
+            <span>Xem chi tiết đơn hàng</span>
+            <ArrowRight className="w-4 h-4 ml-1.5" />
+          </Link>
+        </Button>
+      </Card>
     </div>
   );
 }
+

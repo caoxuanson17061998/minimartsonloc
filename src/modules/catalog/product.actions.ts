@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentActor } from "@/lib/actor";
 import { productService } from "./product.service";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
 import type { ProductInput, ProductListFilter } from "./schema";
+import type { ProductWithRelations } from "./product.repository";
+import type { Product } from "@prisma/client";
 
 export async function getProductsAction(filter: ProductListFilter) {
   try {
@@ -11,12 +14,13 @@ export async function getProductsAction(filter: ProductListFilter) {
     const result = await productService.getProducts(actor, filter);
     return { success: true, data: result };
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Không thể lấy danh sách sản phẩm.";
-    return { success: false, error: message };
+    return handleActionError(error, "Không thể lấy danh sách sản phẩm.");
   }
 }
 
-export async function createProductAction(input: ProductInput) {
+export async function createProductAction(
+  input: ProductInput
+): Promise<ActionResponse<ProductWithRelations>> {
   try {
     const actor = await getCurrentActor();
     const created = await productService.createProduct(actor, input);
@@ -24,12 +28,14 @@ export async function createProductAction(input: ProductInput) {
     revalidatePath("/admin");
     return { success: true, data: created };
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Tạo sản phẩm thất bại.";
-    return { success: false, error: message };
+    return handleActionError(error, "Tạo sản phẩm thất bại.");
   }
 }
 
-export async function updateProductAction(id: string, input: ProductInput) {
+export async function updateProductAction(
+  id: string,
+  input: ProductInput
+): Promise<ActionResponse<ProductWithRelations>> {
   try {
     const actor = await getCurrentActor();
     const updated = await productService.updateProduct(actor, id, input);
@@ -38,31 +44,34 @@ export async function updateProductAction(id: string, input: ProductInput) {
     revalidatePath("/admin");
     return { success: true, data: updated };
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Cập nhật sản phẩm thất bại.";
-    return { success: false, error: message };
+    return handleActionError(error, "Cập nhật sản phẩm thất bại.");
   }
 }
 
-export async function toggleProductVisibilityAction(id: string, isVisible: boolean) {
+export async function toggleProductVisibilityAction(
+  id: string,
+  isVisible: boolean
+): Promise<ActionResponse<Product>> {
   try {
     const actor = await getCurrentActor();
     const updated = await productService.toggleVisibility(actor, id, isVisible);
     revalidatePath("/admin/san-pham");
     return { success: true, data: updated };
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Thay đổi trạng thái thất bại.";
-    return { success: false, error: message };
+    return handleActionError(error, "Thay đổi trạng thái thất bại.");
   }
 }
 
-export async function deleteProductAction(id: string) {
+export async function deleteProductAction(
+  id: string
+): Promise<ActionResponse<void>> {
   try {
     const actor = await getCurrentActor();
     await productService.deleteProduct(actor, id);
     revalidatePath("/admin/san-pham");
     return { success: true };
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Xóa sản phẩm thất bại.";
-    return { success: false, error: message };
+    return handleActionError(error, "Xóa sản phẩm thất bại.");
   }
 }
+

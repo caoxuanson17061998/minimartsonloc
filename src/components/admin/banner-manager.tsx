@@ -16,11 +16,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card, CardContent } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
 import {
@@ -306,10 +308,10 @@ export function BannerManager({ banners: initialBanners }: BannerManagerProps) {
 
           <form onSubmit={handleSubmit} className="space-y-4 pt-2">
             {errorMessage && (
-              <div className="p-3 rounded-lg bg-destructive-surface text-destructive text-xs border border-destructive/20 flex items-center gap-2">
+              <Alert variant="destructive">
                 <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-                <span>{errorMessage}</span>
-              </div>
+                <AlertDescription>{errorMessage}</AlertDescription>
+              </Alert>
             )}
 
             {/* Image Uploader */}
@@ -444,14 +446,14 @@ export function BannerManager({ banners: initialBanners }: BannerManagerProps) {
               <AlertTriangle className="w-5 h-5 text-destructive" />
               Xóa banner này?
             </DialogTitle>
+            <DialogDescription>
+              Bạn có chắc chắn muốn xóa banner{" "}
+              <strong className="text-foreground">
+                {deleteConfirmBanner?.title || "này"}
+              </strong>
+              ? Thao tác này sẽ gỡ bỏ banner ngay lập tức khỏi trang chủ website và không thể hoàn tác.
+            </DialogDescription>
           </DialogHeader>
-          <p className="text-xs text-muted-foreground">
-            Bạn có chắc chắn muốn xóa banner{" "}
-            <strong className="text-foreground">
-              {deleteConfirmBanner?.title || "này"}
-            </strong>
-            ? Thao tác này sẽ gỡ bỏ banner ngay lập tức khỏi trang chủ website và không thể hoàn tác.
-          </p>
           <DialogFooter className="pt-4 flex gap-2">
             <Button
               variant="outline"

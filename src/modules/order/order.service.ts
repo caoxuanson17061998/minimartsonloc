@@ -5,12 +5,12 @@ import { promotionRepository, PromotionRepository } from "@/modules/promotion/pr
 import { settingsRepository, SettingsRepository } from "@/modules/settings/repository";
 import { inventoryRepository, InventoryRepository } from "@/modules/inventory/inventory.repository";
 import { calculateOrderPricing, validateCoupon } from "@/modules/promotion/pricing.engine";
-import { generateOrderCode } from "@/shared/order-code";
 import { normalizePhone } from "@/shared/phone";
 import { runInTransaction, PrismaTransactionClient } from "@/lib/transaction";
 import { hasPermission, CAPABILITIES } from "@/shared/permissions";
 import { BusinessRuleError, ValidationError, ForbiddenError, NotFoundError } from "@/shared/errors";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 import type { CurrentActor } from "@/lib/actor";
 import {
   createOrderSchema,
@@ -171,10 +171,21 @@ export class OrderService {
 
         couponPromotion = foundCoupon;
 
-        await tx.promotion.update({
-          where: { id: foundCoupon.id },
+        const updatedCount = await tx.promotion.updateMany({
+          where: {
+            id: foundCoupon.id,
+            isActive: true,
+            ...(foundCoupon.maxUses !== null ? { usedCount: { lt: foundCoupon.maxUses } } : {}),
+          },
           data: { usedCount: { increment: 1 } },
         });
+
+        if (updatedCount.count === 0) {
+          throw new BusinessRuleError(
+            "Mã giảm giá đã hết lượt sử dụng hoặc không còn hiệu lực.",
+            "COUPON_EXPIRED_OR_LIMIT_REACHED"
+          );
+        }
       }
 
       // 6. Tính toán toàn bộ chi phí đơn hàng với pricing engine
@@ -205,9 +216,8 @@ export class OrderService {
         tx
       );
 
-      // 8. Sinh mã đơn hàng theo định dạng chuẩn SLyymmdd-xxx
-      const todayOrderCount = await this.repo.countOrdersInDay(now, tx);
-      const orderCode = generateOrderCode(now, todayOrderCount + 1);
+      // 8. Sinh mã đơn hàng theo định dạng chuẩn SLyymmdd-xxx (Concurrency-safe)
+      const orderCode = await this.repo.generateNextOrderCode(now, tx);
 
       // 9. Tạo OrderItem snapshots bất biến (P4)
       const itemsSnapshot = data.items.map((item) => {
@@ -261,6 +271,13 @@ export class OrderService {
           expiresAt: Date.now() + 5 * 60 * 1000,
         });
       }
+
+      logger.logOrderCreated(
+        createdOrder.code,
+        createdOrder.total,
+        createdOrder.paymentMethod,
+        createdOrder.phone
+      );
 
       return createdOrder;
     });
@@ -505,6 +522,13 @@ export class OrderService {
         tx
       );
 
+      logger.logOrderStatusChanged(
+        order.code,
+        currentStatus,
+        newStatus,
+        actor.name || actorType
+      );
+
       return (await this.repo.findById(order.id, tx))!;
     });
   }
@@ -599,6 +623,13 @@ export class OrderService {
           note: `Khách hàng tự hủy đơn: ${reason.trim()}`,
         },
         tx
+      );
+
+      logger.logOrderStatusChanged(
+        order.code,
+        "PENDING",
+        "CANCELLED",
+        "CUSTOMER (GUEST)"
       );
 
       return (await this.repo.findById(order.id, tx))!;

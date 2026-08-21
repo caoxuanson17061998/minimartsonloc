@@ -25,4 +25,14 @@ describe("Button component", () => {
     expect(link.getAttribute("aschild")).toBeNull();
     expect(link.getAttribute("asChild")).toBeNull();
   });
+
+  it("renders with custom variants and sizes", () => {
+    const { container: c1 } = render(<Button variant="accent" size="lg">Accent Button</Button>);
+    expect(c1.firstChild).toHaveProperty("className");
+    expect((c1.firstChild as HTMLElement).className).toContain("bg-accent");
+
+    const { container: c2 } = render(<Button variant="primary-surface" size="icon-sm">Icon</Button>);
+    expect((c2.firstChild as HTMLElement).className).toContain("bg-primary-surface");
+    expect((c2.firstChild as HTMLElement).className).toContain("h-8");
+  });
 });

@@ -1,6 +1,6 @@
 import { categoryRepository, CategoryRepository } from "./category.repository";
 import { categorySchema, type CategoryInput } from "./schema";
-import { removeVietnameseTones } from "@/shared/vietnamese";
+import { toSlug } from "@/shared/vietnamese";
 import {
   ForbiddenError,
   ValidationError,
@@ -9,14 +9,7 @@ import {
 } from "@/shared/errors";
 import type { CurrentActor } from "@/lib/actor";
 
-export function slugify(text: string): string {
-  return removeVietnameseTones(text)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/[\s-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+export const slugify = toSlug;
 
 export class CategoryService {
   constructor(private readonly repo: CategoryRepository = categoryRepository) {}
@@ -79,7 +72,7 @@ export class CategoryService {
       throw new BusinessRuleError("Đã tồn tại danh mục có tên này.", "CATEGORY_NAME_EXISTS");
     }
 
-    const baseSlug = validated.data.slug ? slugify(validated.data.slug) : slugify(validated.data.name);
+    const baseSlug = validated.data.slug ? toSlug(validated.data.slug) : toSlug(validated.data.name);
     let uniqueSlug = baseSlug;
     let counter = 1;
     while (await this.repo.findBySlug(uniqueSlug)) {
@@ -119,11 +112,22 @@ export class CategoryService {
       }
     }
 
-    const slug = validated.data.slug
-      ? slugify(validated.data.slug)
-      : validated.data.name !== existing.name
-      ? slugify(validated.data.name)
-      : existing.slug;
+    let slug = existing.slug;
+    const targetRawSlug = validated.data.slug || (validated.data.name !== existing.name ? validated.data.name : "");
+    if (targetRawSlug) {
+      const baseSlug = toSlug(targetRawSlug);
+      let candidate = baseSlug;
+      let counter = 1;
+      while (true) {
+        const existingWithSlug = await this.repo.findBySlug(candidate);
+        if (!existingWithSlug || existingWithSlug.id === id) {
+          slug = candidate;
+          break;
+        }
+        candidate = `${baseSlug}-${counter}`;
+        counter++;
+      }
+    }
 
     return this.repo.update(id, {
       ...validated.data,

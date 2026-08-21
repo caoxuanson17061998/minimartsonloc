@@ -4,6 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, Loader2, ArrowRight } from "lucide-react";
 import { formatVnd } from "@/shared/format";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 interface SuggestionItem {
   id: string;
@@ -103,7 +106,7 @@ export function SearchAutocomplete({
   return (
     <div ref={containerRef} className={`relative w-full ${className}`}>
       <form onSubmit={handleSubmit} className="relative flex items-center w-full">
-        <input
+        <Input
           ref={inputRef}
           type="text"
           value={query}
@@ -117,26 +120,28 @@ export function SearchAutocomplete({
             if (suggestions.length > 0) setIsOpen(true);
           }}
           placeholder="Tìm nồi chảo, máy xay, bát đĩa..."
-          className="w-full pl-10 pr-10 py-2.5 bg-muted/60 hover:bg-muted focus:bg-background border border-border rounded-xl text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+          className="w-full pl-10 pr-10 py-2.5 text-base"
         />
         <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
 
         {isLoading ? (
           <Loader2 className="w-4 h-4 text-muted-foreground animate-spin absolute right-3.5 top-1/2 -translate-y-1/2" />
         ) : query ? (
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={() => {
               setQuery("");
               setSuggestions([]);
               setIsOpen(false);
               inputRef.current?.focus();
             }}
-            className="w-6 h-6 flex items-center justify-center text-muted-foreground hover:text-foreground absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full hover:bg-muted"
+            className="w-6 h-6 absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full"
             aria-label="Xóa từ khóa"
           >
             <X className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         ) : null}
       </form>
 
@@ -178,9 +183,9 @@ export function SearchAutocomplete({
                           </span>
                         )}
                         {item.totalStock === 0 && (
-                          <span className="text-[11px] font-medium text-destructive bg-destructive-surface px-1.5 py-0.5 rounded">
+                          <Badge variant="out-of-stock" className="text-[11px] px-1.5 py-0.5">
                             Hết hàng
-                          </span>
+                          </Badge>
                         )}
                       </div>
                     </div>
@@ -188,13 +193,15 @@ export function SearchAutocomplete({
                 ))}
               </div>
               <div className="p-2.5 bg-muted/40 text-center">
-                <button
+                <Button
+                  variant="link"
+                  size="sm"
                   onClick={handleSubmit}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                  className="gap-1.5 text-xs font-semibold"
                 >
                   <span>Xem tất cả kết quả cho &quot;{query.trim()}&quot;</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </>
           ) : (
@@ -207,3 +214,4 @@ export function SearchAutocomplete({
     </div>
   );
 }
+

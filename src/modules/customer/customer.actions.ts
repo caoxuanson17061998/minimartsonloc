@@ -3,8 +3,9 @@
 import { customerService } from "./customer.service";
 import { getCurrentActor } from "@/lib/actor";
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { getClientIp } from "@/lib/client-ip";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
 import {
   registerCustomerSchema,
   updateCustomerProfileSchema,
@@ -14,10 +15,9 @@ import {
 
 export async function registerCustomerAction(
   input: RegisterCustomerInput
-): Promise<{ success: boolean; data?: { userId: string; name: string }; error?: string }> {
+): Promise<ActionResponse<{ userId: string; name: string }>> {
   try {
-    const headersList = await headers();
-    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const clientIp = await getClientIp();
 
     const rateLimitRes = checkRateLimit(`register_${clientIp}`, {
       limit: 5,
@@ -46,17 +46,13 @@ export async function registerCustomerAction(
       data: result,
     };
   } catch (error) {
-    console.error("registerCustomerAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể đăng ký tài khoản.",
-    };
+    return handleActionError(error, "Không thể đăng ký tài khoản.");
   }
 }
 
 export async function updateCustomerProfileAction(
   input: UpdateCustomerProfileInput
-): Promise<{ success: boolean; error?: string }> {
+): Promise<ActionResponse<void>> {
   try {
     const actor = await getCurrentActor();
     if (!actor.isAuthenticated || !actor.userId) {
@@ -81,10 +77,7 @@ export async function updateCustomerProfileAction(
       success: true,
     };
   } catch (error) {
-    console.error("updateCustomerProfileAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể cập nhật hồ sơ.",
-    };
+    return handleActionError(error, "Không thể cập nhật hồ sơ.");
   }
 }
+

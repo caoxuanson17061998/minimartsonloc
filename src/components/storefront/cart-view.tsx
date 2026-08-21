@@ -7,6 +7,18 @@ import { useCart } from "./cart-context";
 import { validateCartAction } from "@/modules/cart/cart.actions";
 import { formatVnd } from "@/shared/format";
 import type { ValidatedCart } from "@/modules/cart/types";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Separator } from "@/components/ui/separator";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import {
   Trash2,
   Plus,
@@ -74,7 +86,7 @@ export function CartView() {
 
   if (items.length === 0) {
     return (
-      <div className="bg-card rounded-2xl border border-border p-8 md:p-16 text-center max-w-lg mx-auto shadow-xs">
+      <Card className="p-8 md:p-16 text-center max-w-lg mx-auto shadow-xs">
         <div className="w-20 h-20 bg-primary-surface text-primary rounded-full flex items-center justify-center mx-auto mb-5">
           <ShoppingBag className="w-10 h-10" />
         </div>
@@ -84,14 +96,13 @@ export function CartView() {
         <p className="text-sm text-muted-foreground mb-8">
           Hãy khám phá các sản phẩm gia dụng chất lượng cao tại Minimart Sơn Lộc và thêm vào giỏ hàng nhé!
         </p>
-        <Link
-          href="/san-pham"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary-hover transition-colors shadow-xs"
-        >
-          <span>Khám phá sản phẩm</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
+        <Button asChild className="gap-2 shadow-xs">
+          <Link href="/san-pham">
+            <span>Khám phá sản phẩm</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </Button>
+      </Card>
     );
   }
 
@@ -224,28 +235,32 @@ export function CartView() {
                     {/* Quantity Selector & Delete Button */}
                     <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-2 sm:pt-0">
                       {/* Quantity buttons */}
-                      <div className="flex items-center border border-border rounded-xl bg-card overflow-hidden">
-                        <button
+                      <div className="flex items-center border border-border rounded-lg bg-surface overflow-hidden h-9">
+                        <Button
                           type="button"
+                          variant="ghost"
+                          size="icon"
                           onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
                           disabled={item.quantity <= 1 || isOutOfStock || isLoading}
-                          className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                          className="w-9 h-full rounded-none text-muted-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:pointer-events-none"
                           aria-label="Giảm số lượng"
                         >
-                          <Minus className="w-4 h-4" />
-                        </button>
-                        <span className="w-10 text-center font-bold text-sm tabular-nums">
+                          <Minus className="w-3.5 h-3.5" />
+                        </Button>
+                        <span className="w-9 text-center font-bold text-sm tabular-nums">
                           {item.quantity}
                         </span>
-                        <button
+                        <Button
                           type="button"
+                          variant="ghost"
+                          size="icon"
                           onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
                           disabled={item.quantity >= item.stockQty || isOutOfStock || isLoading}
-                          className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                          className="w-9 h-full rounded-none text-muted-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:pointer-events-none"
                           aria-label="Tăng số lượng"
                         >
-                          <Plus className="w-4 h-4" />
-                        </button>
+                          <Plus className="w-3.5 h-3.5" />
+                        </Button>
                       </div>
 
                       {/* Line Total (Desktop view) */}
@@ -261,14 +276,16 @@ export function CartView() {
                       </div>
 
                       {/* Delete button with confirmation */}
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="icon"
                         onClick={() => setItemToDelete({ variantId: item.variantId, productName: item.productName })}
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive-surface transition-colors"
+                        className="w-9 h-9 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive-surface transition-colors"
                         aria-label={`Xóa ${item.productName} khỏi giỏ`}
                       >
-                        <Trash2 className="w-5 h-5" />
-                      </button>
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
                   </div>
                 );
@@ -289,7 +306,7 @@ export function CartView() {
 
         {/* Right Column: Sticky Summary Card */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-5 sticky top-24">
+          <Card className="p-6 shadow-xs space-y-5 sticky top-24">
             <h3 className="font-bold text-lg text-foreground border-b border-border pb-4">
               Tóm tắt đơn hàng
             </h3>
@@ -311,7 +328,9 @@ export function CartView() {
                 </span>
               </div>
 
-              <div className="border-t border-border pt-3 flex justify-between items-baseline">
+              <Separator />
+
+              <div className="flex justify-between items-baseline pt-1">
                 <span className="font-bold text-base text-foreground">Tổng thanh toán:</span>
                 <div className="text-right">
                   <div className="font-bold text-xl md:text-2xl text-primary tabular-nums">
@@ -325,26 +344,28 @@ export function CartView() {
             </div>
 
             {hasUnavailableItems && (
-              <div className="text-xs bg-destructive-surface text-destructive border border-destructive/20 rounded-xl p-3 flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>
+              <Alert variant="destructive">
+                <AlertTriangle className="w-4 h-4" />
+                <AlertDescription className="text-xs">
                   Giỏ hàng của bạn chứa sản phẩm hết hàng hoặc ngừng kinh doanh. Vui lòng xóa các sản phẩm này để tiếp tục đặt hàng.
-                </span>
-              </div>
+                </AlertDescription>
+              </Alert>
             )}
 
-            <Link
-              href={hasUnavailableItems ? "#" : "/thanh-toan"}
-              aria-disabled={hasUnavailableItems || isLoading}
-              className={`w-full py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 shadow-xs transition-colors ${
-                hasUnavailableItems || isLoading
-                  ? "bg-muted text-muted-foreground cursor-not-allowed pointer-events-none"
-                  : "bg-primary text-primary-foreground hover:bg-primary-hover"
-              }`}
+            <Button
+              asChild={!hasUnavailableItems && !isLoading}
+              disabled={hasUnavailableItems || isLoading}
+              className="w-full py-6 text-base font-bold gap-2 shadow-xs"
             >
-              <span>Tiến hành đặt hàng</span>
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+              {hasUnavailableItems || isLoading ? (
+                <span>Tiến hành đặt hàng</span>
+              ) : (
+                <Link href="/thanh-toan">
+                  <span>Tiến hành đặt hàng</span>
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              )}
+            </Button>
 
             {/* Shop Guarantees */}
             <div className="pt-3 border-t border-border space-y-2.5 text-xs text-muted-foreground">
@@ -357,37 +378,44 @@ export function CartView() {
                 <span>Giao hàng nhanh toàn quốc</span>
               </div>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
 
       {/* Delete Confirmation Modal */}
-      {itemToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-card border border-border rounded-2xl p-6 max-w-sm w-full shadow-xl space-y-4">
-            <h3 className="text-lg font-bold text-foreground">Xác nhận xóa sản phẩm</h3>
-            <p className="text-sm text-muted-foreground">
-              Bạn có chắc chắn muốn xóa sản phẩm <strong className="text-foreground">{itemToDelete.productName}</strong> khỏi giỏ hàng?
-            </p>
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setItemToDelete(null)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-muted text-foreground transition-colors"
-              >
-                Hủy bỏ
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors shadow-xs"
-              >
-                Xác nhận xóa
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <Dialog
+        open={Boolean(itemToDelete)}
+        onOpenChange={(open) => {
+          if (!open) setItemToDelete(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Xác nhận xóa sản phẩm</DialogTitle>
+            <DialogDescription>
+              Bạn có chắc chắn muốn xóa sản phẩm <strong className="text-foreground">{itemToDelete?.productName}</strong> khỏi giỏ hàng?
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setItemToDelete(null)}
+            >
+              Hủy bỏ
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmDelete}
+            >
+              Xác nhận xóa
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
+

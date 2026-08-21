@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { productService } from "@/modules/catalog/product.service";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 
 export async function GET(request: NextRequest) {
   try {
@@ -27,7 +28,8 @@ export async function GET(request: NextRequest) {
     const suggestions = await productService.getSearchSuggestions(query);
     return NextResponse.json({ items: suggestions });
   } catch (error) {
-    console.error("Search suggestion error:", error);
+    logger.error("Search suggestion error", error);
     return NextResponse.json({ items: [] }, { status: 200 });
   }
 }
+

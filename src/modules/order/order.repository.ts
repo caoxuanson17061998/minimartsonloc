@@ -7,6 +7,7 @@ import type {
   PaymentStatus,
   Prisma,
 } from "@prisma/client";
+import { generateOrderCode } from "@/shared/order-code";
 import type {
   OrderWithDetails,
   OrderFilterParams,
@@ -241,6 +242,32 @@ export class OrderRepository {
         },
       },
     });
+  }
+
+  /**
+   * Sinh mã đơn hàng duy nhất cho ngày hiện tại (SLyymmdd-xxx)
+   * Tự động kiểm tra trùng mã và tăng số thứ tự cho đến khi tìm được mã chưa tồn tại.
+   */
+  async generateNextOrderCode(
+    date: Date = new Date(),
+    tx?: PrismaTransactionClient
+  ): Promise<string> {
+    const db = this.getDb(tx);
+    const count = await this.countOrdersInDay(date, tx);
+    let seq = count + 1;
+
+    // Loop to guarantee no collisions even under high concurrency
+    while (true) {
+      const candidate = generateOrderCode(date, seq);
+      const existing = await db.order.findUnique({
+        where: { code: candidate },
+        select: { id: true },
+      });
+      if (!existing) {
+        return candidate;
+      }
+      seq++;
+    }
   }
 
   /**

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -76,12 +77,14 @@ export function AdminMobileDrawer({
               <span className="text-xs text-muted-foreground block">{isOwner ? "Chủ shop" : "Nhân viên"}</span>
             </div>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onClose}
-            className="p-2 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground"
           >
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
 
         {/* User profile preview */}
@@ -114,9 +117,9 @@ export function AdminMobileDrawer({
                   <span>{item.title}</span>
                 </div>
                 {item.badge !== undefined && (
-                  <span className="bg-warning text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                  <Badge variant="warning" className="text-xs px-2 py-0.5">
                     {item.badge}
-                  </span>
+                  </Badge>
                 )}
               </Link>
             );

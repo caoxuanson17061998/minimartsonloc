@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface PdpQuantitySelectorProps {
   quantity: number;
@@ -47,16 +48,18 @@ export function PdpQuantitySelector({
       <span className="text-xs font-bold text-foreground uppercase tracking-wider block">
         Số lượng:
       </span>
-      <div className="inline-flex items-center rounded-xl border border-border bg-card p-1 shadow-2xs">
-        <button
+      <div className="inline-flex items-center h-11 rounded-lg border border-border bg-surface overflow-hidden shadow-2xs">
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={handleDecrement}
           disabled={isAtMin}
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="w-11 h-full rounded-none text-muted-foreground hover:text-primary hover:bg-muted/50 disabled:opacity-30"
           aria-label="Giảm số lượng"
         >
           <Minus className="w-4 h-4" />
-        </button>
+        </Button>
 
         <input
           type="number"
@@ -65,20 +68,23 @@ export function PdpQuantitySelector({
           value={quantity}
           onChange={handleInputChange}
           disabled={disabled}
-          className="w-14 text-center font-bold text-sm bg-transparent text-foreground focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-14 h-full text-center font-bold text-base bg-transparent text-foreground focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none p-0"
           aria-label="Số lượng sản phẩm"
         />
 
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={handleIncrement}
           disabled={isAtMax}
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="w-11 h-full rounded-none text-muted-foreground hover:text-primary hover:bg-muted/50 disabled:opacity-30"
           aria-label="Tăng số lượng"
         >
           <Plus className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
     </div>
   );
 }
+

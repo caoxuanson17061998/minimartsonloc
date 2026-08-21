@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Search, ShoppingBag, Phone, ShieldCheck, Clock, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useCart } from "./cart-context";
 import { SearchAutocomplete } from "./search-autocomplete";
 import { MobileNavDrawer } from "./mobile-nav-drawer";
@@ -65,13 +66,15 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-18 gap-4">
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-3 md:hidden">
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsDrawerOpen(true)}
-              className="w-10 h-10 -ml-2 rounded-xl flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80"
+              className="w-10 h-10 -ml-2 rounded-xl text-foreground"
               aria-label="Mở menu"
             >
               <Menu className="w-6 h-6" />
-            </button>
+            </Button>
           </div>
 
           {/* Logo & Brand */}
@@ -129,13 +132,15 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
             </nav>
 
             {/* Mobile Search Icon */}
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsSearchModalOpen(true)}
-              className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center text-foreground hover:bg-muted active:bg-muted/80"
+              className="md:hidden w-10 h-10 rounded-xl text-foreground"
               aria-label="Tìm kiếm sản phẩm"
             >
               <Search className="w-5 h-5" />
-            </button>
+            </Button>
 
             {/* Cart Button with Count Badge */}
             <Link
@@ -146,7 +151,7 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
               <div className="relative">
                 <ShoppingBag className="w-5 h-5 md:w-6 md:h-6 text-foreground" />
                 {totalCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 bg-destructive text-destructive-foreground font-bold text-[11px] min-w-4.5 h-4.5 px-1 rounded-full flex items-center justify-center animate-in zoom-in-50 duration-150 shadow-xs">
+                  <span className="absolute -top-1.5 -right-2 bg-accent text-white font-bold text-[11px] min-w-4.5 h-4.5 px-1 rounded-full flex items-center justify-center animate-in zoom-in-50 duration-150 shadow-xs">
                     {totalCount > 99 ? "99+" : totalCount}
                   </span>
                 )}
@@ -169,12 +174,14 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
                 onCloseMobileModal={() => setIsSearchModalOpen(false)}
               />
             </div>
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setIsSearchModalOpen(false)}
-              className="p-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
+              className="font-semibold text-muted-foreground hover:text-foreground"
             >
               Đóng
-            </button>
+            </Button>
           </div>
 
           <div className="space-y-4 pt-2">

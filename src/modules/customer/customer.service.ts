@@ -4,7 +4,6 @@ import { ValidationError, ForbiddenError, NotFoundError } from "@/shared/errors"
 import { hasPermission, CAPABILITIES } from "@/shared/permissions";
 import { runInTransaction, PrismaTransactionClient } from "@/lib/transaction";
 import bcrypt from "bcryptjs";
-import { prisma } from "@/lib/prisma";
 import type { CurrentActor } from "@/lib/actor";
 import type { Customer } from "@prisma/client";
 import type {
@@ -120,11 +119,7 @@ export class CustomerService {
     const phoneNormalized = normalizePhone(phone);
 
     // Kiểm tra xem SĐT này đã có User nào đăng ký chưa
-    const existingUser = await prisma.user.findFirst({
-      where: {
-        OR: [{ phone: phoneNormalized }, { phone: phone }],
-      },
-    });
+    const existingUser = await this.repo.findUserByPhone(phoneNormalized, phone);
 
     if (existingUser) {
       throw new ValidationError("Số điện thoại này đã được đăng ký tài khoản. Vui lòng đăng nhập.");
@@ -134,15 +129,16 @@ export class CustomerService {
 
     return runInTransaction(async (tx) => {
       // 1. Tạo bản ghi User với Role CUSTOMER
-      const createdUser = await tx.user.create({
-        data: {
+      const createdUser = await this.repo.createUser(
+        {
           name: name.trim(),
           phone: phoneNormalized,
           passwordHash,
           role: "CUSTOMER",
           status: "ACTIVE",
         },
-      });
+        tx
+      );
 
       // 2. Tìm xem đã có Customer record nào theo SĐT này chưa (từ các đơn guest trước đó)
       const existingCustomer = await this.repo.findByPhoneNormalized(phoneNormalized, tx);
@@ -208,10 +204,7 @@ export class CustomerService {
       }
 
       // Cập nhật User
-      await tx.user.update({
-        where: { id: userId },
-        data: { name: name.trim() },
-      });
+      await this.repo.updateUserName(userId, name, tx);
 
       // Cập nhật Customer
       await this.repo.updateCustomer(

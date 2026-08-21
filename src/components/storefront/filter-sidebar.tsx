@@ -3,6 +3,7 @@
 import React from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { SlidersHorizontal, X, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { Category } from "@prisma/client";
 
 interface FilterSidebarProps {
@@ -75,12 +76,14 @@ export function FilterSidebar({
           <h3 className="font-bold text-sm text-foreground">Bộ lọc sản phẩm</h3>
         </div>
         {hasActiveFilters && (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={clearAllFilters}
-            className="text-xs font-semibold text-destructive hover:underline"
+            className="text-xs font-semibold text-destructive hover:bg-destructive-surface h-auto p-1"
           >
             Xóa tất cả
-          </button>
+          </Button>
         )}
       </div>
 

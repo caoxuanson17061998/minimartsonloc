@@ -150,4 +150,37 @@ describe("CategoryService", () => {
       expect(repo.delete).toHaveBeenCalledWith("cat-2");
     });
   });
+
+  describe("updateCategory slug collision", () => {
+    it("should increment slug suffix if new name generates a colliding slug", async () => {
+      (repo.findById as any).mockResolvedValue({
+        id: "cat-2",
+        name: "Đồ điện gia dụng",
+        slug: "do-dien-gia-dung",
+        isVisible: true,
+      });
+
+      // findBySlug returns another category for 'noi-chao', but null for 'noi-chao-1'
+      (repo.findBySlug as any).mockImplementation(async (slug: string) => {
+        if (slug === "noi-chao") {
+          return { id: "cat-1", name: "Nồi, chảo", slug: "noi-chao" };
+        }
+        return null;
+      });
+
+      const result = await service.updateCategory(staffActor, "cat-2", {
+        name: "Nồi, chảo mới",
+        sortOrder: 2,
+        isVisible: true,
+      });
+
+      expect(repo.update).toHaveBeenCalledWith(
+        "cat-2",
+        expect.objectContaining({
+          slug: "noi-chao-moi",
+        })
+      );
+    });
+  });
 });
+

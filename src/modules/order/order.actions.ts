@@ -3,7 +3,8 @@
 import { orderService } from "./order.service";
 import { getCurrentActor } from "@/lib/actor";
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { getClientIp } from "@/lib/client-ip";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
 import {
   createOrderSchema,
   updateOrderStatusSchema,
@@ -21,7 +22,7 @@ import type { OrderWithDetails } from "./types";
 
 export async function createOrderAction(
   input: CreateOrderInput
-): Promise<{ success: boolean; data?: OrderWithDetails; error?: string }> {
+): Promise<ActionResponse<OrderWithDetails>> {
   try {
     const validated = createOrderSchema.safeParse(input);
     if (!validated.success) {
@@ -38,17 +39,13 @@ export async function createOrderAction(
       data: order,
     };
   } catch (error) {
-    console.error("createOrderAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Đã có lỗi xảy ra khi tạo đơn hàng.",
-    };
+    return handleActionError(error, "Đã có lỗi xảy ra khi tạo đơn hàng.");
   }
 }
 
 export async function adminUpdateOrderStatusAction(
   input: UpdateOrderStatusInput
-): Promise<{ success: boolean; data?: OrderWithDetails; error?: string }> {
+): Promise<ActionResponse<OrderWithDetails>> {
   try {
     const actor = await getCurrentActor();
     const validated = updateOrderStatusSchema.safeParse(input);
@@ -72,17 +69,13 @@ export async function adminUpdateOrderStatusAction(
       data: order,
     };
   } catch (error) {
-    console.error("adminUpdateOrderStatusAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể cập nhật trạng thái đơn hàng.",
-    };
+    return handleActionError(error, "Không thể cập nhật trạng thái đơn hàng.");
   }
 }
 
 export async function trackGuestOrderAction(
   input: TrackOrderInput
-): Promise<{ success: boolean; data?: OrderWithDetails; error?: string }> {
+): Promise<ActionResponse<OrderWithDetails>> {
   try {
     const validated = trackOrderSchema.safeParse(input);
     if (!validated.success) {
@@ -92,25 +85,20 @@ export async function trackGuestOrderAction(
       };
     }
 
-    const headersList = await headers();
-    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-
+    const clientIp = await getClientIp();
     const order = await orderService.trackGuestOrder(validated.data, clientIp);
     return {
       success: true,
       data: order,
     };
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không tìm thấy đơn hàng phù hợp.",
-    };
+    return handleActionError(error, "Không tìm thấy đơn hàng phù hợp.");
   }
 }
 
 export async function cancelGuestOrderAction(
   input: GuestCancelOrderInput
-): Promise<{ success: boolean; data?: OrderWithDetails; error?: string }> {
+): Promise<ActionResponse<OrderWithDetails>> {
   try {
     const validated = guestCancelOrderSchema.safeParse(input);
     if (!validated.success) {
@@ -120,9 +108,7 @@ export async function cancelGuestOrderAction(
       };
     }
 
-    const headersList = await headers();
-    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-
+    const clientIp = await getClientIp();
     const order = await orderService.cancelGuestOrder(validated.data, clientIp);
     revalidatePath("/admin/don-hang");
     revalidatePath("/tra-cuu-don-hang");
@@ -131,10 +117,7 @@ export async function cancelGuestOrderAction(
       data: order,
     };
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể hủy đơn hàng.",
-    };
+    return handleActionError(error, "Không thể hủy đơn hàng.");
   }
 }
 
@@ -147,8 +130,7 @@ export async function validateCouponAction(
   message?: string;
 }> {
   try {
-    const headersList = await headers();
-    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const clientIp = await getClientIp();
 
     const rateLimitRes = checkRateLimit(`coupon_${clientIp}`, {
       limit: 20,
@@ -185,11 +167,11 @@ export async function validateCouponAction(
       message: result.message,
     };
   } catch (error) {
-    console.error("validateCouponAction error:", error);
     return {
       isValid: false,
       discountAmount: 0,
-      message: "Không thể kiểm tra mã giảm giá.",
+      message: error instanceof Error ? error.message : "Không thể kiểm tra mã giảm giá.",
     };
   }
 }
+

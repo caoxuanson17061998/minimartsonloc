@@ -17,6 +17,20 @@ import {
 import { formatCurrency, formatDateTime } from "@/shared/format";
 import { OrderStatusBadge } from "@/components/admin/order-status-badge";
 import { trackGuestOrderAction, cancelGuestOrderAction } from "@/modules/order/order.actions";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import type { OrderWithDetails } from "@/modules/order/types";
 
 interface OrderTrackingViewProps {
@@ -118,69 +132,71 @@ export function OrderTrackingView({
       </div>
 
       {/* Search Box */}
-      <div className="bg-card rounded-2xl border border-border p-6 shadow-xs">
-        <form onSubmit={handleSearch} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-xs font-semibold text-foreground block mb-1.5">
-                Mã đơn hàng <span className="text-destructive">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="VD: SL260820-001"
-                value={orderCode}
-                onChange={(e) => setOrderCode(e.target.value.toUpperCase())}
-                className="w-full px-3.5 py-2.5 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-placeholder"
-              />
+      <Card className="shadow-xs">
+        <CardContent className="pt-6">
+          <form onSubmit={handleSearch} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="orderCode" className="text-xs font-semibold">
+                  Mã đơn hàng <span className="text-destructive">*</span>
+                </Label>
+                <Input
+                  id="orderCode"
+                  type="text"
+                  required
+                  placeholder="VD: SL260820-001"
+                  value={orderCode}
+                  onChange={(e) => setOrderCode(e.target.value.toUpperCase())}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="phone" className="text-xs font-semibold">
+                  Số điện thoại đặt hàng <span className="text-destructive">*</span>
+                </Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  required
+                  placeholder="VD: 0912345678"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="text-xs font-semibold text-foreground block mb-1.5">
-                Số điện thoại đặt hàng <span className="text-destructive">*</span>
-              </label>
-              <input
-                type="tel"
-                required
-                placeholder="VD: 0912345678"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-placeholder"
-              />
+            <div className="flex items-center justify-end pt-2">
+              <Button
+                type="submit"
+                disabled={isPending}
+                className="w-full sm:w-auto gap-2 shadow-xs"
+              >
+                <Search className="w-4 h-4" />
+                <span>{isPending ? "Đang tra cứu..." : "Tra cứu đơn hàng"}</span>
+              </Button>
             </div>
-          </div>
-
-          <div className="flex items-center justify-end pt-2">
-            <button
-              type="submit"
-              disabled={isPending}
-              className="w-full sm:w-auto px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary-hover disabled:opacity-50 transition-colors flex items-center justify-center gap-2 shadow-xs text-sm"
-            >
-              <Search className="w-4 h-4" />
-              <span>{isPending ? "Đang tra cứu..." : "Tra cứu đơn hàng"}</span>
-            </button>
-          </div>
-        </form>
-      </div>
+          </form>
+        </CardContent>
+      </Card>
 
       {/* Messages */}
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-destructive-surface text-destructive border border-destructive/20 text-sm flex items-center gap-2">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
+        <Alert variant="destructive">
+          <AlertCircle className="w-4 h-4" />
+          <AlertDescription>{errorMsg}</AlertDescription>
+        </Alert>
       )}
 
       {cancelSuccessMsg && (
-        <div className="p-4 rounded-xl bg-success-surface text-success border border-success/20 text-sm flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
-          <span>{cancelSuccessMsg}</span>
-        </div>
+        <Alert variant="success">
+          <CheckCircle2 className="w-4 h-4" />
+          <AlertDescription>{cancelSuccessMsg}</AlertDescription>
+        </Alert>
       )}
 
       {/* Search Result */}
       {order && (
-        <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs space-y-6 p-6">
+        <Card className="shadow-xs space-y-6 p-6">
           {/* Result Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
             <div>
@@ -381,12 +397,14 @@ export function OrderTrackingView({
               <p className="text-xs text-muted-foreground">
                 Đơn hàng đang ở trạng thái <strong>Chờ xác nhận</strong>. Bạn có thể tự hủy đơn nếu muốn thay đổi thông tin.
               </p>
-              <button
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setIsCancelModalOpen(true)}
-                className="px-4 py-2 border border-destructive/30 text-destructive hover:bg-destructive-surface rounded-xl text-xs font-semibold transition-colors shrink-0"
+                className="border-destructive/30 text-destructive hover:bg-destructive-surface rounded-xl text-xs font-semibold shrink-0"
               >
                 Hủy đơn hàng này
-              </button>
+              </Button>
             </div>
           )}
 
@@ -399,7 +417,7 @@ export function OrderTrackingView({
               .
             </div>
           )}
-        </div>
+        </Card>
       )}
 
       {/* Support Box */}
@@ -413,60 +431,59 @@ export function OrderTrackingView({
             Đội ngũ tư vấn Minimart Sơn Lộc sẵn sàng hỗ trợ từ 8:00 - 21:30 hàng ngày.
           </p>
         </div>
-        <a
-          href={`tel:${storePhone}`}
-          className="px-5 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl text-sm hover:bg-primary-hover transition-colors flex items-center justify-center gap-2 shrink-0 shadow-xs"
+        <Button
+          asChild
+          className="rounded-xl shrink-0 shadow-xs"
         >
-          <Phone className="w-4 h-4" />
-          <span>Hotline: {storePhone}</span>
-        </a>
+          <a href={`tel:${storePhone}`}>
+            <Phone className="w-4 h-4 mr-2" />
+            <span>Hotline: {storePhone}</span>
+          </a>
+        </Button>
       </div>
 
       {/* Guest Cancel Order Dialog */}
-      {isCancelModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-card rounded-2xl border border-border max-w-md w-full p-6 shadow-lg space-y-4">
-            <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-destructive" />
+      <Dialog open={isCancelModalOpen} onOpenChange={setIsCancelModalOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-destructive">
+              <AlertTriangle className="w-5 h-5" />
               <span>Xác nhận hủy đơn #{order?.code}</span>
-            </h3>
-
-            <p className="text-xs text-muted-foreground">
+            </DialogTitle>
+            <DialogDescription className="text-xs">
               Vui lòng cho chúng tôi biết lý do bạn muốn hủy đơn hàng này:
-            </p>
+            </DialogDescription>
+          </DialogHeader>
 
-            <form onSubmit={handleCancelGuestOrder} className="space-y-4">
-              <div>
-                <textarea
-                  rows={3}
-                  required
-                  placeholder="Ví dụ: Tôi muốn đổi địa chỉ nhận hàng, đặt nhầm số lượng..."
-                  value={cancelReason}
-                  onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full p-3 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-placeholder"
-                />
-              </div>
+          <form onSubmit={handleCancelGuestOrder} className="space-y-4">
+            <Textarea
+              rows={3}
+              required
+              placeholder="Ví dụ: Tôi muốn đổi địa chỉ nhận hàng, đặt nhầm số lượng..."
+              value={cancelReason}
+              onChange={(e) => setCancelReason(e.target.value)}
+            />
 
-              <div className="flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsCancelModalOpen(false)}
-                  className="px-4 py-2 bg-muted text-foreground text-sm font-medium rounded-xl hover:bg-muted/80 transition-colors"
-                >
-                  Đóng
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="px-4 py-2 bg-destructive text-destructive-foreground text-sm font-semibold rounded-xl hover:bg-destructive/90 disabled:opacity-50 transition-colors"
-                >
-                  {isPending ? "Đang xử lý..." : "Xác nhận hủy đơn"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsCancelModalOpen(false)}
+              >
+                Đóng
+              </Button>
+              <Button
+                type="submit"
+                variant="destructive"
+                disabled={isPending}
+              >
+                {isPending ? "Đang xử lý..." : "Xác nhận hủy đơn"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
+

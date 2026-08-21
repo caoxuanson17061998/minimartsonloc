@@ -3,6 +3,7 @@
 import React from "react";
 import { ShoppingBag } from "lucide-react";
 import { formatVnd } from "@/shared/format";
+import { Button } from "@/components/ui/button";
 
 interface PdpMobileStickyBarProps {
   effectivePrice: number;
@@ -36,15 +37,16 @@ export function PdpMobileStickyBar({
           </div>
         </div>
 
-        <button
+        <Button
           onClick={onAddToCart}
           disabled={isOutOfStock}
-          className="flex-1 max-w-[200px] py-3 px-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-primary-hover active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-[44px]"
+          className="flex-1 max-w-[200px] font-bold text-sm gap-2 min-h-[44px]"
         >
           <ShoppingBag className="w-4 h-4" />
           <span>{isOutOfStock ? "Hết hàng" : "Thêm vào giỏ"}</span>
-        </button>
+        </Button>
       </div>
     </div>
   );
 }
+

@@ -36,7 +36,7 @@ const eslintConfig = [
           ],
           patterns: [
             {
-              group: ["@/modules/*/repository"],
+              group: ["@/modules/**/repository", "@/modules/**/*.repository"],
               message: "UI must not import repository directly. Call service methods instead.",
               allowTypeImports: true,
             },
@@ -46,7 +46,12 @@ const eslintConfig = [
     },
   },
   {
-    files: ["src/modules/**/service.ts"],
+    files: [
+      "src/modules/**/service.ts",
+      "src/modules/**/*.service.ts",
+      "src/modules/**/actions.ts",
+      "src/modules/**/*.actions.ts",
+    ],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -54,7 +59,7 @@ const eslintConfig = [
           paths: [
             {
               name: "@/lib/prisma",
-              message: "Service layer must not import prisma singleton directly. Use runInTransaction or pass tx to repository.",
+              message: "Service and Action layers must not import prisma singleton directly. Use runInTransaction or pass tx to repository.",
               allowTypeImports: true,
             },
           ],

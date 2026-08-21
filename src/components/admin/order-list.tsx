@@ -17,6 +17,19 @@ import {
 import { formatCurrency, formatDateTime } from "@/shared/format";
 import { OrderStatusBadge } from "./order-status-badge";
 import { adminUpdateOrderStatusAction } from "@/modules/order/order.actions";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from "@/components/ui/table";
 import type { AdminOrderListItemDTO, OrderStatusCountsDTO } from "@/modules/order/types";
 
 interface AdminOrderListProps {
@@ -112,18 +125,20 @@ export function AdminOrderList({
       </div>
 
       {actionError && (
-        <div className="p-4 rounded-xl bg-destructive-surface text-destructive border border-destructive/20 text-sm flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 shrink-0" />
+        <Alert variant="destructive">
+          <AlertCircle className="w-5 h-5" />
+          <AlertDescription className="flex items-center justify-between flex-1">
             <span>{actionError}</span>
-          </div>
-          <button
-            onClick={() => setActionError(null)}
-            className="p-1 hover:bg-destructive/10 rounded-lg"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setActionError(null)}
+              className="h-6 w-6"
+            >
+              <X className="w-4 h-4" />
+            </Button>
+          </AlertDescription>
+        </Alert>
       )}
 
       {/* Tabs Filter */}
@@ -131,14 +146,12 @@ export function AdminOrderList({
         {tabs.map((tab) => {
           const isActive = (currentStatus || "ALL") === tab.key;
           return (
-            <button
+            <Button
               key={tab.key}
+              variant={isActive ? "default" : "ghost"}
+              size="sm"
               onClick={() => handleStatusTab(tab.key)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                isActive
-                  ? "bg-primary text-primary-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              }`}
+              className="gap-2 whitespace-nowrap"
             >
               <span>{tab.label}</span>
               <span
@@ -152,56 +165,61 @@ export function AdminOrderList({
               >
                 {tab.count}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
 
       {/* Search & Tool Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-card p-3 rounded-2xl border border-border">
-        <form onSubmit={handleSearch} className="flex-1 w-full flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-placeholder" />
-            <input
-              type="text"
-              placeholder="Tìm theo mã đơn, SĐT hoặc tên người nhận..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-placeholder"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm("");
-                  const params = new URLSearchParams(searchParams.toString());
-                  params.delete("search");
-                  router.push(`/admin/don-hang?${params.toString()}`);
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-placeholder hover:text-foreground"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-          <button
-            type="submit"
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary-hover transition-colors shrink-0"
-          >
-            Tìm kiếm
-          </button>
-        </form>
+      <Card className="p-3 shadow-xs">
+        <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <form onSubmit={handleSearch} className="flex-1 w-full flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-placeholder" />
+              <Input
+                type="text"
+                placeholder="Tìm theo mã đơn, SĐT hoặc tên người nhận..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-9 pr-9"
+              />
+              {searchTerm && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    setSearchTerm("");
+                    const params = new URLSearchParams(searchParams.toString());
+                    params.delete("search");
+                    router.push(`/admin/don-hang?${params.toString()}`);
+                  }}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-placeholder hover:text-foreground"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+            <Button
+              type="submit"
+              size="sm"
+              className="shrink-0"
+            >
+              Tìm kiếm
+            </Button>
+          </form>
 
-        {searchTerm && (
-          <div className="text-xs text-muted-foreground px-2">
-            Đang lọc theo: <strong>&quot;{searchTerm}&quot;</strong>
-          </div>
-        )}
-      </div>
+          {searchTerm && (
+            <div className="text-xs text-muted-foreground px-2">
+              Đang lọc theo: <strong>&quot;{searchTerm}&quot;</strong>
+            </div>
+          )}
+        </div>
+      </Card>
 
       {/* Main Order Content */}
       {initialOrders.length === 0 ? (
-        <div className="bg-card rounded-2xl border border-border p-12 text-center">
+        <Card className="p-12 text-center shadow-xs">
           <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-4 text-placeholder">
             <Package className="w-8 h-8" />
           </div>
@@ -216,167 +234,171 @@ export function AdminOrderList({
               : "Các đơn hàng mới của khách hàng trên website sẽ xuất hiện tại đây."}
           </p>
           {(searchTerm || currentStatus !== "ALL") && (
-            <button
+            <Button
+              variant="outline"
               onClick={() => {
                 setSearchTerm("");
                 router.push("/admin/don-hang");
               }}
-              className="mt-4 px-4 py-2 bg-muted text-foreground hover:bg-muted/80 rounded-xl text-sm font-semibold transition-colors"
+              className="mt-4"
             >
               Xóa bộ lọc
-            </button>
+            </Button>
           )}
-        </div>
+        </Card>
       ) : (
         <>
           {/* Desktop Table View */}
-          <div className="hidden lg:block bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground text-xs font-semibold uppercase tracking-wider">
-                  <tr>
-                    <th className="py-3.5 px-4">Mã đơn</th>
-                    <th className="py-3.5 px-4">Thời gian</th>
-                    <th className="py-3.5 px-4">Khách hàng</th>
-                    <th className="py-3.5 px-4">Sản phẩm</th>
-                    <th className="py-3.5 px-4">Tổng tiền</th>
-                    <th className="py-3.5 px-4">Thanh toán</th>
-                    <th className="py-3.5 px-4">Trạng thái</th>
-                    <th className="py-3.5 px-4 text-right">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {initialOrders.map((order) => (
-                    <tr
-                      key={order.id}
-                      className="hover:bg-muted/30 transition-colors group"
-                    >
-                      {/* Mã đơn */}
-                      <td className="py-4 px-4 font-semibold text-primary">
-                        <Link
-                          href={`/admin/don-hang/${order.id}`}
-                          className="hover:underline"
-                        >
-                          {order.code}
-                        </Link>
-                      </td>
+          <Card className="hidden lg:block overflow-hidden shadow-xs">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Mã đơn</TableHead>
+                  <TableHead>Thời gian</TableHead>
+                  <TableHead>Khách hàng</TableHead>
+                  <TableHead>Sản phẩm</TableHead>
+                  <TableHead>Tổng tiền</TableHead>
+                  <TableHead>Thanh toán</TableHead>
+                  <TableHead>Trạng thái</TableHead>
+                  <TableHead className="text-right">Thao tác</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {initialOrders.map((order) => (
+                  <TableRow
+                    key={order.id}
+                    className="group"
+                  >
+                    {/* Mã đơn */}
+                    <TableCell className="font-semibold text-primary">
+                      <Link
+                        href={`/admin/don-hang/${order.id}`}
+                        className="hover:underline"
+                      >
+                        {order.code}
+                      </Link>
+                    </TableCell>
 
-                      {/* Thời gian */}
-                      <td className="py-4 px-4 text-muted-foreground whitespace-nowrap text-xs">
-                        {formatDateTime(order.createdAt)}
-                      </td>
+                    {/* Thời gian */}
+                    <TableCell className="text-muted-foreground whitespace-nowrap text-xs">
+                      {formatDateTime(order.createdAt)}
+                    </TableCell>
 
-                      {/* Khách hàng */}
-                      <td className="py-4 px-4">
-                        <div className="font-medium text-foreground">
-                          {order.recipientName}
-                        </div>
-                        <a
-                          href={`tel:${order.phone}`}
-                          className="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-0.5"
-                        >
-                          <Phone className="w-3 h-3" />
-                          <span>{order.phone}</span>
-                        </a>
-                      </td>
+                    {/* Khách hàng */}
+                    <TableCell>
+                      <div className="font-medium text-foreground">
+                        {order.recipientName}
+                      </div>
+                      <a
+                        href={`tel:${order.phone}`}
+                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-0.5"
+                      >
+                        <Phone className="w-3 h-3" />
+                        <span>{order.phone}</span>
+                      </a>
+                    </TableCell>
 
-                      {/* Sản phẩm tóm tắt */}
-                      <td className="py-4 px-4">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-10 h-10 rounded-lg bg-muted border border-border overflow-hidden shrink-0 relative">
-                            {order.firstItemImageUrl ? (
-                              <Image
-                                src={order.firstItemImageUrl}
-                                alt={order.firstItemName}
-                                fill
-                                className="object-contain p-0.5"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-placeholder">
-                                <Package className="w-4 h-4" />
-                              </div>
-                            )}
-                          </div>
-                          <div className="max-w-[200px] truncate">
-                            <span className="font-medium text-foreground text-xs block truncate">
-                              {order.firstItemName}
-                            </span>
-                            <span className="text-[11px] text-muted-foreground">
-                              {order.itemCount > 1
-                                ? `+ ${order.itemCount - 1} sản phẩm khác`
-                                : "x1 sản phẩm"}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Tổng tiền */}
-                      <td className="py-4 px-4 font-bold text-foreground tabular-nums whitespace-nowrap">
-                        {formatCurrency(order.total)}
-                      </td>
-
-                      {/* Thanh toán */}
-                      <td className="py-4 px-4 text-xs whitespace-nowrap">
-                        {order.paymentMethod === "SEPAY" ? (
-                          order.paymentStatus === "PAID" ? (
-                            <span className="inline-flex items-center gap-1 text-success font-medium">
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>SePay (Đã thanh toán)</span>
-                            </span>
+                    {/* Sản phẩm tóm tắt */}
+                    <TableCell>
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-lg bg-muted border border-border overflow-hidden shrink-0 relative">
+                          {order.firstItemImageUrl ? (
+                            <Image
+                              src={order.firstItemImageUrl}
+                              alt={order.firstItemName}
+                              fill
+                              className="object-contain p-0.5"
+                            />
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-warning font-medium">
-                              <Clock className="w-3.5 h-3.5" />
-                              <span>SePay (Chưa thanh toán)</span>
-                            </span>
-                          )
-                        ) : (
-                          <span className="text-muted-foreground font-medium">
-                            COD (Khi nhận hàng)
-                          </span>
-                        )}
-                      </td>
-
-                      {/* Trạng thái đơn */}
-                      <td className="py-4 px-4 whitespace-nowrap">
-                        <OrderStatusBadge status={order.status} />
-                      </td>
-
-                      {/* Thao tác */}
-                      <td className="py-4 px-4 text-right whitespace-nowrap">
-                        <div className="flex items-center justify-end gap-2">
-                          {order.status === "PENDING" && (
-                            <button
-                              onClick={() => handleQuickConfirm(order.id)}
-                              disabled={isPending && confirmingOrderId === order.id}
-                              className="px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary-hover disabled:opacity-50 transition-colors shadow-xs"
-                            >
-                              {isPending && confirmingOrderId === order.id
-                                ? "Đang xử lý..."
-                                : "Xác nhận"}
-                            </button>
+                            <div className="w-full h-full flex items-center justify-center text-placeholder">
+                              <Package className="w-4 h-4" />
+                            </div>
                           )}
-                          <Link
-                            href={`/admin/don-hang/${order.id}`}
-                            className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary-surface rounded-lg transition-colors inline-flex items-center justify-center"
-                            title="Xem chi tiết"
+                        </div>
+                        <div className="max-w-[200px] truncate">
+                          <span className="font-medium text-foreground text-xs block truncate">
+                            {order.firstItemName}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            {order.itemCount > 1
+                              ? `+ ${order.itemCount - 1} sản phẩm khác`
+                              : "x1 sản phẩm"}
+                          </span>
+                        </div>
+                      </div>
+                    </TableCell>
+
+                    {/* Tổng tiền */}
+                    <TableCell className="font-bold text-foreground tabular-nums whitespace-nowrap">
+                      {formatCurrency(order.total)}
+                    </TableCell>
+
+                    {/* Thanh toán */}
+                    <TableCell className="text-xs whitespace-nowrap">
+                      {order.paymentMethod === "SEPAY" ? (
+                        order.paymentStatus === "PAID" ? (
+                          <Badge variant="success" className="gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>SePay (Đã thanh toán)</span>
+                          </Badge>
+                        ) : (
+                          <Badge variant="warning" className="gap-1">
+                            <Clock className="w-3.5 h-3.5" />
+                            <span>SePay (Chưa thanh toán)</span>
+                          </Badge>
+                        )
+                      ) : (
+                        <span className="text-muted-foreground font-medium">
+                          COD (Khi nhận hàng)
+                        </span>
+                      )}
+                    </TableCell>
+
+                    {/* Trạng thái đơn */}
+                    <TableCell className="whitespace-nowrap">
+                      <OrderStatusBadge status={order.status} />
+                    </TableCell>
+
+                    {/* Thao tác */}
+                    <TableCell className="text-right whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-2">
+                        {order.status === "PENDING" && (
+                          <Button
+                            size="sm"
+                            onClick={() => handleQuickConfirm(order.id)}
+                            disabled={isPending && confirmingOrderId === order.id}
+                            className="shadow-xs text-xs font-semibold h-8"
                           >
+                            {isPending && confirmingOrderId === order.id
+                              ? "Đang xử lý..."
+                              : "Xác nhận"}
+                          </Button>
+                        )}
+                        <Button
+                          asChild
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-muted-foreground hover:text-primary hover:bg-primary-surface"
+                          title="Xem chi tiết"
+                        >
+                          <Link href={`/admin/don-hang/${order.id}`}>
                             <Eye className="w-4 h-4" />
                           </Link>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
 
           {/* Mobile Cards View */}
           <div className="grid grid-cols-1 gap-3 lg:hidden">
             {initialOrders.map((order) => (
-              <div
+              <Card
                 key={order.id}
-                className="bg-card p-4 rounded-2xl border border-border space-y-3 shadow-xs"
+                className="p-4 space-y-3 shadow-xs"
               >
                 <div className="flex items-center justify-between border-b border-border pb-2.5">
                   <div>
@@ -427,31 +449,39 @@ export function AdminOrderList({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <a
-                      href={`tel:${order.phone}`}
-                      className="w-9 h-9 rounded-xl bg-muted hover:bg-muted/80 text-foreground flex items-center justify-center"
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="icon"
+                      className="h-9 w-9"
                       title="Gọi điện"
                     >
-                      <Phone className="w-4 h-4 text-primary" />
-                    </a>
+                      <a href={`tel:${order.phone}`}>
+                        <Phone className="w-4 h-4 text-primary" />
+                      </a>
+                    </Button>
                     {order.status === "PENDING" && (
-                      <button
+                      <Button
+                        size="sm"
                         onClick={() => handleQuickConfirm(order.id)}
                         disabled={isPending && confirmingOrderId === order.id}
-                        className="px-3 py-2 bg-primary text-primary-foreground text-xs font-semibold rounded-xl hover:bg-primary-hover disabled:opacity-50 transition-colors shadow-xs"
+                        className="text-xs font-semibold shadow-xs"
                       >
                         {isPending && confirmingOrderId === order.id ? "..." : "Xác nhận"}
-                      </button>
+                      </Button>
                     )}
-                    <Link
-                      href={`/admin/don-hang/${order.id}`}
-                      className="px-3 py-2 bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold rounded-xl transition-colors"
+                    <Button
+                      asChild
+                      variant="secondary"
+                      size="sm"
                     >
-                      Chi tiết
-                    </Link>
+                      <Link href={`/admin/don-hang/${order.id}`}>
+                        Chi tiết
+                      </Link>
+                    </Button>
                   </div>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
 
@@ -462,28 +492,30 @@ export function AdminOrderList({
                 Hiển thị trang <strong>{page}</strong> / <strong>{totalPages}</strong> (tổng {total} đơn hàng)
               </span>
               <div className="flex items-center gap-2">
-                <button
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => {
                     const params = new URLSearchParams(searchParams.toString());
                     params.set("page", String(page - 1));
                     router.push(`/admin/don-hang?${params.toString()}`);
                   }}
                   disabled={page <= 1}
-                  className="px-3 py-1.5 bg-card border border-border rounded-xl text-xs font-medium hover:bg-muted disabled:opacity-50 disabled:pointer-events-none transition-colors"
                 >
                   Trang trước
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => {
                     const params = new URLSearchParams(searchParams.toString());
                     params.set("page", String(page + 1));
                     router.push(`/admin/don-hang?${params.toString()}`);
                   }}
                   disabled={page >= totalPages}
-                  className="px-3 py-1.5 bg-card border border-border rounded-xl text-xs font-medium hover:bg-muted disabled:opacity-50 disabled:pointer-events-none transition-colors"
                 >
                   Trang sau
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -492,3 +524,4 @@ export function AdminOrderList({
     </div>
   );
 }
+

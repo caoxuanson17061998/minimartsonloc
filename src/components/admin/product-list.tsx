@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/table";
 import {
   Dialog,
+  DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -197,12 +198,14 @@ export function ProductList({
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pr-10"
               />
-              <button
+              <Button
                 type="submit"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                variant="ghost"
+                size="icon"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-muted-foreground hover:text-foreground"
               >
                 <Search className="w-4 h-4" />
-              </button>
+              </Button>
             </form>
 
             <Select
@@ -355,22 +358,22 @@ export function ProductList({
                           </TableCell>
 
                           <TableCell className="text-right space-x-1">
-                            <Button asChild variant="outline" size="sm">
+                            <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-primary hover:bg-primary-surface">
                               <Link href={`/admin/san-pham/${prod.id}`} title="Chỉnh sửa">
-                                <Pencil className="w-3.5 h-3.5" />
+                                <Pencil className="w-4 h-4" />
                               </Link>
                             </Button>
                             <Button
-                              variant="outline"
-                              size="sm"
-                              className="text-destructive hover:bg-destructive-surface hover:text-destructive"
+                              variant="ghost"
+                              size="icon-sm"
+                              className="text-muted-foreground hover:text-destructive hover:bg-destructive-surface"
                               onClick={() => {
                                 setSelectedProduct(prod);
                                 setDeleteDialogOpen(true);
                               }}
                               title="Xóa sản phẩm"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -385,9 +388,9 @@ export function ProductList({
                 {products.map((prod) => {
                   const primaryImage = prod.images[0]?.url;
                   return (
-                    <div
+                    <Card
                       key={prod.id}
-                      className="p-4 border border-border rounded-lg bg-card space-y-3"
+                      className="p-4 space-y-3 shadow-xs"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-16 h-16 rounded-lg bg-muted border border-border flex items-center justify-center overflow-hidden relative shrink-0">
@@ -450,7 +453,7 @@ export function ProductList({
                           </Button>
                         </div>
                       </div>
-                    </div>
+                    </Card>
                   );
                 })}
               </div>
@@ -492,38 +495,40 @@ export function ProductList({
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogHeader>
-          <DialogTitle>Xác nhận xóa sản phẩm</DialogTitle>
-          <DialogDescription>
-            Bạn có chắc chắn muốn xóa sản phẩm{" "}
-            <span className="font-bold text-foreground">&ldquo;{selectedProduct?.name}&rdquo;</span> không?
-            Các đơn hàng cũ chứa sản phẩm này vẫn được bảo toàn thông tin snapshot.
-          </DialogDescription>
-        </DialogHeader>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Xác nhận xóa sản phẩm</DialogTitle>
+            <DialogDescription>
+              Bạn có chắc chắn muốn xóa sản phẩm{" "}
+              <span className="font-bold text-foreground">&ldquo;{selectedProduct?.name}&rdquo;</span> không?
+              Các đơn hàng cũ chứa sản phẩm này vẫn được bảo toàn thông tin snapshot.
+            </DialogDescription>
+          </DialogHeader>
 
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => setDeleteDialogOpen(false)}
-            disabled={loading}
-          >
-            Hủy
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={handleDeleteProduct}
-            disabled={loading}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Đang xóa...
-              </>
-            ) : (
-              "Xác nhận xóa"
-            )}
-          </Button>
-        </DialogFooter>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setDeleteDialogOpen(false)}
+              disabled={loading}
+            >
+              Hủy
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleDeleteProduct}
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Đang xóa...
+                </>
+              ) : (
+                "Xác nhận xóa"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
       </Dialog>
     </div>
   );

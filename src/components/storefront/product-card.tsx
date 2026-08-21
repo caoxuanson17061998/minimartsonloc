@@ -1,10 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingBag, ImageOff } from "lucide-react";
 import { formatVnd, formatDiscountPercent } from "@/shared/format";
 import { useCart } from "./cart-context";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import type { StorefrontProductItem } from "@/modules/catalog/product.service";
 
 interface ProductCardProps {
@@ -14,6 +17,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, className = "" }: ProductCardProps) {
   const { addItem } = useCart();
+  const [imageError, setImageError] = useState(false);
 
   const variants = product?.variants || [];
   const variantStockSum = variants.length > 0
@@ -50,47 +54,38 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
         href={`/san-pham/${product.slug}`}
         className="relative w-full aspect-square bg-muted/15 overflow-hidden p-3 shrink-0 flex items-center justify-center"
       >
-        {product.primaryImage ? (
-          <img
+        {product.primaryImage && !imageError ? (
+          <Image
             src={product.primaryImage}
             alt={product.name}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
-            onError={(e) => {
-              (e.currentTarget as HTMLElement).style.display = "none";
-              const nextEl = e.currentTarget.parentElement?.querySelector(".img-fallback");
-              if (nextEl) {
-                (nextEl as HTMLElement).style.display = "flex";
-              }
-            }}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+            onError={() => setImageError(true)}
           />
-        ) : null}
-
-        <div
-          className={`img-fallback w-full h-full flex-col items-center justify-center bg-muted/40 text-placeholder rounded-lg ${
-            product.primaryImage ? "hidden" : "flex"
-          }`}
-        >
-          <ImageOff className="w-8 h-8 mb-1 text-muted-foreground/50" />
-          <span className="text-[11px] text-muted-foreground/70">Chưa có ảnh</span>
-        </div>
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center bg-muted/40 text-placeholder rounded-lg">
+            <ImageOff className="w-8 h-8 mb-1 text-muted-foreground/50" />
+            <span className="text-[11px] text-muted-foreground/70">Chưa có ảnh</span>
+          </div>
+        )}
 
         {/* Discount Badge */}
         {product.isDiscounted && product.discountPercentage > 0 && (
-          <span className="absolute top-2 left-2 bg-accent text-accent-foreground font-bold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
+          <Badge variant="accent" className="absolute top-2 left-2 font-bold text-[12px] px-2 py-0.5 shadow-xs z-20 pointer-events-none rounded">
             {formatDiscountPercent(product.discountPercentage)}
-          </span>
+          </Badge>
         )}
 
         {/* Stock Badges (Only shown for Low Stock or Out of Stock) */}
         {isOutOfStock ? (
-          <span className="absolute bottom-2 left-2 right-2 bg-destructive text-white font-bold text-xs py-1 rounded-md text-center shadow-md z-20 pointer-events-none">
+          <Badge variant="destructive" className="absolute bottom-2 left-2 right-2 font-bold text-xs py-1 rounded-md text-center justify-center shadow-md z-20 pointer-events-none">
             Hết hàng
-          </span>
+          </Badge>
         ) : isLowStock ? (
-          <span className="absolute bottom-2 left-2 bg-warning-surface text-warning border border-warning/30 font-semibold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
+          <Badge variant="warning" className="absolute bottom-2 left-2 font-semibold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
             {product.stockLabel}
-          </span>
+          </Badge>
         ) : null}
       </Link>
 
@@ -126,21 +121,27 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
 
           {/* Quick Add Button or View Details */}
           {!isOutOfStock && !hasMultipleVariants && defaultVariant ? (
-            <button
+            <Button
+              size="icon"
+              variant="primary-surface"
               onClick={handleQuickAdd}
-              className="w-9 h-9 rounded-lg bg-primary-surface text-primary hover:bg-primary hover:text-primary-foreground flex items-center justify-center transition-colors shadow-xs active:scale-95"
+              className="rounded-lg shadow-xs active:scale-95"
               aria-label={`Thêm ${product.name} vào giỏ`}
               title="Thêm vào giỏ"
             >
               <ShoppingBag className="w-4 h-4" />
-            </button>
+            </Button>
           ) : hasMultipleVariants && !isOutOfStock ? (
-            <Link
-              href={`/san-pham/${product.slug}`}
-              className="text-xs font-semibold text-primary hover:underline py-1.5 px-2 bg-primary-surface rounded-lg"
+            <Button
+              variant="primary-surface"
+              size="sm"
+              asChild
+              className="text-xs font-semibold rounded-lg"
             >
-              Chọn loại
-            </Link>
+              <Link href={`/san-pham/${product.slug}`}>
+                Chọn loại
+              </Link>
+            </Button>
           ) : null}
         </div>
       </div>

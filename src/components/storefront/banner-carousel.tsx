@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { Banner } from "@prisma/client";
 
 interface BannerCarouselProps {
@@ -58,20 +59,26 @@ export function BannerCarousel({ banners = [] }: BannerCarouselProps) {
       {/* Navigation Controls (Shown if more than 1 banner) */}
       {banners.length > 1 && (
         <>
-          <button
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon"
             onClick={handlePrev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-background/80 hover:bg-background text-foreground flex items-center justify-center shadow-md backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-background/80 hover:bg-background text-foreground shadow-md backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
             aria-label="Banner trước"
           >
             <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon"
             onClick={handleNext}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-background/80 hover:bg-background text-foreground flex items-center justify-center shadow-md backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-background/80 hover:bg-background text-foreground shadow-md backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
             aria-label="Banner tiếp theo"
           >
             <ChevronRight className="w-5 h-5" />
-          </button>
+          </Button>
 
           {/* Dots */}
           <div className="absolute bottom-3 left-1/2 -translate-y-1/2 flex items-center gap-1.5 z-10">

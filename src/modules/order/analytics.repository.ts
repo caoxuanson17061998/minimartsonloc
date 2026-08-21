@@ -268,16 +268,31 @@ export class AnalyticsRepository {
   ): Promise<ReportsMetricsResult> {
     const db = this.getDb(tx);
 
-    // Lấy tất cả đơn hàng trong kỳ hiện tại
+    // Lấy tất cả đơn hàng trong kỳ hiện tại với projection tối ưu
     const currentOrders = await db.order.findMany({
       where: { createdAt: { gte: startDate, lte: endDate } },
-      include: {
+      select: {
+        id: true,
+        status: true,
+        total: true,
+        paymentMethod: true,
+        createdAt: true,
         items: {
-          include: {
+          select: {
+            id: true,
+            productName: true,
+            imageUrl: true,
+            quantity: true,
+            lineTotal: true,
             variant: {
-              include: {
+              select: {
+                productId: true,
                 product: {
-                  include: { category: true },
+                  select: {
+                    category: {
+                      select: { name: true },
+                    },
+                  },
                 },
               },
             },

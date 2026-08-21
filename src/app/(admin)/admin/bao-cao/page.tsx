@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { getCurrentActor } from "@/lib/actor";
 import { analyticsService } from "@/modules/order/analytics.service";
 import { formatVND } from "@/shared/format";
+
+export const dynamic = "force-dynamic";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   TrendingUp,

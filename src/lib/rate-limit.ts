@@ -10,7 +10,7 @@ interface RateLimitRecord {
 const rateLimitStore = new Map<string, RateLimitRecord>();
 
 // Cleanup stale entries every 5 minutes
-setInterval(() => {
+const cleanupTimer = setInterval(() => {
   const now = Date.now();
   for (const [key, record] of rateLimitStore.entries()) {
     record.timestamps = record.timestamps.filter((ts) => now - ts < 60_000);
@@ -19,6 +19,10 @@ setInterval(() => {
     }
   }
 }, 5 * 60_000);
+
+if (typeof cleanupTimer.unref === "function") {
+  cleanupTimer.unref();
+}
 
 export interface RateLimitOptions {
   /**

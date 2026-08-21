@@ -11,6 +11,19 @@ import {
   Users,
 } from "lucide-react";
 import { formatCurrency, formatDateTime } from "@/shared/format";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from "@/components/ui/table";
 import type { CustomerListItemDTO } from "@/modules/customer/types";
 
 interface CustomerListProps {
@@ -63,9 +76,9 @@ export function CustomerList({
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Quản lý Khách hàng
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-surface text-primary border border-primary/20">
+            <Badge variant="secondary">
               {total} khách hàng
-            </span>
+            </Badge>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
             Danh sách khách hàng tự động gộp theo số điện thoại và lịch sử chi tiêu
@@ -74,57 +87,62 @@ export function CustomerList({
       </div>
 
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-card p-3 rounded-2xl border border-border">
-        <form onSubmit={handleSearch} className="flex-1 w-full flex items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-placeholder" />
-            <input
-              type="text"
-              placeholder="Tìm theo họ tên hoặc số điện thoại..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder:text-placeholder"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm("");
-                  const params = new URLSearchParams(searchParams.toString());
-                  params.delete("search");
-                  router.push(`/admin/khach-hang?${params.toString()}`);
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-placeholder hover:text-foreground"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-          <button
-            type="submit"
-            className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary-hover transition-colors shrink-0"
-          >
-            Tìm kiếm
-          </button>
-        </form>
+      <Card className="p-3 shadow-xs">
+        <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <form onSubmit={handleSearch} className="flex-1 w-full flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-placeholder" />
+              <Input
+                type="text"
+                placeholder="Tìm theo họ tên hoặc số điện thoại..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-9 pr-9"
+              />
+              {searchTerm && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    setSearchTerm("");
+                    const params = new URLSearchParams(searchParams.toString());
+                    params.delete("search");
+                    router.push(`/admin/khach-hang?${params.toString()}`);
+                  }}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-placeholder hover:text-foreground"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              )}
+            </div>
+            <Button
+              type="submit"
+              size="sm"
+              className="shrink-0"
+            >
+              Tìm kiếm
+            </Button>
+          </form>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-          <span className="text-xs text-muted-foreground whitespace-nowrap">Sắp xếp:</span>
-          <select
-            value={currentSort}
-            onChange={handleSortChange}
-            className="px-3 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
-          >
-            <option value="total_spent_desc">Chi tiêu nhiều nhất</option>
-            <option value="orders_desc">Đơn hàng nhiều nhất</option>
-            <option value="created_desc">Mới nhất</option>
-          </select>
+          <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <span className="text-xs text-muted-foreground whitespace-nowrap">Sắp xếp:</span>
+            <Select
+              value={currentSort}
+              onChange={handleSortChange}
+              className="w-auto text-sm"
+            >
+              <option value="total_spent_desc">Chi tiêu nhiều nhất</option>
+              <option value="orders_desc">Đơn hàng nhiều nhất</option>
+              <option value="created_desc">Mới nhất</option>
+            </Select>
+          </div>
         </div>
-      </div>
+      </Card>
 
       {/* Main Content */}
       {initialCustomers.length === 0 ? (
-        <div className="bg-card rounded-2xl border border-border p-12 text-center">
+        <Card className="p-12 text-center shadow-xs">
           <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-4 text-placeholder">
             <Users className="w-8 h-8" />
           </div>
@@ -136,111 +154,113 @@ export function CustomerList({
               ? "Thử thay đổi từ khóa tìm kiếm hoặc kiểm tra lại số điện thoại."
               : "Danh sách khách hàng sẽ tự động xuất hiện khi có đơn hàng được tạo."}
           </p>
-        </div>
+        </Card>
       ) : (
         <>
           {/* Desktop Table View */}
-          <div className="hidden lg:block bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground text-xs font-semibold uppercase tracking-wider">
-                  <tr>
-                    <th className="py-3.5 px-4">Khách hàng</th>
-                    <th className="py-3.5 px-4">Số điện thoại</th>
-                    <th className="py-3.5 px-4">Số đơn hàng</th>
-                    <th className="py-3.5 px-4">
-                      <span>Tổng chi tiêu</span>
-                      <span className="text-[10px] text-muted-foreground lowercase block font-normal">
-                        (chỉ tính đơn Đã giao)
-                      </span>
-                    </th>
-                    <th className="py-3.5 px-4">Đơn gần nhất</th>
-                    <th className="py-3.5 px-4 text-right">Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {initialCustomers.map((cust) => {
-                    const initials = cust.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")
-                      .slice(-2)
-                      .toUpperCase();
+          <Card className="hidden lg:block overflow-hidden shadow-xs">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Khách hàng</TableHead>
+                  <TableHead>Số điện thoại</TableHead>
+                  <TableHead>Số đơn hàng</TableHead>
+                  <TableHead>
+                    <span>Tổng chi tiêu</span>
+                    <span className="text-[10px] text-muted-foreground lowercase block font-normal">
+                      (chỉ tính đơn Đã giao)
+                    </span>
+                  </TableHead>
+                  <TableHead>Đơn gần nhất</TableHead>
+                  <TableHead className="text-right">Thao tác</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {initialCustomers.map((cust) => {
+                  const initials = cust.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(-2)
+                    .toUpperCase();
 
-                    return (
-                      <tr
-                        key={cust.id}
-                        className="hover:bg-muted/30 transition-colors group"
-                      >
-                        {/* Tên */}
-                        <td className="py-4 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-primary-surface text-primary border border-primary/20 flex items-center justify-center font-bold text-xs shrink-0">
-                              {initials || "KH"}
-                            </div>
-                            <div>
-                              <Link
-                                href={`/admin/khach-hang/${cust.id}`}
-                                className="font-semibold text-foreground hover:text-primary hover:underline block"
-                              >
-                                {cust.name}
-                              </Link>
-                              {cust.lastAddress && (
-                                <span className="text-xs text-muted-foreground block truncate max-w-[220px]">
-                                  {cust.lastAddress}
-                                </span>
-                              )}
-                            </div>
+                  return (
+                    <TableRow
+                      key={cust.id}
+                      className="group"
+                    >
+                      {/* Tên */}
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-full bg-primary-surface text-primary border border-primary/20 flex items-center justify-center font-bold text-xs shrink-0">
+                            {initials || "KH"}
                           </div>
-                        </td>
+                          <div>
+                            <Link
+                              href={`/admin/khach-hang/${cust.id}`}
+                              className="font-semibold text-foreground hover:text-primary hover:underline block"
+                            >
+                              {cust.name}
+                            </Link>
+                            {cust.lastAddress && (
+                              <span className="text-xs text-muted-foreground block truncate max-w-[220px]">
+                                {cust.lastAddress}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </TableCell>
 
-                        {/* SĐT */}
-                        <td className="py-4 px-4">
-                          <a
-                            href={`tel:${cust.phoneNormalized}`}
-                            className="inline-flex items-center gap-1.5 text-primary hover:underline font-medium"
-                          >
-                            <Phone className="w-3.5 h-3.5" />
-                            <span>{cust.phoneNormalized}</span>
-                          </a>
-                        </td>
+                      {/* SĐT */}
+                      <TableCell>
+                        <a
+                          href={`tel:${cust.phoneNormalized}`}
+                          className="inline-flex items-center gap-1.5 text-primary hover:underline font-medium"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>{cust.phoneNormalized}</span>
+                        </a>
+                      </TableCell>
 
-                        {/* Số đơn */}
-                        <td className="py-4 px-4 font-medium text-foreground">
-                          {cust.orderCount} đơn
-                        </td>
+                      {/* Số đơn */}
+                      <TableCell className="font-medium text-foreground">
+                        {cust.orderCount} đơn
+                      </TableCell>
 
-                        {/* Tổng chi tiêu */}
-                        <td className="py-4 px-4 font-bold text-foreground tabular-nums">
-                          {formatCurrency(cust.totalSpent)}
-                        </td>
+                      {/* Tổng chi tiêu */}
+                      <TableCell className="font-bold text-foreground tabular-nums">
+                        {formatCurrency(cust.totalSpent)}
+                      </TableCell>
 
-                        {/* Đơn gần nhất */}
-                        <td className="py-4 px-4 text-muted-foreground text-xs">
-                          {cust.lastOrderDate ? formatDateTime(cust.lastOrderDate) : "—"}
-                        </td>
+                      {/* Đơn gần nhất */}
+                      <TableCell className="text-muted-foreground text-xs">
+                        {cust.lastOrderDate ? formatDateTime(cust.lastOrderDate) : "—"}
+                      </TableCell>
 
-                        {/* Thao tác */}
-                        <td className="py-4 px-4 text-right">
-                          <Link
-                            href={`/admin/khach-hang/${cust.id}`}
-                            className="px-3 py-1.5 bg-muted hover:bg-primary-surface hover:text-primary text-foreground text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1"
-                          >
+                      {/* Thao tác */}
+                      <TableCell className="text-right">
+                        <Button
+                          asChild
+                          variant="secondary"
+                          size="sm"
+                          className="gap-1"
+                        >
+                          <Link href={`/admin/khach-hang/${cust.id}`}>
                             <Eye className="w-3.5 h-3.5" />
                             <span>Chi tiết</span>
                           </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
 
             <div className="p-3 bg-muted/30 border-t border-border text-xs text-muted-foreground">
               * <strong>Quy tắc tính toán:</strong> Tổng chi tiêu của khách hàng chỉ tính các đơn hàng ở trạng thái <strong>Đã giao</strong> thành công. Đơn đã hủy không được cộng vào tổng chi tiêu.
             </div>
-          </div>
+          </Card>
 
           {/* Mobile Cards View */}
           <div className="grid grid-cols-1 gap-3 lg:hidden">
@@ -253,9 +273,9 @@ export function CustomerList({
                 .toUpperCase();
 
               return (
-                <div
+                <Card
                   key={cust.id}
-                  className="bg-card p-4 rounded-2xl border border-border space-y-3 shadow-xs"
+                  className="p-4 space-y-3 shadow-xs"
                 >
                   <div className="flex items-center justify-between border-b border-border pb-2.5">
                     <div className="flex items-center gap-2.5">
@@ -277,12 +297,15 @@ export function CustomerList({
                         </a>
                       </div>
                     </div>
-                    <Link
-                      href={`/admin/khach-hang/${cust.id}`}
-                      className="px-3 py-1.5 bg-muted text-xs font-semibold rounded-xl"
+                    <Button
+                      asChild
+                      variant="secondary"
+                      size="sm"
                     >
-                      Chi tiết
-                    </Link>
+                      <Link href={`/admin/khach-hang/${cust.id}`}>
+                        Chi tiết
+                      </Link>
+                    </Button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
@@ -297,7 +320,7 @@ export function CustomerList({
                       </span>
                     </div>
                   </div>
-                </div>
+                </Card>
               );
             })}
           </div>
@@ -309,28 +332,30 @@ export function CustomerList({
                 Trang <strong>{page}</strong> / <strong>{totalPages}</strong> (tổng {total} khách hàng)
               </span>
               <div className="flex items-center gap-2">
-                <button
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => {
                     const params = new URLSearchParams(searchParams.toString());
                     params.set("page", String(page - 1));
                     router.push(`/admin/khach-hang?${params.toString()}`);
                   }}
                   disabled={page <= 1}
-                  className="px-3 py-1.5 bg-card border border-border rounded-xl text-xs font-medium hover:bg-muted disabled:opacity-50 disabled:pointer-events-none transition-colors"
                 >
                   Trang trước
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={() => {
                     const params = new URLSearchParams(searchParams.toString());
                     params.set("page", String(page + 1));
                     router.push(`/admin/khach-hang?${params.toString()}`);
                   }}
                   disabled={page >= totalPages}
-                  className="px-3 py-1.5 bg-card border border-border rounded-xl text-xs font-medium hover:bg-muted disabled:opacity-50 disabled:pointer-events-none transition-colors"
                 >
                   Trang sau
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -339,3 +364,4 @@ export function CustomerList({
     </div>
   );
 }
+

@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { SlidersHorizontal, X, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { PRICE_RANGES } from "./filter-sidebar";
 import type { Category } from "@prisma/client";
 
@@ -84,18 +86,20 @@ export function FilterDrawer({
 
   return (
     <>
-      <button
+      <Button
+        variant="outline"
+        size="sm"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 bg-card border border-border rounded-xl px-3 py-2 text-xs font-semibold text-foreground shadow-2xs hover:border-primary/40 transition-colors"
+        className="gap-1.5 rounded-xl text-xs font-semibold shadow-2xs"
       >
         <SlidersHorizontal className="w-3.5 h-3.5 text-primary" />
         <span>Bộ lọc</span>
         {activeCount > 0 && (
-          <span className="w-4.5 h-4.5 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center font-bold">
+          <Badge className="w-4.5 h-4.5 p-0 text-[10px] flex items-center justify-center font-bold">
             {activeCount}
-          </span>
+          </Badge>
         )}
-      </button>
+      </Button>
 
       {/* Bottom Sheet Modal on Mobile */}
       {isOpen && (
@@ -114,12 +118,14 @@ export function FilterDrawer({
                 <SlidersHorizontal className="w-4 h-4 text-primary" />
                 <h3 className="font-bold text-base text-foreground">Bộ lọc sản phẩm</h3>
               </div>
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground"
+                className="w-8 h-8 text-muted-foreground"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </Button>
             </div>
 
             {/* Scrollable Filters */}
@@ -215,18 +221,19 @@ export function FilterDrawer({
 
             {/* Actions Bar */}
             <div className="p-4 border-t border-border bg-muted/20 grid grid-cols-2 gap-3">
-              <button
+              <Button
+                variant="outline"
                 onClick={handleReset}
-                className="w-full py-2.5 px-4 rounded-xl border border-border bg-card text-xs font-bold text-foreground hover:bg-muted transition-colors"
+                className="w-full text-xs font-bold"
               >
                 Xóa lọc
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleApply}
-                className="w-full py-2.5 px-4 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:bg-primary-hover transition-colors shadow-xs"
+                className="w-full text-xs font-bold shadow-xs"
               >
                 Áp dụng
-              </button>
+              </Button>
             </div>
           </div>
         </div>

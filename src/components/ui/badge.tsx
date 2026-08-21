@@ -7,37 +7,43 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        // Generic & Base
         default:
           "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-        outline: "text-foreground",
+        outline: "text-foreground border-border",
+        accent: "border-transparent bg-accent text-white font-bold",
+        coupon:
+          "border-[#FED7AA] bg-[#FFF0E6] text-accent font-mono font-bold tracking-wide rounded",
+        muted:
+          "border-border bg-muted text-muted-foreground",
         success:
-          "border-success/20 bg-success-surface text-success",
+          "border-emerald-500/20 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
         warning:
-          "border-warning/20 bg-warning-surface text-warning",
+          "border-amber-500/20 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
         info:
-          "border-info/20 bg-info-surface text-info",
+          "border-blue-500/20 bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
         // Order Status Variants
         pending:
-          "border-status-pending/20 bg-status-pending-surface text-status-pending",
+          "border-amber-500/20 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
         confirmed:
-          "border-status-confirmed/20 bg-status-confirmed-surface text-status-confirmed",
+          "border-blue-500/20 bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
         shipping:
-          "border-status-shipping/20 bg-status-shipping-surface text-status-shipping",
+          "border-purple-500/20 bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300",
         delivered:
-          "border-status-delivered/20 bg-status-delivered-surface text-status-delivered",
+          "border-emerald-500/20 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
         cancelled:
-          "border-status-cancelled/20 bg-status-cancelled-surface text-status-cancelled",
+          "border-slate-300 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400",
         // Stock Variants
         "in-stock":
-          "border-success/20 bg-success-surface text-success",
+          "border-emerald-500/20 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
         "low-stock":
-          "border-warning/20 bg-warning-surface text-warning",
+          "border-amber-500/20 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 font-medium",
         "out-of-stock":
-          "border-destructive/20 bg-destructive-surface text-destructive",
+          "border-rose-500/20 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300",
       },
     },
     defaultVariants: {

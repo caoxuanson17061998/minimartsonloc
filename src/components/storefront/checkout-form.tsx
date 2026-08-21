@@ -8,6 +8,13 @@ import { validateCartAction } from "@/modules/cart/cart.actions";
 import { createOrderAction, validateCouponAction } from "@/modules/order/order.actions";
 import { formatVnd } from "@/shared/format";
 import { isValidVietnamPhone } from "@/shared/phone";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Separator } from "@/components/ui/separator";
 import type { ValidatedCart } from "@/modules/cart/types";
 import type { StoreSettings } from "@prisma/client";
 import {
@@ -239,12 +246,12 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
 
   return (
     <form onSubmit={handleSubmitOrder} className="space-y-6">
-      {/* Error Banner */}
+      {/* Global Form Error */}
       {formError && (
-        <div className="bg-destructive-surface text-destructive border border-destructive/30 rounded-xl p-4 flex items-start gap-3 animate-in fade-in duration-150">
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-          <div className="text-sm font-medium">{formError}</div>
-        </div>
+        <Alert variant="destructive" className="mb-6">
+          <AlertCircle className="w-5 h-5" />
+          <AlertDescription>{formError}</AlertDescription>
+        </Alert>
       )}
 
       {/* 2-Column Checkout Layout */}
@@ -252,24 +259,21 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
         {/* Left Column: Form Details (60%) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Section 1: Customer Information */}
-          <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-5">
-            <div className="flex items-center gap-3 border-b border-border pb-4">
+          <Card className="shadow-xs">
+            <CardHeader className="flex flex-row items-center gap-3 border-b border-border pb-4 space-y-0">
               <div className="w-8 h-8 rounded-full bg-primary-surface text-primary font-bold text-sm flex items-center justify-center">
                 1
               </div>
-              <h2 className="text-lg font-bold text-foreground">Thông tin người nhận</h2>
-            </div>
+              <CardTitle className="text-lg font-bold">Thông tin người nhận</CardTitle>
+            </CardHeader>
 
-            <div className="space-y-4">
+            <CardContent className="space-y-4 pt-5">
               {/* Recipient Name */}
-              <div>
-                <label
-                  htmlFor="recipientName"
-                  className="block text-sm font-semibold text-foreground mb-1.5"
-                >
+              <div className="space-y-1.5">
+                <Label htmlFor="recipientName" className="text-sm font-semibold">
                   Họ và tên người nhận <span className="text-destructive">*</span>
-                </label>
-                <input
+                </Label>
+                <Input
                   id="recipientName"
                   name="recipientName"
                   type="text"
@@ -277,19 +281,15 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                   placeholder="Ví dụ: Nguyễn Văn A"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                 />
               </div>
 
               {/* Phone */}
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-sm font-semibold text-foreground mb-1.5"
-                >
+              <div className="space-y-1.5">
+                <Label htmlFor="phone" className="text-sm font-semibold">
                   Số điện thoại nhận hàng <span className="text-destructive">*</span>
-                </label>
-                <input
+                </Label>
+                <Input
                   id="phone"
                   name="phone"
                   type="tel"
@@ -297,22 +297,18 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                   placeholder="Ví dụ: 0912345678"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                 />
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground">
                   Minimart Sơn Lộc sẽ liên hệ số điện thoại này để xác nhận giao hàng.
                 </p>
               </div>
 
               {/* Delivery Address */}
-              <div>
-                <label
-                  htmlFor="address"
-                  className="block text-sm font-semibold text-foreground mb-1.5"
-                >
+              <div className="space-y-1.5">
+                <Label htmlFor="address" className="text-sm font-semibold">
                   Địa chỉ nhận hàng chi tiết <span className="text-destructive">*</span>
-                </label>
-                <textarea
+                </Label>
+                <Textarea
                   id="address"
                   name="address"
                   required
@@ -320,41 +316,37 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                   placeholder="Số nhà, tên ngõ/đường, phường/xã, quận/huyện, tỉnh/thành phố"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                  className="resize-none"
                 />
               </div>
 
               {/* Note */}
-              <div>
-                <label
-                  htmlFor="note"
-                  className="block text-sm font-semibold text-foreground mb-1.5"
-                >
+              <div className="space-y-1.5">
+                <Label htmlFor="note" className="text-sm font-semibold">
                   Ghi chú đơn hàng (tuỳ chọn)
-                </label>
-                <input
+                </Label>
+                <Input
                   id="note"
                   name="note"
                   type="text"
                   placeholder="Ví dụ: Giao hàng giờ hành chính, gọi trước khi giao"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                 />
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
           {/* Section 2: Payment Method */}
-          <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-5">
-            <div className="flex items-center gap-3 border-b border-border pb-4">
+          <Card className="shadow-xs">
+            <CardHeader className="flex flex-row items-center gap-3 border-b border-border pb-4 space-y-0">
               <div className="w-8 h-8 rounded-full bg-primary-surface text-primary font-bold text-sm flex items-center justify-center">
                 2
               </div>
-              <h2 className="text-lg font-bold text-foreground">Phương thức thanh toán</h2>
-            </div>
+              <CardTitle className="text-lg font-bold">Phương thức thanh toán</CardTitle>
+            </CardHeader>
 
-            <div className="space-y-3">
+            <CardContent className="space-y-3 pt-5">
               {/* Option 1: COD */}
               {settings.codEnabled && (
                 <label
@@ -422,13 +414,13 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                   </div>
                 </label>
               )}
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Right Column: Order Summary (40%) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-5 sticky top-24">
+          <Card className="p-6 shadow-xs space-y-5 sticky top-24">
             <h3 className="font-bold text-lg text-foreground border-b border-border pb-4 flex items-center justify-between">
               <span>Đơn hàng của bạn</span>
               <span className="text-xs font-semibold text-muted-foreground">
@@ -494,19 +486,21 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                       )}
                     </div>
                   </div>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="sm"
                     onClick={handleRemoveCoupon}
-                    className="text-xs text-destructive hover:underline font-semibold"
+                    className="text-xs text-destructive hover:text-destructive hover:bg-destructive-surface h-auto py-1 px-2"
                   >
                     Xóa
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <div className="space-y-2">
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <input
+                      <Input
                         type="text"
                         placeholder="Nhập mã giảm giá..."
                         value={couponInput}
@@ -514,22 +508,24 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                           setCouponInput(e.target.value);
                           setCouponError(null);
                         }}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-border bg-background text-foreground text-xs uppercase placeholder:normal-case focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="pl-9 text-xs uppercase placeholder:normal-case h-10"
                       />
                       <Tag className="w-4 h-4 text-muted-foreground absolute left-3 top-3" />
                     </div>
-                    <button
+                    <Button
                       type="button"
+                      variant="secondary"
+                      size="sm"
                       onClick={handleApplyCoupon}
                       disabled={isCouponLoading || !couponInput.trim()}
-                      className="px-4 py-2.5 rounded-xl bg-muted text-foreground font-semibold text-xs hover:bg-muted/80 disabled:opacity-50 transition-colors"
+                      className="h-10 px-4 text-xs font-semibold"
                     >
                       {isCouponLoading ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
                         "Áp dụng"
                       )}
-                    </button>
+                    </Button>
                   </div>
                   {couponError && (
                     <p className="text-xs text-destructive font-medium">{couponError}</p>
@@ -563,7 +559,9 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 </span>
               </div>
 
-              <div className="border-t border-border pt-3 flex justify-between items-baseline">
+              <Separator />
+
+              <div className="flex justify-between items-baseline pt-1">
                 <span className="font-bold text-base text-foreground">Tổng thanh toán:</span>
                 <div className="text-right">
                   <div className="font-bold text-2xl text-primary tabular-nums">
@@ -577,10 +575,10 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
             </div>
 
             {/* Submit Button */}
-            <button
+            <Button
               type="submit"
               disabled={isSubmitting || isCartValidating || validatedCart?.hasUnavailableItems}
-              className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold text-base hover:bg-primary-hover shadow-md hover:shadow-lg disabled:opacity-50 disabled:pointer-events-none transition-all flex items-center justify-center gap-2"
+              className="w-full py-6 text-base font-bold gap-2 shadow-xs"
             >
               {isSubmitting ? (
                 <>
@@ -595,7 +593,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                   </span>
                 </>
               )}
-            </button>
+            </Button>
 
             {/* Security Guarantees */}
             <div className="pt-2 text-center space-y-1">
@@ -604,7 +602,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 <span>Bảo mật thông tin & Kiểm tra hàng trước khi thanh toán</span>
               </p>
             </div>
-          </div>
+          </Card>
 
           <div className="text-center">
             <Link

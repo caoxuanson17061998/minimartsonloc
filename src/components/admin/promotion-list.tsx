@@ -18,7 +18,18 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
@@ -276,54 +287,56 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
       </div>
 
       {/* 3. Toolbar & Filters */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
-        {/* Search */}
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <Input
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm tên khuyến mãi, mã voucher..."
-            className="pl-9 bg-slate-50 border-slate-200 focus:bg-white"
-          />
-        </div>
+      <Card className="p-4 shadow-sm">
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+          {/* Search */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm tên khuyến mãi, mã voucher..."
+              className="pl-9"
+            />
+          </div>
 
-        {/* Filters */}
-        <div className="flex items-center gap-3 flex-wrap">
-          {/* Trạng thái select */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as "ALL" | PromotionDerivedStatus)}
-            className="h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="ALL">Tất cả trạng thái</option>
-            <option value="ACTIVE">Đang chạy</option>
-            <option value="UPCOMING">Sắp diễn ra</option>
-            <option value="EXPIRED">Đã kết thúc</option>
-          </select>
+          {/* Filters */}
+          <div className="flex items-center gap-3 flex-wrap">
+            {/* Trạng thái select */}
+            <Select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as "ALL" | PromotionDerivedStatus)}
+              className="w-auto text-xs"
+            >
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="ACTIVE">Đang chạy</option>
+              <option value="UPCOMING">Sắp diễn ra</option>
+              <option value="EXPIRED">Đã kết thúc</option>
+            </Select>
 
-          {/* Loại giảm select */}
-          <select
-            value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value as "ALL" | "PERCENT" | "FIXED")}
-            className="h-10 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="ALL">Tất cả loại</option>
-            <option value="PERCENT">Giảm theo %</option>
-            <option value="FIXED">Giảm số tiền</option>
-          </select>
+            {/* Loại giảm select */}
+            <Select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value as "ALL" | "PERCENT" | "FIXED")}
+              className="w-auto text-xs"
+            >
+              <option value="ALL">Tất cả loại</option>
+              <option value="PERCENT">Giảm theo %</option>
+              <option value="FIXED">Giảm số tiền</option>
+            </Select>
+          </div>
         </div>
-      </div>
+      </Card>
 
       {/* 4. Table & Cards */}
       {filteredItems.length === 0 ? (
         /* Empty State */
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-xs">
-          <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400 mb-4">
+        <Card className="p-12 text-center shadow-xs">
+          <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto text-muted-foreground mb-4">
             <Ticket className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">Không tìm thấy khuyến mãi</h3>
-          <p className="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-6">
+          <h3 className="text-lg font-bold text-foreground">Không tìm thấy khuyến mãi</h3>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto mt-1 mb-6">
             Chưa có chương trình khuyến mãi nào phù hợp với điều kiện tìm kiếm hoặc bộ lọc hiện tại.
           </p>
           {(searchQuery || statusFilter !== "ALL" || typeFilter !== "ALL") && (
@@ -338,25 +351,25 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
               Xóa bộ lọc
             </Button>
           )}
-        </div>
+        </Card>
       ) : (
         <>
           {/* Desktop Table View */}
-          <div className="hidden md:block bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4">Tên chương trình / Mã</th>
-                  <th className="py-3.5 px-4">Loại & Mức giảm</th>
-                  <th className="py-3.5 px-4">Phạm vi</th>
-                  <th className="py-3.5 px-4">Lượt dùng</th>
-                  <th className="py-3.5 px-4">Thời gian</th>
-                  <th className="py-3.5 px-4">Trạng thái</th>
-                  <th className="py-3.5 px-4 text-center">Bật/Tắt</th>
-                  <th className="py-3.5 px-4 text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
+          <Card className="hidden md:block shadow-xs overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Tên chương trình / Mã</TableHead>
+                  <TableHead>Loại & Mức giảm</TableHead>
+                  <TableHead>Phạm vi</TableHead>
+                  <TableHead>Lượt dùng</TableHead>
+                  <TableHead>Thời gian</TableHead>
+                  <TableHead>Trạng thái</TableHead>
+                  <TableHead className="text-center">Bật/Tắt</TableHead>
+                  <TableHead className="text-right">Thao tác</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filteredItems.map((item) => {
                   const isToggling = togglingId === item.id;
                   const usePercent =
@@ -365,141 +378,137 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
                       : 0;
 
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
+                    <TableRow key={item.id}>
                       {/* Tên & Mã */}
-                      <td className="py-3.5 px-4">
-                        <p className="font-semibold text-slate-900 leading-snug">{item.name}</p>
+                      <TableCell>
+                        <p className="font-semibold text-foreground leading-snug">{item.name}</p>
                         {item.couponCode ? (
-                          <span className="inline-block mt-1 bg-[#FFF0E6] text-accent border border-[#FED7AA] px-2 py-0.5 rounded text-xs font-bold tracking-wide">
+                          <Badge variant="coupon" className="mt-1">
                             {item.couponCode}
-                          </span>
+                          </Badge>
                         ) : (
-                          <span className="text-xs text-slate-400">Tự động áp dụng</span>
+                          <span className="text-xs text-muted-foreground">Tự động áp dụng</span>
                         )}
-                      </td>
+                      </TableCell>
 
                       {/* Loại & Mức giảm */}
-                      <td className="py-3.5 px-4">
-                        <span className="font-bold text-slate-900 text-base">
+                      <TableCell>
+                        <span className="font-bold text-foreground text-base">
                           {item.discountType === "PERCENT"
                             ? `-${item.discountValue}%`
                             : `-${formatVnd(item.discountValue)}`}
                         </span>
                         {item.minOrderValue && item.minOrderValue > 0 && (
-                          <p className="text-xs text-slate-500 mt-0.5">
+                          <p className="text-xs text-muted-foreground mt-0.5">
                             Đơn từ {formatVnd(item.minOrderValue)}
                           </p>
                         )}
-                      </td>
+                      </TableCell>
 
                       {/* Phạm vi */}
-                      <td className="py-3.5 px-4">
+                      <TableCell>
                         <div className="flex flex-wrap gap-1 max-w-xs">
                           {item.targetLabels.slice(0, 2).map((label, idx) => (
-                            <span
+                            <Badge
                               key={idx}
-                              className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs"
+                              variant="secondary"
+                              className="text-xs font-normal"
                             >
                               {label}
-                            </span>
+                            </Badge>
                           ))}
                           {item.targetLabels.length > 2 && (
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-muted-foreground">
                               +{item.targetLabels.length - 2} khác
                             </span>
                           )}
                         </div>
-                      </td>
+                      </TableCell>
 
                       {/* Lượt dùng */}
-                      <td className="py-3.5 px-4">
+                      <TableCell>
                         {item.maxUses !== null ? (
                           <div className="w-28">
-                            <div className="w-full bg-slate-100 rounded-full h-1.5 mb-1 overflow-hidden">
+                            <div className="w-full bg-muted rounded-full h-1.5 mb-1 overflow-hidden">
                               <div
                                 className="bg-primary h-1.5 rounded-full"
                                 style={{ width: `${usePercent}%` }}
                               />
                             </div>
-                            <span className="text-xs text-slate-500 tabular-nums">
+                            <span className="text-xs text-muted-foreground tabular-nums">
                               {item.usedCount} / {item.maxUses}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-600">Không giới hạn</span>
+                          <span className="text-xs text-muted-foreground">Không giới hạn</span>
                         )}
-                      </td>
+                      </TableCell>
 
                       {/* Thời gian */}
-                      <td className="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">
+                      <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                         <p>{formatDate(item.startAt)}</p>
-                        <p className="text-slate-400 mt-0.5">{formatDate(item.endAt)}</p>
-                      </td>
+                        <p className="text-muted-foreground/70 mt-0.5">{formatDate(item.endAt)}</p>
+                      </TableCell>
 
                       {/* Trạng thái */}
-                      <td className="py-3.5 px-4">
+                      <TableCell>
                         {item.derivedStatus === "ACTIVE" && (
-                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <Badge variant="success">
                             Đang chạy
-                          </span>
+                          </Badge>
                         )}
                         {item.derivedStatus === "UPCOMING" && (
-                          <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-full text-xs font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                          <Badge variant="info">
                             Sắp diễn ra
-                          </span>
+                          </Badge>
                         )}
                         {item.derivedStatus === "EXPIRED" && (
-                          <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-1 rounded-full text-xs font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                          <Badge variant="secondary">
                             Đã kết thúc
-                          </span>
+                          </Badge>
                         )}
-                      </td>
+                      </TableCell>
 
                       {/* Switch Bật/Tắt */}
-                      <td className="py-3.5 px-4 text-center">
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={item.isActive}
-                            disabled={isToggling}
-                            onChange={() => handleToggleActive(item)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary" />
-                        </label>
-                      </td>
+                      <TableCell className="text-center">
+                        <Switch
+                          checked={item.isActive}
+                          disabled={isToggling}
+                          onCheckedChange={() => handleToggleActive(item)}
+                        />
+                      </TableCell>
 
                       {/* Thao tác */}
-                      <td className="py-3.5 px-4 text-right">
+                      <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-1">
-                          <Link href={`/admin/khuyen-mai/${item.id}`}>
-                            <button
-                              type="button"
-                              className="p-1.5 rounded hover:bg-slate-100 text-slate-600 hover:text-primary transition-colors"
-                              title="Chỉnh sửa"
-                            >
+                          <Button
+                            asChild
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-muted-foreground hover:text-primary"
+                            title="Chỉnh sửa"
+                          >
+                            <Link href={`/admin/khuyen-mai/${item.id}`}>
                               <Edit2 className="w-4 h-4" />
-                            </button>
-                          </Link>
-                          <button
-                            type="button"
+                            </Link>
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
                             onClick={() => setDeletingPromo(item)}
-                            className="p-1.5 rounded hover:bg-red-50 text-slate-600 hover:text-destructive transition-colors"
+                            className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive-surface"
                             title="Xóa"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </Button>
                         </div>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </Card>
 
           {/* Mobile Cards View */}
           <div className="md:hidden space-y-3">
@@ -511,62 +520,62 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
                   : 0;
 
               return (
-                <Card key={item.id} className="border-slate-200 shadow-xs">
+                <Card key={item.id} className="shadow-xs">
                   <CardContent className="p-4 space-y-3">
                     {/* Header */}
                     <div className="flex justify-between items-start gap-2">
                       <div>
-                        <h4 className="font-bold text-slate-900 text-base">{item.name}</h4>
+                        <h4 className="font-bold text-foreground text-base">{item.name}</h4>
                         {item.couponCode ? (
-                          <span className="inline-block mt-1 bg-[#FFF0E6] text-accent border border-[#FED7AA] px-2 py-0.5 rounded text-xs font-bold tracking-wide">
+                          <Badge variant="outline" className="mt-1 bg-accent-surface text-accent border-accent/30 font-bold">
                             {item.couponCode}
-                          </span>
+                          </Badge>
                         ) : (
-                          <span className="text-xs text-slate-400">Tự động áp dụng</span>
+                          <span className="text-xs text-muted-foreground">Tự động áp dụng</span>
                         )}
                       </div>
 
                       {/* Status */}
                       {item.derivedStatus === "ACTIVE" && (
-                        <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold">
+                        <Badge variant="success">
                           Đang chạy
-                        </span>
+                        </Badge>
                       )}
                       {item.derivedStatus === "UPCOMING" && (
-                        <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full text-xs font-semibold">
+                        <Badge variant="info">
                           Sắp diễn ra
-                        </span>
+                        </Badge>
                       )}
                       {item.derivedStatus === "EXPIRED" && (
-                        <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-xs font-semibold">
+                        <Badge variant="secondary">
                           Đã kết thúc
-                        </span>
+                        </Badge>
                       )}
                     </div>
 
                     {/* Content */}
-                    <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-100">
+                    <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-border">
                       <div>
-                        <p className="text-slate-500">Mức giảm</p>
-                        <p className="font-bold text-slate-900 text-sm mt-0.5">
+                        <p className="text-muted-foreground">Mức giảm</p>
+                        <p className="font-bold text-foreground text-sm mt-0.5">
                           {item.discountType === "PERCENT"
                             ? `-${item.discountValue}%`
                             : `-${formatVnd(item.discountValue)}`}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Lượt dùng</p>
-                        <p className="font-medium text-slate-800 text-xs mt-0.5">
+                        <p className="text-muted-foreground">Lượt dùng</p>
+                        <p className="font-medium text-foreground text-xs mt-0.5">
                           {item.maxUses !== null ? `${item.usedCount}/${item.maxUses} (${usePercent}%)` : "Không giới hạn"}
                         </p>
                       </div>
                       <div className="col-span-2">
-                        <p className="text-slate-500">
-                          Phạm vi: <span className="font-medium text-slate-800">{item.targetLabels.join(", ") || "Toàn bộ đơn"}</span>
+                        <p className="text-muted-foreground">
+                          Phạm vi: <span className="font-medium text-foreground">{item.targetLabels.join(", ") || "Toàn bộ đơn"}</span>
                         </p>
                       </div>
                       <div className="col-span-2">
-                        <p className="text-slate-500 flex items-center gap-1">
+                        <p className="text-muted-foreground flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {formatDate(item.startAt)} - {formatDate(item.endAt)}
                         </p>
@@ -576,33 +585,28 @@ export function PromotionList({ initialItems, initialStats }: PromotionListProps
                     {/* Footer action */}
                     <div className="flex items-center justify-between pt-1">
                       <div className="flex items-center gap-2">
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={item.isActive}
-                            disabled={isToggling}
-                            onChange={() => handleToggleActive(item)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary" />
-                        </label>
-                        <span className="text-xs text-slate-500">
+                        <Switch
+                          checked={item.isActive}
+                          disabled={isToggling}
+                          onCheckedChange={() => handleToggleActive(item)}
+                        />
+                        <span className="text-xs text-muted-foreground">
                           {item.isActive ? "Đang bật" : "Đã tắt"}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Link href={`/admin/khuyen-mai/${item.id}`}>
-                          <Button variant="outline" size="sm" className="h-9 px-3 text-xs gap-1">
+                        <Button asChild variant="outline" size="sm" className="h-8 px-3 text-xs gap-1">
+                          <Link href={`/admin/khuyen-mai/${item.id}`}>
                             <Edit2 className="w-3.5 h-3.5" />
                             Sửa
-                          </Button>
-                        </Link>
+                          </Link>
+                        </Button>
                         <Button
                           variant="ghost"
-                          size="sm"
+                          size="icon"
                           onClick={() => setDeletingPromo(item)}
-                          className="h-9 px-2 text-xs text-destructive hover:bg-red-50"
+                          className="h-8 w-8 text-destructive hover:bg-destructive-surface"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>

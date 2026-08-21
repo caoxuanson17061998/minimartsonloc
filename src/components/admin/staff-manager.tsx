@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
+  DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -243,11 +244,11 @@ export function StaffManager({ initialStaffList }: StaffManagerProps) {
               </div>
 
               {/* Mobile Card List */}
-              <div className="sm:hidden space-y-3">
+              <div className="md:hidden space-y-3">
                 {staffList.map((staff) => (
-                  <div
+                  <Card
                     key={staff.id}
-                    className="p-4 border border-border rounded-lg bg-card space-y-3"
+                    className="p-4 space-y-3 shadow-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-foreground text-sm">{staff.name}</span>
@@ -304,7 +305,7 @@ export function StaffManager({ initialStaffList }: StaffManagerProps) {
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
-                  </div>
+                  </Card>
                 ))}
               </div>
             </>
@@ -314,120 +315,124 @@ export function StaffManager({ initialStaffList }: StaffManagerProps) {
 
       {/* Add Staff Dialog */}
       <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
-        <DialogHeader>
-          <DialogTitle>Thêm tài khoản nhân viên</DialogTitle>
-          <DialogDescription>
-            Nhân viên sẽ đăng nhập vào hệ thống quản trị bằng Email và Mật khẩu này.
-          </DialogDescription>
-        </DialogHeader>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Thêm tài khoản nhân viên</DialogTitle>
+            <DialogDescription>
+              Nhân viên sẽ đăng nhập vào hệ thống quản trị bằng Email và Mật khẩu này.
+            </DialogDescription>
+          </DialogHeader>
 
-        <form onSubmit={handleCreateStaff} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="staffName">Họ và tên nhân viên *</Label>
-            <Input
-              id="staffName"
-              placeholder="Nguyễn Văn A"
-              value={createForm.name}
-              onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
-              required
-            />
-          </div>
+          <form onSubmit={handleCreateStaff} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="staffName">Họ và tên nhân viên *</Label>
+              <Input
+                id="staffName"
+                placeholder="Nguyễn Văn A"
+                value={createForm.name}
+                onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
+                required
+              />
+            </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="staffEmail">Email đăng nhập *</Label>
-            <Input
-              id="staffEmail"
-              type="email"
-              placeholder="nhanvien@sonloc.vn"
-              value={createForm.email}
-              onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
-              required
-            />
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="staffEmail">Email đăng nhập *</Label>
+              <Input
+                id="staffEmail"
+                type="email"
+                placeholder="nhanvien@sonloc.vn"
+                value={createForm.email}
+                onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
+                required
+              />
+            </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="staffPhone">Số điện thoại</Label>
-            <Input
-              id="staffPhone"
-              placeholder="0912345678"
-              value={createForm.phone}
-              onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
-            />
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="staffPhone">Số điện thoại</Label>
+              <Input
+                id="staffPhone"
+                placeholder="0912345678"
+                value={createForm.phone}
+                onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
+              />
+            </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="staffPassword">Mật khẩu khởi tạo *</Label>
-            <Input
-              id="staffPassword"
-              type="password"
-              placeholder="Tối thiểu 6 ký tự"
-              value={createForm.password}
-              onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
-              required
-            />
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="staffPassword">Mật khẩu khởi tạo *</Label>
+              <Input
+                id="staffPassword"
+                type="password"
+                placeholder="Tối thiểu 6 ký tự"
+                value={createForm.password}
+                onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
+                required
+              />
+            </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setAddDialogOpen(false)}
+                disabled={loading}
+              >
+                Hủy
+              </Button>
+              <Button
+                type="submit"
+                disabled={loading}
+                className="bg-primary hover:bg-primary-hover text-white font-semibold"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Đang tạo...
+                  </>
+                ) : (
+                  "Tạo nhân viên"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Staff Confirmation Dialog */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Xác nhận xóa tài khoản</DialogTitle>
+            <DialogDescription>
+              Bạn có chắc chắn muốn xóa tài khoản nhân viên{" "}
+              <span className="font-bold text-foreground">{selectedStaff?.name}</span> (
+              {selectedStaff?.email}) không? Hành động này không thể hoàn tác.
+            </DialogDescription>
+          </DialogHeader>
 
           <DialogFooter>
             <Button
-              type="button"
               variant="outline"
-              onClick={() => setAddDialogOpen(false)}
+              onClick={() => setDeleteDialogOpen(false)}
               disabled={loading}
             >
               Hủy
             </Button>
             <Button
-              type="submit"
+              variant="destructive"
+              onClick={handleDeleteStaff}
               disabled={loading}
-              className="bg-primary hover:bg-primary-hover text-white font-semibold"
             >
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Đang tạo...
+                  Đang xóa...
                 </>
               ) : (
-                "Tạo nhân viên"
+                "Xác nhận xóa"
               )}
             </Button>
           </DialogFooter>
-        </form>
-      </Dialog>
-
-      {/* Delete Staff Confirmation Dialog */}
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogHeader>
-          <DialogTitle>Xác nhận xóa tài khoản</DialogTitle>
-          <DialogDescription>
-            Bạn có chắc chắn muốn xóa tài khoản nhân viên{" "}
-            <span className="font-bold text-foreground">{selectedStaff?.name}</span> (
-            {selectedStaff?.email}) không? Hành động này không thể hoàn tác.
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => setDeleteDialogOpen(false)}
-            disabled={loading}
-          >
-            Hủy
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={handleDeleteStaff}
-            disabled={loading}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Đang xóa...
-              </>
-            ) : (
-              "Xóa tài khoản"
-            )}
-          </Button>
-        </DialogFooter>
+        </DialogContent>
       </Dialog>
     </div>
   );

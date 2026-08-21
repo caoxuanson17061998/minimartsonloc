@@ -2,8 +2,13 @@
 
 import { paymentService } from "./payment.service";
 import { orderService } from "@/modules/order/order.service";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
+import type { CreatePaymentQrResult } from "./types";
+import type { OrderWithDetails } from "@/modules/order/types";
 
-export async function getVietQrInfoAction(orderCode: string) {
+export async function getVietQrInfoAction(
+  orderCode: string
+): Promise<ActionResponse<CreatePaymentQrResult>> {
   try {
     const order = await orderService.getOrderByCode(orderCode);
     if (!order) {
@@ -20,15 +25,13 @@ export async function getVietQrInfoAction(orderCode: string) {
       data: qrData,
     };
   } catch (error) {
-    console.error("getVietQrInfoAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể tạo thông tin VietQR.",
-    };
+    return handleActionError(error, "Không thể tạo thông tin VietQR.");
   }
 }
 
-export async function getPaymentStatusAction(orderCode: string) {
+export async function getPaymentStatusAction(
+  orderCode: string
+): Promise<ActionResponse<{ code: string; status: string; paymentStatus: string; isPaid: boolean }>> {
   try {
     const status = await paymentService.getPaymentStatus(orderCode);
     return {
@@ -36,26 +39,22 @@ export async function getPaymentStatusAction(orderCode: string) {
       data: status,
     };
   } catch (error) {
-    console.error("getPaymentStatusAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể kiểm tra trạng thái thanh toán.",
-    };
+    return handleActionError(error, "Không thể kiểm tra trạng thái thanh toán.");
   }
 }
 
-export async function switchToCodAction(orderCode: string) {
+export async function switchToCodAction(
+  orderCode: string
+): Promise<ActionResponse<OrderWithDetails>> {
   try {
     const updated = await paymentService.switchToCod(orderCode);
     return {
       success: true,
-      data: updated,
+      data: updated ?? undefined,
     };
   } catch (error) {
-    console.error("switchToCodAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể đổi sang phương thức COD.",
-    };
+    return handleActionError(error, "Không thể đổi sang phương thức COD.");
   }
 }
+
+

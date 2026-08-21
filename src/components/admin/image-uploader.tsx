@@ -259,40 +259,42 @@ export function ImageUploader({ images, onChange, maxImages = 8 }: ImageUploader
               )}
 
               {/* Delete Button */}
-              <button
+              <Button
                 type="button"
+                variant="destructive"
+                size="icon"
                 onClick={() => handleDelete(index)}
-                className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-destructive transition-colors shadow"
+                className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full shadow"
                 title="Xóa ảnh"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </Button>
 
               {/* Reorder Buttons */}
               <div className="absolute bottom-2 inset-x-2 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="icon"
                   disabled={index === 0}
                   onClick={() => handleMove(index, "left")}
-                  className={cn(
-                    "w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-primary transition-colors disabled:opacity-30 disabled:pointer-events-none"
-                  )}
+                  className="w-7 h-7 rounded-full bg-black/60 text-white hover:bg-primary"
                   title="Di chuyển sang trái / lên trước"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                </button>
+                </Button>
 
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="icon"
                   disabled={index === images.length - 1}
                   onClick={() => handleMove(index, "right")}
-                  className={cn(
-                    "w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-primary transition-colors disabled:opacity-30 disabled:pointer-events-none"
-                  )}
+                  className="w-7 h-7 rounded-full bg-black/60 text-white hover:bg-primary"
                   title="Di chuyển sang phải / xuống sau"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
           ))}

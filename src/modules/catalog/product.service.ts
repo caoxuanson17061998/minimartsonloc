@@ -5,9 +5,8 @@ import { promotionRepository, PromotionRepository } from "../promotion/promotion
 import { settingsRepository, SettingsRepository } from "../settings/repository";
 import { calculateEffectivePrice } from "../promotion/pricing.engine";
 import { productSchema, type ProductInput, type ProductListFilter, type StorefrontProductFilter } from "./schema";
-import { removeVietnameseTones } from "@/shared/vietnamese";
+import { toSlug, removeVietnameseTones } from "@/shared/vietnamese";
 import { runInTransaction } from "@/lib/transaction";
-import { slugify } from "./category.service";
 import type { Banner, Category, StoreSettings, ProductVariant } from "@prisma/client";
 import type { PromotionWithTargets } from "../promotion/types";
 import {
@@ -141,7 +140,7 @@ export class ProductService {
     const totalStock = variantsToCreate.reduce((sum, v) => sum + v.stockQty, 0);
 
     const nameNormalized = removeVietnameseTones(validated.data.name).toLowerCase().trim();
-    const baseSlug = slugify(validated.data.name);
+    const baseSlug = toSlug(validated.data.name);
     let uniqueSlug = baseSlug;
     let counter = 1;
     while (await this.repo.findBySlug(uniqueSlug)) {
@@ -237,9 +236,21 @@ export class ProductService {
     const totalStock = variantsToUpdate.reduce((sum, v) => sum + v.stockQty, 0);
 
     const nameNormalized = removeVietnameseTones(validated.data.name).toLowerCase().trim();
-    const slug = validated.data.name !== existing.name
-      ? slugify(validated.data.name)
-      : existing.slug;
+    let slug = existing.slug;
+    if (validated.data.name !== existing.name) {
+      const baseSlug = toSlug(validated.data.name);
+      let candidate = baseSlug;
+      let counter = 1;
+      while (true) {
+        const existingWithSlug = await this.repo.findBySlug(candidate);
+        if (!existingWithSlug || existingWithSlug.id === id) {
+          slug = candidate;
+          break;
+        }
+        candidate = `${baseSlug}-${counter}`;
+        counter++;
+      }
+    }
 
     return runInTransaction(async (tx) => {
       return this.repo.updateProduct(

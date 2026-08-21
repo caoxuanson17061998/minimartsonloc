@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
 import { getCurrentActor } from "@/lib/actor";
+import { getClientIp } from "@/lib/client-ip";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { promotionService } from "./promotion.service";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
 import type {
   CreatePromotionInput,
   UpdatePromotionInput,
@@ -16,19 +17,6 @@ import type {
   CouponValidationResult,
   PromotionFilterParams,
 } from "./types";
-
-export type ActionResponse<T> = {
-  success: boolean;
-  data?: T;
-  error?: string;
-};
-
-function getErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-  return fallback;
-}
 
 /**
  * Server Action: Lấy danh sách khuyến mãi
@@ -49,7 +37,7 @@ export async function getPromotionsAction(
     const result = await promotionService.getPromotionList(actor, filter);
     return { success: true, data: result };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể tải danh sách khuyến mãi.") };
+    return handleActionError(error, "Không thể tải danh sách khuyến mãi.");
   }
 }
 
@@ -62,7 +50,7 @@ export async function getPromotionStatsAction(): Promise<ActionResponse<Promotio
     const stats = await promotionService.getPromotionStats(actor);
     return { success: true, data: stats };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể tải thống kê khuyến mãi.") };
+    return handleActionError(error, "Không thể tải thống kê khuyến mãi.");
   }
 }
 
@@ -78,7 +66,7 @@ export async function createPromotionAction(
     revalidatePath("/admin/khuyen-mai");
     return { success: true, data: created };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể tạo chương trình khuyến mãi.") };
+    return handleActionError(error, "Không thể tạo chương trình khuyến mãi.");
   }
 }
 
@@ -96,7 +84,7 @@ export async function updatePromotionAction(
     revalidatePath(`/admin/khuyen-mai/${id}`);
     return { success: true, data: updated };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể cập nhật chương trình khuyến mãi.") };
+    return handleActionError(error, "Không thể cập nhật chương trình khuyến mãi.");
   }
 }
 
@@ -110,7 +98,7 @@ export async function deletePromotionAction(id: string): Promise<ActionResponse<
     revalidatePath("/admin/khuyen-mai");
     return { success: true, data: result };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể xóa chương trình khuyến mãi.") };
+    return handleActionError(error, "Không thể xóa chương trình khuyến mãi.");
   }
 }
 
@@ -127,7 +115,7 @@ export async function togglePromotionActiveAction(
     revalidatePath("/admin/khuyen-mai");
     return { success: true, data: updated };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể cập nhật trạng thái khuyến mãi.") };
+    return handleActionError(error, "Không thể cập nhật trạng thái khuyến mãi.");
   }
 }
 
@@ -138,8 +126,7 @@ export async function validateCouponAction(
   input: ValidateCouponInput
 ): Promise<ActionResponse<CouponValidationResult>> {
   try {
-    const headersList = await headers();
-    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const clientIp = await getClientIp();
 
     const rateLimitRes = checkRateLimit(`coupon_${clientIp}`, {
       limit: 20,
@@ -156,6 +143,7 @@ export async function validateCouponAction(
     const result = await promotionService.validateCoupon(input);
     return { success: true, data: result };
   } catch (error: unknown) {
-    return { success: false, error: getErrorMessage(error, "Không thể xác thực mã giảm giá.") };
+    return handleActionError(error, "Không thể xác thực mã giảm giá.");
   }
 }
+

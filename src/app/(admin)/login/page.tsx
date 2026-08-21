@@ -120,10 +120,12 @@ export default function AdminLoginPage() {
                     disabled={isLoading}
                     className="pr-10"
                   />
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus:outline-none p-1"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-muted-foreground hover:text-foreground"
                     tabIndex={-1}
                     aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                   >
@@ -132,7 +134,7 @@ export default function AdminLoginPage() {
                     ) : (
                       <Eye className="w-4 h-4" />
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
 

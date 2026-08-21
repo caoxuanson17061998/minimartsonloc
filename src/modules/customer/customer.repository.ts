@@ -251,6 +251,68 @@ export class CustomerRepository {
       data,
     });
   }
+
+  /**
+   * Tìm User theo số điện thoại (chuẩn hoá hoặc gốc)
+   */
+  async findUserByPhone(
+    phoneNormalized: string,
+    rawPhone?: string,
+    tx?: PrismaTransactionClient
+  ) {
+    const db = this.getDb(tx);
+    const orConditions: Prisma.UserWhereInput[] = [{ phone: phoneNormalized }];
+    if (rawPhone && rawPhone !== phoneNormalized) {
+      orConditions.push({ phone: rawPhone });
+    }
+
+    return db.user.findFirst({
+      where: {
+        OR: orConditions,
+      },
+    });
+  }
+
+  /**
+   * Tạo tài khoản User mới cho khách hàng
+   */
+  async createUser(
+    data: {
+      name: string;
+      phone: string;
+      passwordHash: string;
+      role: "CUSTOMER";
+      status: "ACTIVE";
+    },
+    tx?: PrismaTransactionClient
+  ) {
+    const db = this.getDb(tx);
+    return db.user.create({
+      data: {
+        name: data.name.trim(),
+        phone: data.phone,
+        passwordHash: data.passwordHash,
+        role: data.role,
+        status: data.status,
+      },
+    });
+  }
+
+  /**
+   * Cập nhật họ tên User
+   */
+  async updateUserName(
+    userId: string,
+    name: string,
+    tx?: PrismaTransactionClient
+  ) {
+    const db = this.getDb(tx);
+    return db.user.update({
+      where: { id: userId },
+      data: { name: name.trim() },
+    });
+  }
 }
 
 export const customerRepository = new CustomerRepository();
+

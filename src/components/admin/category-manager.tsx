@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import {
   Dialog,
+  DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -282,24 +283,25 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                         </TableCell>
                         <TableCell className="text-right space-x-1">
                           <Button
-                            variant="outline"
-                            size="sm"
+                            variant="ghost"
+                            size="icon-sm"
                             onClick={() => openEditModal(cat)}
                             title="Chỉnh sửa"
+                            className="text-muted-foreground hover:text-primary hover:bg-primary-surface"
                           >
-                            <Pencil className="w-3.5 h-3.5" />
+                            <Pencil className="w-4 h-4" />
                           </Button>
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="text-destructive hover:bg-destructive-surface hover:text-destructive"
+                            variant="ghost"
+                            size="icon-sm"
+                            className="text-muted-foreground hover:text-destructive hover:bg-destructive-surface"
                             onClick={() => {
                               setSelectedForDelete(cat);
                               setDeleteDialogOpen(true);
                             }}
                             title="Xóa danh mục"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -311,9 +313,9 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
               {/* Mobile Card List */}
               <div className="md:hidden space-y-3">
                 {categories.map((cat) => (
-                  <div
+                  <Card
                     key={cat.id}
-                    className="p-4 border border-border rounded-lg bg-card space-y-3"
+                    className="p-4 space-y-3 shadow-xs"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-14 h-14 rounded-lg bg-muted border border-border flex items-center justify-center overflow-hidden relative shrink-0">
@@ -382,7 +384,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                         </Button>
                       </div>
                     </div>
-                  </div>
+                  </Card>
                 ))}
               </div>
             </>
@@ -390,140 +392,144 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
         </CardContent>
       </Card>
 
-      {/* Add / Edit Category Dialog Modal */}
+      {/* Create / Edit Category Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogHeader>
-          <DialogTitle>
-            {editingCategory ? "Chỉnh sửa danh mục" : "Thêm danh mục mới"}
-          </DialogTitle>
-          <DialogDescription>
-            Điền tên danh mục và hình đại diện để phân loại sản phẩm trên Storefront.
-          </DialogDescription>
-        </DialogHeader>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>
+              {editingCategory ? "Chỉnh sửa danh mục" : "Tạo danh mục sản phẩm mới"}
+            </DialogTitle>
+            <DialogDescription>
+              Điền tên danh mục và hình đại diện để phân loại sản phẩm trên Storefront.
+            </DialogDescription>
+          </DialogHeader>
 
-        <form onSubmit={handleSaveCategory} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="categoryName">Tên danh mục *</Label>
-            <Input
-              id="categoryName"
-              placeholder="ví dụ: Nồi, chảo"
-              value={formValues.name}
-              onChange={(e) => setFormValues({ ...formValues, name: e.target.value })}
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="categorySlug">Đường dẫn / Slug (Tùy chọn, tự sinh nếu để trống)</Label>
-            <Input
-              id="categorySlug"
-              placeholder="ví dụ: noi-chao"
-              value={formValues.slug}
-              onChange={(e) => setFormValues({ ...formValues, slug: e.target.value })}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="categoryImage">Đường dẫn hình ảnh đại diện (URL)</Label>
-            <Input
-              id="categoryImage"
-              placeholder="https://..."
-              value={formValues.imageUrl}
-              onChange={(e) => setFormValues({ ...formValues, imageUrl: e.target.value })}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
+          <form onSubmit={handleSaveCategory} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="sortOrder">Thứ tự hiển thị</Label>
+              <Label htmlFor="categoryName">Tên danh mục *</Label>
               <Input
-                id="sortOrder"
-                type="number"
-                min="0"
-                value={formValues.sortOrder}
-                onChange={(e) => setFormValues({ ...formValues, sortOrder: Number(e.target.value) })}
+                id="categoryName"
+                placeholder="ví dụ: Nồi, chảo"
+                value={formValues.name}
+                onChange={(e) => setFormValues({ ...formValues, name: e.target.value })}
+                required
               />
             </div>
 
-            <div className="space-y-2 flex flex-col justify-center">
-              <Label>Trạng thái hiển thị</Label>
-              <div className="flex items-center gap-2 pt-2">
-                <Switch
-                  checked={formValues.isVisible}
-                  onCheckedChange={(checked) => setFormValues({ ...formValues, isVisible: checked })}
+            <div className="space-y-2">
+              <Label htmlFor="categorySlug">Đường dẫn / Slug (Tùy chọn, tự sinh nếu để trống)</Label>
+              <Input
+                id="categorySlug"
+                placeholder="ví dụ: noi-chao"
+                value={formValues.slug}
+                onChange={(e) => setFormValues({ ...formValues, slug: e.target.value })}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="categoryImage">Đường dẫn hình ảnh đại diện (URL)</Label>
+              <Input
+                id="categoryImage"
+                placeholder="https://..."
+                value={formValues.imageUrl}
+                onChange={(e) => setFormValues({ ...formValues, imageUrl: e.target.value })}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="sortOrder">Thứ tự hiển thị</Label>
+                <Input
+                  id="sortOrder"
+                  type="number"
+                  min="0"
+                  value={formValues.sortOrder}
+                  onChange={(e) => setFormValues({ ...formValues, sortOrder: Number(e.target.value) })}
                 />
-                <span className="text-xs text-muted-foreground">
-                  {formValues.isVisible ? "Hiển thị trên website" : "Ẩn khỏi website"}
-                </span>
+              </div>
+
+              <div className="space-y-2 flex flex-col justify-center">
+                <Label>Trạng thái hiển thị</Label>
+                <div className="flex items-center gap-2 pt-2">
+                  <Switch
+                    checked={formValues.isVisible}
+                    onCheckedChange={(checked) => setFormValues({ ...formValues, isVisible: checked })}
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    {formValues.isVisible ? "Hiển thị trên website" : "Ẩn khỏi website"}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setModalOpen(false)}
+                disabled={loading}
+              >
+                Hủy
+              </Button>
+              <Button
+                type="submit"
+                disabled={loading}
+                className="bg-primary hover:bg-primary-hover text-white font-semibold"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Đang lưu...
+                  </>
+                ) : (
+                  "Lưu danh mục"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Category Dialog */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Xác nhận xóa danh mục</DialogTitle>
+            <DialogDescription>
+              Bạn có chắc chắn muốn xóa danh mục{" "}
+              <span className="font-bold text-foreground">&ldquo;{selectedForDelete?.name}&rdquo;</span>?
+              {selectedForDelete && selectedForDelete._count.products > 0 && (
+                <span className="block mt-2 font-semibold text-destructive">
+                  Cảnh báo: Danh mục này đang chứa {selectedForDelete._count.products} sản phẩm. Bạn phải chuyển sản phẩm sang danh mục khác trước khi xóa.
+                </span>
+              )}
+            </DialogDescription>
+          </DialogHeader>
 
           <DialogFooter>
             <Button
-              type="button"
               variant="outline"
-              onClick={() => setModalOpen(false)}
+              onClick={() => setDeleteDialogOpen(false)}
               disabled={loading}
             >
               Hủy
             </Button>
             <Button
-              type="submit"
-              disabled={loading}
-              className="bg-primary hover:bg-primary-hover text-white font-semibold"
+              variant="destructive"
+              onClick={handleDeleteCategory}
+              disabled={loading || (selectedForDelete ? selectedForDelete._count.products > 0 : false)}
             >
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Đang lưu...
+                  Đang xóa...
                 </>
               ) : (
-                "Lưu danh mục"
+                "Xác nhận xóa"
               )}
             </Button>
           </DialogFooter>
-        </form>
-      </Dialog>
-
-      {/* Delete Category Dialog */}
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogHeader>
-          <DialogTitle>Xác nhận xóa danh mục</DialogTitle>
-          <DialogDescription>
-            Bạn có chắc chắn muốn xóa danh mục{" "}
-            <span className="font-bold text-foreground">&ldquo;{selectedForDelete?.name}&rdquo;</span>?
-            {selectedForDelete && selectedForDelete._count.products > 0 && (
-              <span className="block mt-2 font-semibold text-destructive">
-                Cảnh báo: Danh mục này đang chứa {selectedForDelete._count.products} sản phẩm. Bạn phải chuyển sản phẩm sang danh mục khác trước khi xóa.
-              </span>
-            )}
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => setDeleteDialogOpen(false)}
-            disabled={loading}
-          >
-            Hủy
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={handleDeleteCategory}
-            disabled={loading || (selectedForDelete ? selectedForDelete._count.products > 0 : false)}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Đang xóa...
-              </>
-            ) : (
-              "Xác nhận xóa"
-            )}
-          </Button>
-        </DialogFooter>
+        </DialogContent>
       </Dialog>
     </div>
   );

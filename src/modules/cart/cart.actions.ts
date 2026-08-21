@@ -3,10 +3,11 @@
 import { cartService } from "./cart.service";
 import { validateCartInputSchema } from "./schema";
 import type { CartItemInput, ValidatedCart } from "./types";
+import { handleActionError, type ActionResponse } from "@/shared/action-response";
 
 export async function validateCartAction(
   items: CartItemInput[]
-): Promise<{ success: boolean; data?: ValidatedCart; error?: string }> {
+): Promise<ActionResponse<ValidatedCart>> {
   try {
     const validated = validateCartInputSchema.safeParse(items);
     if (!validated.success) {
@@ -22,10 +23,7 @@ export async function validateCartAction(
       data: result,
     };
   } catch (error) {
-    console.error("validateCartAction error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Không thể xác thực giỏ hàng.",
-    };
+    return handleActionError(error, "Không thể xác thực giỏ hàng.");
   }
 }
+

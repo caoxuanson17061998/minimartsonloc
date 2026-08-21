@@ -18,7 +18,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/select";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
@@ -286,84 +296,83 @@ export function InventoryManager({
       </div>
 
       {actionError && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg flex items-center justify-between">
-          <span>{actionError}</span>
-          <Button variant="ghost" size="sm" onClick={() => setActionError(null)}>
-            Đóng
-          </Button>
-        </div>
+        <Alert variant="destructive">
+          <AlertTriangle className="w-4 h-4" />
+          <AlertDescription className="flex items-center justify-between">
+            <span>{actionError}</span>
+            <Button variant="ghost" size="sm" onClick={() => setActionError(null)}>
+              Đóng
+            </Button>
+          </AlertDescription>
+        </Alert>
       )}
 
       {/* 2. Toolbar & Filters */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
-        {/* Search input */}
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <Input
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm theo tên sản phẩm, biến thể, danh mục..."
-            className="pl-9 bg-slate-50 border-slate-200 focus:bg-white"
-          />
-        </div>
-
-        {/* Filter chips & sort */}
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center rounded-lg border border-slate-200 p-1 bg-slate-50">
-            <button
-              onClick={() => setStatusFilter("ALL")}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                statusFilter === "ALL"
-                  ? "bg-white text-primary shadow-xs font-semibold"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Tất cả
-            </button>
-            <button
-              onClick={() => setStatusFilter("LOW_STOCK")}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                statusFilter === "LOW_STOCK"
-                  ? "bg-white text-amber-600 shadow-xs font-semibold"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Sắp hết
-            </button>
-            <button
-              onClick={() => setStatusFilter("OUT_OF_STOCK")}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                statusFilter === "OUT_OF_STOCK"
-                  ? "bg-white text-red-600 shadow-xs font-semibold"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Hết hàng
-            </button>
+      <Card className="p-4 shadow-sm">
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+          {/* Search input */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm theo tên sản phẩm, biến thể, danh mục..."
+              className="pl-9"
+            />
           </div>
 
-          {/* Sắp xếp */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "stock_asc" | "stock_desc" | "name_asc")}
-            className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="stock_asc">Tồn kho: Tăng dần</option>
-            <option value="stock_desc">Tồn kho: Giảm dần</option>
-            <option value="name_asc">Tên sản phẩm: A-Z</option>
-          </select>
+          {/* Filter chips & sort */}
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center rounded-lg border border-border p-1 bg-muted/40">
+              <Button
+                variant={statusFilter === "ALL" ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setStatusFilter("ALL")}
+                className="h-7 px-3 text-xs"
+              >
+                Tất cả
+              </Button>
+              <Button
+                variant={statusFilter === "LOW_STOCK" ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setStatusFilter("LOW_STOCK")}
+                className="h-7 px-3 text-xs text-warning"
+              >
+                Sắp hết
+              </Button>
+              <Button
+                variant={statusFilter === "OUT_OF_STOCK" ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setStatusFilter("OUT_OF_STOCK")}
+                className="h-7 px-3 text-xs text-destructive"
+              >
+                Hết hàng
+              </Button>
+            </div>
+
+            {/* Sắp xếp */}
+            <Select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "stock_asc" | "stock_desc" | "name_asc")}
+              className="w-auto text-xs"
+            >
+              <option value="stock_asc">Tồn kho: Tăng dần</option>
+              <option value="stock_desc">Tồn kho: Giảm dần</option>
+              <option value="name_asc">Tên sản phẩm: A-Z</option>
+            </Select>
+          </div>
         </div>
-      </div>
+      </Card>
 
       {/* 3. Main Content: Desktop Table & Mobile Cards */}
       {filteredItems.length === 0 ? (
         /* Empty State */
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-xs">
-          <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400 mb-4">
+        <Card className="p-12 text-center shadow-xs">
+          <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto text-muted-foreground mb-4">
             <Package className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">Không tìm thấy sản phẩm</h3>
-          <p className="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-6">
+          <h3 className="text-lg font-bold text-foreground">Không tìm thấy sản phẩm</h3>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto mt-1 mb-6">
             Vui lòng kiểm tra lại từ khóa tìm kiếm hoặc điều chỉnh lại bộ lọc trạng thái tồn kho.
           </p>
           {(searchQuery || statusFilter !== "ALL") && (
@@ -377,24 +386,24 @@ export function InventoryManager({
               Xóa bộ lọc
             </Button>
           )}
-        </div>
+        </Card>
       ) : (
         <>
           {/* Desktop Table View */}
-          <div className="hidden md:block bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                <tr>
-                  <th className="py-3 px-4 w-16">Ảnh</th>
-                  <th className="py-3 px-4">Sản phẩm & Biến thể</th>
-                  <th className="py-3 px-4">Danh mục</th>
-                  <th className="py-3 px-4 text-right">Giá bán</th>
-                  <th className="py-3 px-4 text-center w-64">Tồn kho hiện tại</th>
-                  <th className="py-3 px-4 text-center">Trạng thái</th>
-                  <th className="py-3 px-4 text-center w-28">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
+          <Card className="hidden md:block shadow-xs overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-16">Ảnh</TableHead>
+                  <TableHead>Sản phẩm & Biến thể</TableHead>
+                  <TableHead>Danh mục</TableHead>
+                  <TableHead className="text-right">Giá bán</TableHead>
+                  <TableHead className="text-center w-64">Tồn kho hiện tại</TableHead>
+                  <TableHead className="text-center">Trạng thái</TableHead>
+                  <TableHead className="text-center w-28">Thao tác</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filteredItems.map((item) => {
                   const currentEditQty = editingStock[item.variantId] ?? item.stockQty;
                   const isModified = currentEditQty !== item.stockQty;
@@ -402,10 +411,10 @@ export function InventoryManager({
                   const isSuccess = saveSuccessId === item.variantId;
 
                   return (
-                    <tr key={item.variantId} className="hover:bg-slate-50/70 transition-colors">
+                    <TableRow key={item.variantId}>
                       {/* Ảnh 1:1 */}
-                      <td className="py-3 px-4">
-                        <div className="w-12 h-12 rounded-lg bg-white border border-slate-200 overflow-hidden relative flex items-center justify-center shrink-0">
+                      <TableCell>
+                        <div className="w-12 h-12 rounded-lg bg-background border border-border overflow-hidden relative flex items-center justify-center shrink-0">
                           {item.imageUrl ? (
                             <Image
                               src={item.imageUrl}
@@ -415,52 +424,54 @@ export function InventoryManager({
                               className="object-contain p-1"
                             />
                           ) : (
-                            <Package className="w-6 h-6 text-slate-300" />
+                            <Package className="w-6 h-6 text-placeholder" />
                           )}
                         </div>
-                      </td>
+                      </TableCell>
 
                       {/* Tên & Biến thể */}
-                      <td className="py-3 px-4">
-                        <p className="font-semibold text-slate-900 leading-tight">
+                      <TableCell>
+                        <p className="font-semibold text-foreground leading-tight">
                           {item.productName}
                         </p>
                         <div className="flex items-center gap-2 mt-1">
                           {!item.isDefault && item.optionValue ? (
-                            <Badge variant="outline" className="text-xs bg-slate-50 font-normal">
+                            <Badge variant="outline" className="text-xs font-normal">
                               Phân loại: {item.optionValue}
                             </Badge>
                           ) : (
-                            <span className="text-xs text-slate-400">Không có biến thể</span>
+                            <span className="text-xs text-muted-foreground">Không có biến thể</span>
                           )}
                         </div>
-                      </td>
+                      </TableCell>
 
                       {/* Danh mục */}
-                      <td className="py-3 px-4 text-slate-600">
+                      <TableCell className="text-muted-foreground">
                         {item.categoryName}
-                      </td>
+                      </TableCell>
 
                       {/* Giá */}
-                      <td className="py-3 px-4 text-right font-medium text-slate-900 tabular-nums">
+                      <TableCell className="text-right font-medium text-foreground tabular-nums">
                         {formatVnd(item.salePrice && item.salePrice > 0 ? item.salePrice : item.price)}
-                      </td>
+                      </TableCell>
 
                       {/* Bộ chỉnh sửa số lượng inline */}
-                      <td className="py-3 px-4">
+                      <TableCell>
                         <div className="flex items-center justify-center gap-1.5">
                           {/* Nút - */}
-                          <button
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="icon"
                             onClick={() => handleStockChange(item.variantId, -1)}
                             disabled={currentEditQty <= 0 || isSaving}
-                            className="w-8 h-8 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            className="w-8 h-8"
                           >
                             <Minus className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
 
                           {/* Input số */}
-                          <input
+                          <Input
                             type="number"
                             min="0"
                             value={currentEditQty}
@@ -470,18 +481,20 @@ export function InventoryManager({
                                 handleSaveStock(item);
                               }
                             }}
-                            className="w-16 h-8 text-center font-semibold text-slate-900 rounded-md border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary text-sm tabular-nums"
+                            className="w-16 h-8 text-center font-semibold text-sm tabular-nums"
                           />
 
                           {/* Nút + */}
-                          <button
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="icon"
                             onClick={() => handleStockChange(item.variantId, 1)}
                             disabled={isSaving}
-                            className="w-8 h-8 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-700 disabled:opacity-40 transition-colors"
+                            className="w-8 h-8"
                           >
                             <Plus className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
 
                           {/* Nút Lưu */}
                           <Button
@@ -489,8 +502,8 @@ export function InventoryManager({
                             variant={isModified ? "default" : "ghost"}
                             disabled={!isModified || isSaving}
                             onClick={() => handleSaveStock(item)}
-                            className={`h-8 px-2.5 ml-1 transition-all ${
-                              isSuccess ? "bg-emerald-600 text-white hover:bg-emerald-600" : ""
+                            className={`h-8 px-2.5 ml-1 ${
+                              isSuccess ? "bg-success text-success-foreground hover:bg-success" : ""
                             }`}
                           >
                             {isSaving ? (
@@ -502,45 +515,45 @@ export function InventoryManager({
                             )}
                           </Button>
                         </div>
-                      </td>
+                      </TableCell>
 
                       {/* Trạng thái */}
-                      <td className="py-3 px-4 text-center">
+                      <TableCell className="text-center">
                         {item.stockStatus === "OUT_OF_STOCK" && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
+                          <Badge variant="out-of-stock">
                             Hết hàng
-                          </span>
+                          </Badge>
                         )}
                         {item.stockStatus === "LOW_STOCK" && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                          <Badge variant="low-stock">
                             Sắp hết · còn {item.stockQty}
-                          </span>
+                          </Badge>
                         )}
                         {item.stockStatus === "IN_STOCK" && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <Badge variant="in-stock">
                             Còn hàng ({item.stockQty})
-                          </span>
+                          </Badge>
                         )}
-                      </td>
+                      </TableCell>
 
                       {/* Lịch sử */}
-                      <td className="py-3 px-4 text-center">
+                      <TableCell className="text-center">
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => handleOpenLogs(item)}
-                          className="text-xs text-slate-600 hover:text-primary gap-1"
+                          className="text-xs text-muted-foreground hover:text-primary gap-1"
                         >
                           <History className="w-3.5 h-3.5" />
                           Lịch sử
                         </Button>
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </Card>
 
           {/* Mobile Card View */}
           <div className="md:hidden space-y-3">
@@ -551,11 +564,11 @@ export function InventoryManager({
               const isSuccess = saveSuccessId === item.variantId;
 
               return (
-                <Card key={item.variantId} className="border-slate-200 shadow-xs">
+                <Card key={item.variantId} className="shadow-xs">
                   <CardContent className="p-4 space-y-3">
                     {/* Header card: Ảnh + Tên + Badge trạng thái */}
                     <div className="flex gap-3 items-start">
-                      <div className="w-14 h-14 rounded-lg bg-white border border-slate-200 overflow-hidden relative shrink-0">
+                      <div className="w-14 h-14 rounded-lg bg-background border border-border overflow-hidden relative shrink-0">
                         {item.imageUrl ? (
                           <Image
                             src={item.imageUrl}
@@ -565,94 +578,98 @@ export function InventoryManager({
                             className="object-contain p-1"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-slate-50">
-                            <Package className="w-6 h-6 text-slate-300" />
+                          <div className="w-full h-full flex items-center justify-center bg-muted/40">
+                            <Package className="w-6 h-6 text-placeholder" />
                           </div>
                         )}
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-slate-900 text-sm leading-tight line-clamp-2">
+                        <h4 className="font-semibold text-foreground text-sm leading-tight line-clamp-2">
                           {item.productName}
                         </h4>
                         <div className="flex items-center gap-2 mt-1 flex-wrap">
                           {!item.isDefault && item.optionValue ? (
-                            <span className="text-xs font-medium text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
+                            <Badge variant="outline" className="text-xs font-normal">
                               {item.optionValue}
-                            </span>
+                            </Badge>
                           ) : null}
-                          <span className="text-xs text-slate-500">{item.categoryName}</span>
+                          <span className="text-xs text-muted-foreground">{item.categoryName}</span>
                         </div>
-                        <p className="text-sm font-bold text-slate-900 mt-1 tabular-nums">
+                        <p className="text-sm font-bold text-foreground mt-1 tabular-nums">
                           {formatVnd(item.salePrice && item.salePrice > 0 ? item.salePrice : item.price)}
                         </p>
                       </div>
 
                       <div>
                         {item.stockStatus === "OUT_OF_STOCK" && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-red-50 text-red-700">
+                          <Badge variant="out-of-stock">
                             Hết hàng
-                          </span>
+                          </Badge>
                         )}
                         {item.stockStatus === "LOW_STOCK" && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-700">
+                          <Badge variant="low-stock">
                             Còn {item.stockQty}
-                          </span>
+                          </Badge>
                         )}
                         {item.stockStatus === "IN_STOCK" && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700">
+                          <Badge variant="in-stock">
                             Còn hàng
-                          </span>
+                          </Badge>
                         )}
                       </div>
                     </div>
 
                     {/* Footer card: Bộ chỉnh tồn kho & Xem log */}
-                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-border flex items-center justify-between gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => handleOpenLogs(item)}
-                        className="h-10 px-2 text-xs text-slate-600 hover:text-primary gap-1"
+                        className="h-10 px-2 text-xs text-muted-foreground hover:text-primary gap-1"
                       >
                         <History className="w-4 h-4" />
                         Lịch sử
                       </Button>
 
                       <div className="flex items-center gap-2">
-                        <button
+                        <Button
                           type="button"
+                          variant="outline"
+                          size="icon"
                           onClick={() => handleStockChange(item.variantId, -1)}
                           disabled={currentEditQty <= 0 || isSaving}
-                          className="w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700 disabled:opacity-40"
+                          className="w-10 h-10"
                         >
                           <Minus className="w-4 h-4" />
-                        </button>
+                        </Button>
 
-                        <input
+                        <Input
                           type="number"
                           min="0"
                           value={currentEditQty}
                           onChange={(e) => handleInputChange(item.variantId, e.target.value)}
-                          className="w-14 h-11 text-center font-bold text-slate-900 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary text-base tabular-nums"
+                          className="w-14 h-10 text-center font-bold text-base tabular-nums"
                         />
 
-                        <button
+                        <Button
                           type="button"
+                          variant="outline"
+                          size="icon"
                           onClick={() => handleStockChange(item.variantId, 1)}
                           disabled={isSaving}
-                          className="w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-700"
+                          className="w-10 h-10"
                         >
                           <Plus className="w-4 h-4" />
-                        </button>
+                        </Button>
 
                         <Button
                           size="sm"
                           variant={isModified ? "default" : "outline"}
                           disabled={!isModified || isSaving}
                           onClick={() => handleSaveStock(item)}
-                          className={`h-11 px-3 ${
-                            isSuccess ? "bg-emerald-600 text-white" : ""
+                          className={`h-10 px-3 ${
+                            isSuccess ? "bg-success text-success-foreground hover:bg-success" : ""
                           }`}
                         >
                           {isSaving ? (

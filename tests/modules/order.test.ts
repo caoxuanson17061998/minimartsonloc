@@ -15,6 +15,7 @@ vi.mock("@/lib/transaction", () => ({
     const mockTx = {
       promotion: {
         update: vi.fn().mockResolvedValue({}),
+        updateMany: vi.fn().mockResolvedValue({ count: 1 }),
       },
     };
     return fn(mockTx as any);
@@ -97,6 +98,7 @@ describe("OrderService (Task 23)", () => {
     vi.spyOn(promoRepo, "findActivePromotionsForPricing").mockResolvedValue([]);
     vi.spyOn(customerSvc, "findOrCreateCustomer").mockResolvedValue(mockCustomer);
     vi.spyOn(orderRepo, "countOrdersInDay").mockResolvedValue(0);
+    vi.spyOn(orderRepo, "generateNextOrderCode").mockResolvedValue("SL260820-001");
   });
 
   it("should create a valid COD order with correct immutable snapshots and pricing", async () => {
@@ -328,4 +330,53 @@ describe("OrderService (Task 23)", () => {
     const order2 = await service.createOrder(input, now);
     expect(order2.code).toBe("SL260820-004");
   });
+
+  it("should reject order creation if coupon usage quota was consumed concurrently (atomic check)", async () => {
+    vi.spyOn(cartRepo, "findVariantsForCart").mockResolvedValue([mockVariant as any]);
+
+    const mockCoupon = {
+      id: "promo-cp-limit",
+      name: "Giảm 50k",
+      discountType: "FIXED" as const,
+      discountValue: 50000,
+      scope: "ORDER" as const,
+      couponCode: "HOT50K",
+      minOrderValue: 200000,
+      maxUses: 10,
+      usedCount: 9,
+      startAt: new Date("2026-08-01"),
+      endAt: new Date("2026-08-30"),
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      targets: [],
+    };
+
+    vi.spyOn(promoRepo, "findByCouponCode").mockResolvedValue(mockCoupon as any);
+
+    // Mock transaction returning count: 0 for updateMany (concurrent taker)
+    const { runInTransaction } = await import("@/lib/transaction");
+    (runInTransaction as any).mockImplementationOnce(async (fn: any) => {
+      const mockTx = {
+        promotion: {
+          updateMany: vi.fn().mockResolvedValue({ count: 0 }),
+        },
+      };
+      return fn(mockTx);
+    });
+
+    const input: CreateOrderInput = {
+      recipientName: "Nguyễn Văn A",
+      phone: "0912345678",
+      address: "123 Đường ABC",
+      paymentMethod: "COD",
+      items: [{ variantId: "var-26cm", quantity: 2 }],
+      couponCode: "HOT50K",
+    };
+
+    await expect(service.createOrder(input, now)).rejects.toThrow(
+      "Mã giảm giá đã hết lượt sử dụng hoặc không còn hiệu lực."
+    );
+  });
 });
+

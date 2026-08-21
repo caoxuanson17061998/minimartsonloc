@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { X, Store, Layers, Search, Phone, Clock, MapPin, ShieldCheck, User, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { Category } from "@prisma/client";
 
 interface MobileNavDrawerProps {
@@ -56,13 +57,15 @@ export function MobileNavDrawer({
             </div>
             <span className="font-bold text-base text-primary">Minimart Sonloc</span>
           </Link>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onClose}
-            className="w-9 h-9 rounded-lg hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground"
+            className="w-9 h-9 text-muted-foreground hover:text-foreground"
             aria-label="Đóng menu"
           >
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
 
         {/* Scrollable Nav Area */}

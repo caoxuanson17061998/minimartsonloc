@@ -1,5 +1,6 @@
 import React from "react";
 import type { OrderStatus } from "@prisma/client";
+import { Badge } from "@/components/ui/badge";
 
 interface OrderStatusBadgeProps {
   status: OrderStatus | string;
@@ -10,56 +11,45 @@ export function OrderStatusBadge({ status, className = "" }: OrderStatusBadgePro
   switch (status) {
     case "PENDING":
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A] ${className}`}
-        >
+        <Badge variant="pending" className={`gap-1.5 ${className}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] animate-pulse" />
           Chờ xác nhận
-        </span>
+        </Badge>
       );
     case "CONFIRMED":
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] ${className}`}
-        >
+        <Badge variant="confirmed" className={`gap-1.5 ${className}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
           Đã xác nhận
-        </span>
+        </Badge>
       );
     case "SHIPPING":
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F5F3FF] text-[#7C3AED] border border-[#DDD6FE] ${className}`}
-        >
+        <Badge variant="shipping" className={`gap-1.5 ${className}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
           Đang giao
-        </span>
+        </Badge>
       );
     case "DELIVERED":
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F0FDF4] text-[#16A34A] border border-[#BBF7D0] ${className}`}
-        >
+        <Badge variant="delivered" className={`gap-1.5 ${className}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
           Đã giao
-        </span>
+        </Badge>
       );
     case "CANCELLED":
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F1F5F9] text-[#64748B] border border-[#E2E8F0] ${className}`}
-        >
+        <Badge variant="cancelled" className={`gap-1.5 ${className}`}>
           <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
           Đã hủy
-        </span>
+        </Badge>
       );
     default:
       return (
-        <span
-          className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground ${className}`}
-        >
+        <Badge variant="secondary" className={className}>
           {status}
-        </span>
+        </Badge>
       );
   }
 }
+

@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import { ShoppingBag, Truck, RotateCcw, ShieldCheck, Clock, CheckCircle2 } from "lucide-react";
 import { formatVnd, formatDiscountPercent } from "@/shared/format";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { useCart } from "./cart-context";
 import { PdpVariantSelector } from "./pdp-variant-selector";
 import { PdpQuantitySelector } from "./pdp-quantity-selector";
@@ -65,25 +68,25 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
         {/* Stock Badge */}
         <div className="flex items-center gap-2 pt-1">
           {stockStatus === "IN_STOCK" ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-success-surface text-success border border-success/20">
+            <Badge variant="in-stock" className="gap-1.5 px-3 py-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Còn hàng ({stockQty} sản phẩm)</span>
-            </span>
+            </Badge>
           ) : stockStatus === "LOW_STOCK" ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-warning-surface text-warning border border-warning/20">
+            <Badge variant="low-stock" className="gap-1.5 px-3 py-1">
               <Clock className="w-3.5 h-3.5" />
               <span>{stockLabel}</span>
-            </span>
+            </Badge>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-destructive-surface text-destructive border border-destructive/20">
+            <Badge variant="out-of-stock" className="gap-1.5 px-3 py-1">
               <span>Hết hàng</span>
-            </span>
+            </Badge>
           )}
         </div>
       </div>
 
       {/* Pricing Block */}
-      <div className="p-4 rounded-2xl bg-muted/40 border border-border space-y-2">
+      <Card className="p-4 bg-muted/40 border border-border shadow-none space-y-2">
         <div className="flex items-baseline gap-3">
           <span className="text-3xl font-bold text-accent">
             {formatVnd(effectivePrice)}
@@ -104,7 +107,7 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
             <span>🎉 Áp dụng: {appliedPromotionName}</span>
           </p>
         )}
-      </div>
+      </Card>
 
       {/* Variant Selector */}
       <PdpVariantSelector
@@ -126,20 +129,21 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
           disabled={isOutOfStock}
         />
 
-        <button
+        <Button
           type="button"
+          size="lg"
           onClick={handleAddToCart}
           disabled={isOutOfStock}
-          className="w-full py-3.5 px-6 rounded-xl bg-primary text-primary-foreground font-bold text-base flex items-center justify-center gap-2.5 shadow-sm hover:bg-primary-hover active:scale-99 disabled:opacity-50 disabled:cursor-not-allowed transition-all min-h-[48px]"
+          className="w-full text-base font-bold min-h-[48px] gap-2.5 shadow-sm active:scale-99"
         >
           <ShoppingBag className="w-5 h-5" />
           <span>{isOutOfStock ? "Sản phẩm tạm hết hàng" : "Thêm vào giỏ hàng"}</span>
-        </button>
+        </Button>
       </div>
 
       {/* Store Commitments Guarantee Box */}
-      <div className="p-4 rounded-2xl border border-border bg-card space-y-3 shadow-2xs">
-        <p className="text-xs font-bold text-foreground uppercase tracking-wider">
+      <Card className="p-4 shadow-2xs">
+        <p className="text-xs font-bold text-foreground uppercase tracking-wider mb-3">
           Cam kết dịch vụ tại Minimart Sonloc
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
@@ -160,7 +164,7 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
             <span>Đồ gia dụng chính hãng 100%</span>
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Mobile Sticky Bar */}
       <PdpMobileStickyBar
@@ -173,3 +177,4 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
     </div>
   );
 }
+

@@ -74,6 +74,13 @@ describe("Customer Management & Account Linking (Tasks 28 & 29)", () => {
         ],
       }),
       findByPhoneNormalized: vi.fn().mockResolvedValue(null),
+      findUserByPhone: vi.fn().mockResolvedValue(null),
+      createUser: vi.fn().mockImplementation((data) => ({
+        id: "user-new",
+        name: data.name,
+        phone: data.phone,
+      })),
+      updateUserName: vi.fn().mockResolvedValue({ id: "user-1", name: "Nguyễn Văn An" }),
       createCustomer: vi.fn().mockImplementation((data) => ({
         id: "cust-new",
         ...data,

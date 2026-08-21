@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { paymentService } from "@/modules/payment/payment.service";
+import { logger } from "@/lib/logger";
+import { UnauthorizedError } from "@/shared/errors";
 
 export async function POST(req: NextRequest) {
   try {
@@ -8,20 +10,33 @@ export async function POST(req: NextRequest) {
 
     const result = await paymentService.processSepayWebhook(body, authHeader);
 
-    // Luôn trả về 200 OK để SePay biết đã nhận được webhook
+    logger.info("SePay Webhook processed successfully", {
+      success: result.success,
+      message: result.message,
+    });
+
     return NextResponse.json(
       { success: result.success, message: result.message },
       { status: 200 }
     );
   } catch (error) {
-    console.error("SePay Webhook Error:", error);
-    // Vẫn trả về 200 kèm error message để tránh SePay retry spam nếu là lỗi logic
+    logger.error("SePay Webhook Error", error);
+
+    if (error instanceof UnauthorizedError) {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 401 }
+      );
+    }
+
+    // Return 500 so SePay will retry when there is an internal database or server failure
     return NextResponse.json(
       {
         success: false,
         error: error instanceof Error ? error.message : "Internal server error",
       },
-      { status: 200 }
+      { status: 500 }
     );
   }
 }
+

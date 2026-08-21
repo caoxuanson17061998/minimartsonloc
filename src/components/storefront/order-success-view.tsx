@@ -5,6 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { formatVnd } from "@/shared/format";
 import type { OrderWithDetails } from "@/modules/order/types";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import {
   CheckCircle2,
   Copy,
@@ -35,7 +39,7 @@ export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSucc
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Top Success Banner */}
-      <div className="bg-card rounded-2xl border border-border p-6 md:p-10 text-center shadow-xs space-y-4">
+      <Card className="p-6 md:p-10 text-center shadow-xs space-y-4">
         <div className="w-16 h-16 bg-success-surface text-success rounded-full flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-10 h-10" />
         </div>
@@ -60,10 +64,12 @@ export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSucc
             </span>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={handleCopyCode}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-card border border-border hover:bg-muted text-xs font-semibold text-foreground transition-colors shadow-2xs"
+            className="gap-1.5 shadow-2xs"
             aria-label="Sao chép mã đơn hàng"
           >
             {copied ? (
@@ -77,20 +83,20 @@ export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSucc
                 <span>Sao chép</span>
               </>
             )}
-          </button>
+          </Button>
         </div>
-      </div>
+      </Card>
 
       {/* Order Details & Summary Card */}
-      <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
-        <div className="p-5 md:p-6 border-b border-border">
-          <h2 className="font-bold text-base md:text-lg text-foreground flex items-center gap-2">
+      <Card className="overflow-hidden shadow-xs">
+        <CardHeader className="p-5 md:p-6 border-b border-border">
+          <CardTitle className="font-bold text-base md:text-lg flex items-center gap-2">
             <Package className="w-5 h-5 text-primary" />
             <span>Chi tiết đơn hàng</span>
-          </h2>
-        </div>
+          </CardTitle>
+        </CardHeader>
 
-        <div className="p-5 md:p-6 space-y-6">
+        <CardContent className="p-5 md:p-6 space-y-6">
           {/* Recipient & Delivery info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-muted/30 p-4 rounded-xl border border-border">
             <div className="space-y-2">
@@ -128,15 +134,9 @@ export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSucc
 
               <div className="flex items-start gap-2">
                 <span className="text-muted-foreground font-medium min-w-28">Trạng thái:</span>
-                <span
-                  className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                    order.paymentStatus === "PAID"
-                      ? "bg-success-surface text-success"
-                      : "bg-warning-surface text-warning"
-                  }`}
-                >
+                <Badge variant={order.paymentStatus === "PAID" ? "success" : "warning"}>
                   {order.paymentStatus === "PAID" ? "Đã thanh toán" : "Chờ xác nhận"}
-                </span>
+                </Badge>
               </div>
 
               {order.note && (
@@ -217,34 +217,42 @@ export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSucc
               </span>
             </div>
 
-            <div className="flex justify-between text-base font-bold text-foreground border-t border-border pt-3">
+            <Separator />
+
+            <div className="flex justify-between text-base font-bold text-foreground pt-1">
               <span>Tổng thanh toán:</span>
               <span className="text-xl text-primary tabular-nums">
                 {formatVnd(order.total)}
               </span>
             </div>
           </div>
-        </div>
+        </CardContent>
 
         {/* Footer Actions */}
         <div className="bg-muted/40 p-5 md:p-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <Link
-            href={`/tra-cuu-don-hang?code=${order.code}&phone=${order.phone}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-border bg-card hover:bg-muted text-sm font-semibold text-foreground transition-colors shadow-2xs"
+          <Button
+            asChild
+            variant="outline"
+            className="w-full sm:w-auto gap-2 shadow-2xs"
           >
-            <Search className="w-4 h-4 text-primary" />
-            <span>Theo dõi đơn hàng</span>
-          </Link>
+            <Link href={`/tra-cuu-don-hang?code=${order.code}&phone=${order.phone}`}>
+              <Search className="w-4 h-4 text-primary" />
+              <span>Theo dõi đơn hàng</span>
+            </Link>
+          </Button>
 
-          <Link
-            href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover transition-colors shadow-xs"
+          <Button
+            asChild
+            className="w-full sm:w-auto gap-2 shadow-xs"
           >
-            <span>Tiếp tục mua hàng</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+            <Link href="/">
+              <span>Tiếp tục mua hàng</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
+

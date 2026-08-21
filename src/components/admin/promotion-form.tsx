@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   createPromotionAction,
@@ -297,18 +298,14 @@ export function PromotionForm({
               <div>
                 <Label className="text-sm font-medium text-slate-900">Trạng thái kích hoạt</Label>
                 <div className="flex items-center gap-3 mt-3">
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={isActive}
-                      onChange={(e) => setIsActive(e.target.checked)}
-                      className="sr-only peer"
-                    />
-                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600" />
-                  </label>
-                  <span className="text-sm font-medium text-slate-700">
+                  <Switch
+                    checked={isActive}
+                    onCheckedChange={setIsActive}
+                    id="promo-active"
+                  />
+                  <Label htmlFor="promo-active" className="text-sm font-medium text-slate-700 cursor-pointer">
                     {isActive ? "Đang bật (Active)" : "Tạm tắt (Inactive)"}
-                  </span>
+                  </Label>
                 </div>
               </div>
             </div>
