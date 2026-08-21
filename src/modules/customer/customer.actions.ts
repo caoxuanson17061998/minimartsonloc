@@ -3,6 +3,8 @@
 import { customerService } from "./customer.service";
 import { getCurrentActor } from "@/lib/actor";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   registerCustomerSchema,
   updateCustomerProfileSchema,
@@ -14,6 +16,21 @@ export async function registerCustomerAction(
   input: RegisterCustomerInput
 ): Promise<{ success: boolean; data?: { userId: string; name: string }; error?: string }> {
   try {
+    const headersList = await headers();
+    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+    const rateLimitRes = checkRateLimit(`register_${clientIp}`, {
+      limit: 5,
+      windowMs: 60_000,
+    });
+
+    if (!rateLimitRes.success) {
+      return {
+        success: false,
+        error: "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.",
+      };
+    }
+
     const validated = registerCustomerSchema.safeParse(input);
     if (!validated.success) {
       return {

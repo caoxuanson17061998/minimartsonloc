@@ -5,10 +5,10 @@ import { getPresignedUploadUrl } from "@/lib/r2";
 export async function POST(req: NextRequest) {
   try {
     const actor = await getCurrentActor();
-    if (!actor.isAuthenticated) {
+    if (!actor.isAuthenticated || (actor.role !== "OWNER" && actor.role !== "STAFF")) {
       return NextResponse.json(
-        { error: "Bạn cần đăng nhập để tải ảnh lên." },
-        { status: 401 }
+        { error: "Bạn không có quyền tải ảnh lên." },
+        { status: 403 }
       );
     }
 

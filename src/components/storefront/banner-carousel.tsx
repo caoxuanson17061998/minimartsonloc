@@ -20,7 +20,7 @@ export function BannerCarousel({ banners = [] }: BannerCarouselProps) {
     return () => clearInterval(timer);
   }, [banners.length]);
 
-  if (!banners || banners.length === 0) {
+  if (!banners || banners.length === 0 || !banners[currentIndex]) {
     return null;
   }
 

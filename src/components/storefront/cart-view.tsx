@@ -26,6 +26,7 @@ export function CartView() {
   const [validatedCart, setValidatedCart] = useState<ValidatedCart | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [syncWarnings, setSyncWarnings] = useState<string[]>([]);
+  const [itemToDelete, setItemToDelete] = useState<{ variantId: string; productName: string } | null>(null);
 
   // Validate cart against server whenever items in cart change
   const runValidation = useCallback(async () => {
@@ -59,6 +60,13 @@ export function CartView() {
       setIsLoading(false);
     }
   }, [items, updateQuantity]);
+
+  const handleConfirmDelete = () => {
+    if (itemToDelete) {
+      removeItem(itemToDelete.variantId);
+      setItemToDelete(null);
+    }
+  };
 
   useEffect(() => {
     runValidation();
@@ -252,10 +260,10 @@ export function CartView() {
                         )}
                       </div>
 
-                      {/* Delete button */}
+                      {/* Delete button with confirmation */}
                       <button
                         type="button"
-                        onClick={() => removeItem(item.variantId)}
+                        onClick={() => setItemToDelete({ variantId: item.variantId, productName: item.productName })}
                         className="w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive-surface transition-colors"
                         aria-label={`Xóa ${item.productName} khỏi giỏ`}
                       >
@@ -352,6 +360,34 @@ export function CartView() {
           </div>
         </div>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {itemToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-card border border-border rounded-2xl p-6 max-w-sm w-full shadow-xl space-y-4">
+            <h3 className="text-lg font-bold text-foreground">Xác nhận xóa sản phẩm</h3>
+            <p className="text-sm text-muted-foreground">
+              Bạn có chắc chắn muốn xóa sản phẩm <strong className="text-foreground">{itemToDelete.productName}</strong> khỏi giỏ hàng?
+            </p>
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setItemToDelete(null)}
+                className="px-4 py-2 rounded-xl text-sm font-semibold border border-border hover:bg-muted text-foreground transition-colors"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDelete}
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors shadow-xs"
+              >
+                Xác nhận xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

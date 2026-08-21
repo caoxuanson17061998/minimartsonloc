@@ -26,7 +26,7 @@ interface OrderTrackingViewProps {
 
 export function OrderTrackingView({
   initialOrder = null,
-  storePhone = "0912345678",
+  storePhone = "0915142012",
 }: OrderTrackingViewProps) {
   const [orderCode, setOrderCode] = useState(initialOrder?.code || "");
   const [phone, setPhone] = useState(initialOrder?.phone || "");

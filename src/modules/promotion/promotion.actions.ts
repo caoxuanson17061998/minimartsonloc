@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { getCurrentActor } from "@/lib/actor";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { promotionService } from "./promotion.service";
 import type {
   CreatePromotionInput,
@@ -136,6 +138,21 @@ export async function validateCouponAction(
   input: ValidateCouponInput
 ): Promise<ActionResponse<CouponValidationResult>> {
   try {
+    const headersList = await headers();
+    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+    const rateLimitRes = checkRateLimit(`coupon_${clientIp}`, {
+      limit: 20,
+      windowMs: 60_000,
+    });
+
+    if (!rateLimitRes.success) {
+      return {
+        success: false,
+        error: "Bạn đã thử quá nhiều lần. Vui lòng đợi 1 phút.",
+      };
+    }
+
     const result = await promotionService.validateCoupon(input);
     return { success: true, data: result };
   } catch (error: unknown) {

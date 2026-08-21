@@ -17,10 +17,7 @@ export async function getVietQrInfoAction(orderCode: string) {
 
     return {
       success: true,
-      data: {
-        ...qrData,
-        order,
-      },
+      data: qrData,
     };
   } catch (error) {
     console.error("getVietQrInfoAction error:", error);

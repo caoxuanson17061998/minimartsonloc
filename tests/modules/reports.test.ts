@@ -12,20 +12,20 @@ describe("AnalyticsService — Reports (Task 31)", () => {
   const ownerActor: CurrentActor = {
     userId: "user-1",
     email: "owner@sonloc.vn",
-    phone: "0912345678",
     name: "Chủ Cửa Hàng",
     role: "OWNER",
     status: "ACTIVE",
+    isLocked: false,
     isAuthenticated: true,
   };
 
   const staffActor: CurrentActor = {
     userId: "user-2",
     email: "staff@sonloc.vn",
-    phone: "0987654321",
     name: "Nhân Viên",
     role: "STAFF",
     status: "ACTIVE",
+    isLocked: false,
     isAuthenticated: true,
   };
 

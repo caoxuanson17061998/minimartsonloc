@@ -11,10 +11,10 @@ describe("BannerService — Banner Management (Task 32)", () => {
   const ownerActor: CurrentActor = {
     userId: "user-1",
     email: "owner@sonloc.vn",
-    phone: "0912345678",
     name: "Chủ Cửa Hàng",
     role: "OWNER",
     status: "ACTIVE",
+    isLocked: false,
     isAuthenticated: true,
   };
 

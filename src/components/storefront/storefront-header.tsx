@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search, ShoppingBag, Phone, ShieldCheck, Clock } from "lucide-react";
+import { Menu, Search, ShoppingBag, Phone, ShieldCheck, Clock, Mail } from "lucide-react";
 import { useCart } from "./cart-context";
 import { SearchAutocomplete } from "./search-autocomplete";
 import { MobileNavDrawer } from "./mobile-nav-drawer";
@@ -20,8 +20,9 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
   const { totalCount } = useCart();
   const pathname = usePathname();
 
-  const storePhone = settings?.phone || "0912345678";
+  const storePhone = settings?.phone || "0915142012";
   const storeName = settings?.storeName || "Minimart Sonloc";
+  const storeEmail = "giadunglocyen@gmail.com";
 
   return (
     <>
@@ -29,10 +30,14 @@ export function StorefrontHeader({ categories = [], settings }: StorefrontHeader
       <div className="hidden lg:block bg-primary text-primary-foreground text-xs py-1.5 px-4 border-b border-primary-hover">
         <div className="max-w-[1280px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5">
+            <a href={`tel:${storePhone}`} className="flex items-center gap-1.5 hover:underline">
               <Phone className="w-3 h-3" />
               <span>Hotline tư vấn: <strong className="font-semibold">{storePhone}</strong></span>
-            </span>
+            </a>
+            <a href={`mailto:${storeEmail}`} className="flex items-center gap-1.5 opacity-90 hover:opacity-100 hover:underline">
+              <Mail className="w-3 h-3" />
+              <span>{storeEmail}</span>
+            </a>
             <span className="flex items-center gap-1.5 opacity-90">
               <Clock className="w-3 h-3" />
               <span>Giờ mở cửa: {settings?.openingHours || "8:00 - 21:30"}</span>

@@ -332,12 +332,15 @@ export class OrderService {
   /**
    * Lấy chi tiết đơn hàng cho Admin (Task 26)
    */
-  async getOrderDetail(actor: CurrentActor, orderId: string): Promise<OrderWithDetails> {
+  async getOrderDetail(actor: CurrentActor, orderIdOrCode: string): Promise<OrderWithDetails> {
     if (!actor.isAuthenticated || !hasPermission(actor.role, CAPABILITIES.QUAN_TRI_CHUNG)) {
       throw new ForbiddenError("Bạn không có quyền xem chi tiết đơn hàng.");
     }
 
-    const order = await this.repo.findById(orderId);
+    let order = await this.repo.findById(orderIdOrCode);
+    if (!order) {
+      order = await this.repo.findByCode(orderIdOrCode);
+    }
     if (!order) {
       throw new NotFoundError("Không tìm thấy đơn hàng.");
     }

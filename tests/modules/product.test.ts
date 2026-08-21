@@ -98,6 +98,7 @@ describe("ProductService", () => {
       const result = await service.createProduct(staffActor, {
         name: "Ấm siêu tốc Lock&Lock 1.7L",
         categoryId: "cat-1",
+        isVisible: true,
         price: 350000,
         salePrice: 299000,
         stockQty: 20,
@@ -132,6 +133,7 @@ describe("ProductService", () => {
       const result = await service.createProduct(staffActor, {
         name: "Nồi chiên không dầu Lock&Lock",
         categoryId: "cat-1",
+        isVisible: true,
         hasVariants: true,
         variantAttributeName: "Dung tích",
         variants: [
@@ -164,6 +166,7 @@ describe("ProductService", () => {
         service.createProduct(staffActor, {
           name: "Sản phẩm lỗi giá",
           categoryId: "cat-1",
+          isVisible: true,
           price: 100000,
           salePrice: 150000, // Error: salePrice > price
           stockQty: 10,
@@ -178,6 +181,7 @@ describe("ProductService", () => {
         service.createProduct(staffActor, {
           name: "Sản phẩm test",
           categoryId: "cat-not-found",
+          isVisible: true,
           price: 100000,
           stockQty: 10,
           hasVariants: false,

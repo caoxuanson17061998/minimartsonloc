@@ -31,10 +31,18 @@ export function PdpInteractive({ product }: PdpInteractiveProps) {
   const isDiscounted = currentVariant?.isDiscounted ?? product.isDiscounted;
   const discountPercentage = currentVariant?.discountPercentage ?? product.discountPercentage;
   const appliedPromotionName = currentVariant?.appliedPromotionName ?? product.appliedPromotionName;
-  const stockQty = currentVariant?.stockQty ?? 0;
-  const isOutOfStock = stockQty <= 0;
-  const stockStatus = currentVariant?.stockStatus ?? product.stockStatus;
-  const stockLabel = currentVariant?.stockLabel ?? product.stockLabel;
+  const stockQty = currentVariant ? currentVariant.stockQty : (product.totalStock ?? 0);
+  const isOutOfStock =
+    stockQty <= 0 ||
+    product.totalStock <= 0 ||
+    currentVariant?.stockStatus === "OUT_OF_STOCK" ||
+    product.stockStatus === "OUT_OF_STOCK";
+  const stockStatus = isOutOfStock
+    ? "OUT_OF_STOCK"
+    : (currentVariant?.stockStatus ?? product.stockStatus);
+  const stockLabel = isOutOfStock
+    ? "Hết hàng"
+    : (currentVariant?.stockLabel ?? product.stockLabel);
 
   const handleAddToCart = () => {
     if (isOutOfStock || !currentVariant) return;

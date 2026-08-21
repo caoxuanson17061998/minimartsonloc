@@ -1,16 +1,31 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Flame, Sparkles, TrendingUp } from "lucide-react";
-import { productService } from "@/modules/catalog/product.service";
+import { productService, type StorefrontProductItem } from "@/modules/catalog/product.service";
 import { BannerCarousel } from "@/components/storefront/banner-carousel";
 import { CategoryGrid } from "@/components/storefront/category-grid";
 import { ProductCard } from "@/components/storefront/product-card";
+import type { Banner, Category } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const { banners, categories, featuredProducts, bestSellers, newArrivals } =
-    await productService.getHomepageSections();
+  let banners: Banner[] = [];
+  let categories: Category[] = [];
+  let featuredProducts: StorefrontProductItem[] = [];
+  let bestSellers: StorefrontProductItem[] = [];
+  let newArrivals: StorefrontProductItem[] = [];
+
+  try {
+    const data = await productService.getHomepageSections();
+    banners = data.banners || [];
+    categories = data.categories || [];
+    featuredProducts = data.featuredProducts || [];
+    bestSellers = data.bestSellers || [];
+    newArrivals = data.newArrivals || [];
+  } catch (err) {
+    console.error("Error loading homepage sections:", err);
+  }
 
   return (
     <div className="space-y-12">

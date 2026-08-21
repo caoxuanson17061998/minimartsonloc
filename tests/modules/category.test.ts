@@ -67,8 +67,8 @@ describe("CategoryService", () => {
         updatedAt: new Date(),
       })),
       update: vi.fn().mockImplementation(async (id, data) => ({
-        id,
         ...mockCategories[0],
+        id,
         ...data,
       })),
       toggleVisibility: vi.fn().mockImplementation(async (id, isVisible) => ({

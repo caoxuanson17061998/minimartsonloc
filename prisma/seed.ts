@@ -73,8 +73,8 @@ async function main() {
     create: {
       id: 1,
       storeName: "Minimart Sonloc",
-      phone: "0912345678",
-      address: "123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh",
+      phone: "0915142012",
+      address: "371 Lý Nhân Tông, Hạc Thành, Thanh Hóa",
       openingHours: "8:00 - 21:30 hàng ngày",
       shippingFee: 30000,
       freeShippingThreshold: 500000,
@@ -90,7 +90,7 @@ async function main() {
   // 3. Categories (8 Household Categories)
   console.log("📁 Creating 8 standard household categories...");
   const categoriesData = [
-    { name: "Nồi, xoong, chảo", slug: "noi-xoong-chao", sortOrder: 1, imageUrl: "https://images.unsplash.com/photo-1584990347449-3970b891a27e?w=500&auto=format&fit=crop" },
+    { name: "Nồi, xoong, chảo", slug: "noi-xoong-chao", sortOrder: 1, imageUrl: "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=800&auto=format&fit=crop" },
     { name: "Đồ dùng nhà bếp", slug: "do-dung-nha-bep", sortOrder: 2, imageUrl: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop" },
     { name: "Hộp đựng thực phẩm", slug: "hop-dung-thuc-pham", sortOrder: 3, imageUrl: "https://images.unsplash.com/photo-1590736969955-71cc94801759?w=500&auto=format&fit=crop" },
     { name: "Đồ gia dụng phòng khách", slug: "do-gia-dung-phong-khach", sortOrder: 4, imageUrl: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500&auto=format&fit=crop" },
@@ -132,7 +132,7 @@ async function main() {
       totalStock: 15,
       images: {
         create: [
-          { url: "https://images.unsplash.com/photo-1584990347449-3970b891a27e?w=800&auto=format&fit=crop", sortOrder: 0 },
+          { url: "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=800&auto=format&fit=crop", sortOrder: 0 },
         ],
       },
       variants: {
@@ -230,7 +230,9 @@ async function main() {
   const p4Name = "Cây lau nhà tự vắt thông minh 360 độ";
   const p4 = await prisma.product.upsert({
     where: { slug: "cay-lau-nha-tu-vat-thong-minh-360-do" },
-    update: {},
+    update: {
+      totalStock: 0,
+    },
     create: {
       name: p4Name,
       nameNormalized: removeDiacritics(p4Name),
@@ -258,6 +260,20 @@ async function main() {
           },
         ],
       },
+    },
+  });
+  await prisma.productVariant.updateMany({
+    where: { productId: p4.id },
+    data: { stockQty: 0 },
+  });
+
+  // Ensure Product 1 has the valid image
+  await prisma.productImage.deleteMany({ where: { productId: p1.id } });
+  await prisma.productImage.create({
+    data: {
+      productId: p1.id,
+      url: "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=800&auto=format&fit=crop",
+      sortOrder: 0,
     },
   });
 

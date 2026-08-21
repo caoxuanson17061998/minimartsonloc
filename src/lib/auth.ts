@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 
 import { normalizePhone } from "@/shared/phone";
+import { checkRateLimit } from "./rate-limit";
 
 const loginSchema = z.object({
   email: z.string().optional(),
@@ -37,6 +38,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
+        // Rate limit: 10 attempts per 15 minutes per identifier
+        const rateLimitRes = checkRateLimit(`login_${lookup.toLowerCase()}`, {
+          limit: 10,
+          windowMs: 15 * 60_000,
+        });
+        if (!rateLimitRes.success) {
+          return null;
+        }
+
         let user = null;
 
         if (lookup.includes("@")) {
@@ -58,6 +68,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         if (!user || !user.passwordHash) {
+          return null;
+        }
+
+        if (user.status === "LOCKED") {
           return null;
         }
 

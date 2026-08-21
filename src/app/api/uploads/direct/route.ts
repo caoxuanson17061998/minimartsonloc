@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentActor } from "@/lib/actor";
-import { saveLocalUpload } from "@/lib/r2";
+import { uploadToStorage, validateImageUpload } from "@/lib/r2";
+import { basename } from "path";
+import { randomUUID } from "crypto";
 
 export async function POST(req: NextRequest) {
   try {
     const actor = await getCurrentActor();
-    if (!actor.isAuthenticated) {
+    if (!actor.isAuthenticated || (actor.role !== "OWNER" && actor.role !== "STAFF")) {
       return NextResponse.json(
-        { error: "Bạn cần đăng nhập để tải ảnh lên." },
-        { status: 401 }
+        { error: "Bạn không có quyền tải ảnh lên." },
+        { status: 403 }
       );
     }
-
-    const { searchParams } = new URL(req.url);
-    const key = searchParams.get("key") || `products/${Date.now()}.jpg`;
 
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
@@ -25,9 +24,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const contentType = file.type || "image/jpeg";
+    validateImageUpload(contentType, file.size);
+
+    const { searchParams } = new URL(req.url);
+    const rawKey = searchParams.get("key");
+    let key = `products/${Date.now()}-${randomUUID()}.jpg`;
+    if (rawKey) {
+      const cleanBase = basename(rawKey.replace(/^products[\\/]/, "")).replace(/[^a-zA-Z0-9._-]/g, "_");
+      if (cleanBase && !cleanBase.startsWith("..")) {
+        key = `products/${cleanBase}`;
+      }
+    }
+
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    const publicUrl = await saveLocalUpload(key, buffer);
+    const publicUrl = await uploadToStorage(key, buffer, contentType);
 
     return NextResponse.json({ success: true, publicUrl });
   } catch (error: unknown) {

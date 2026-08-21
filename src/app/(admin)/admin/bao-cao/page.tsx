@@ -14,7 +14,6 @@ import {
   Package,
   ArrowUpRight,
   ArrowDownRight,
-  ChevronRight,
   Banknote,
   QrCode,
   CheckCircle2,
@@ -66,11 +65,6 @@ export default async function AdminReportsPage({ searchParams }: PageProps) {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-            <Link href="/admin" className="hover:underline">Admin</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-foreground font-medium">Báo cáo kinh doanh</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Báo cáo Kinh doanh
           </h1>

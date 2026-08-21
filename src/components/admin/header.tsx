@@ -17,7 +17,7 @@ export function AdminHeader({
   onOpenMobileMenu,
   userName = "Quản trị viên",
   userRole = "STAFF",
-  storePhone = "0912.345.678",
+  storePhone = "0915.142.012",
 }: AdminHeaderProps) {
   const pathname = usePathname();
 
@@ -35,6 +35,7 @@ export function AdminHeader({
         "ton-kho": "Tồn kho",
         "khach-hang": "Khách hàng",
         "khuyen-mai": "Khuyến mãi",
+        "banner": "Banner",
         "bao-cao": "Báo cáo",
         "cai-dat": "Cài đặt",
         "tao-moi": "Thêm mới",

@@ -15,59 +15,80 @@ interface ProductCardProps {
 export function ProductCard({ product, className = "" }: ProductCardProps) {
   const { addItem } = useCart();
 
-  const isOutOfStock = product.stockStatus === "OUT_OF_STOCK" || product.totalStock === 0;
-  const isLowStock = product.stockStatus === "LOW_STOCK";
+  const variants = product?.variants || [];
+  const variantStockSum = variants.length > 0
+    ? variants.reduce((acc, v) => acc + (v.stockQty ?? 0), 0)
+    : (product?.totalStock ?? 0);
+  const isOutOfStock =
+    product?.stockStatus === "OUT_OF_STOCK" ||
+    (product?.totalStock ?? 0) <= 0 ||
+    variantStockSum <= 0;
+  const isLowStock = !isOutOfStock && product?.stockStatus === "LOW_STOCK";
 
   // Check if product has real variant options
   const hasMultipleVariants =
-    Boolean(product.variantAttributeName) &&
-    product.variants.some((v) => !v.isDefault && v.optionValue);
+    Boolean(product?.variantAttributeName) &&
+    variants.some((v) => !v.isDefault && v.optionValue);
 
-  const defaultVariant = product.variants.find((v) => v.isDefault) || product.variants[0];
+  const defaultVariant = variants.find((v) => v.isDefault) || variants[0];
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isOutOfStock || !defaultVariant) return;
+    if (isOutOfStock || !defaultVariant || !product) return;
     addItem(defaultVariant.id, product.id, 1);
   };
 
   return (
     <div
       className={`group relative flex flex-col bg-card rounded-xl border border-border overflow-hidden transition-all duration-200 hover:shadow-md hover:border-primary/30 ${
-        isOutOfStock ? "opacity-75" : ""
+        isOutOfStock ? "opacity-80" : ""
       } ${className}`}
     >
       {/* 1:1 Aspect Ratio Image Container */}
-      <Link href={`/san-pham/${product.slug}`} className="block relative w-full aspect-square bg-white overflow-hidden p-3">
+      <Link
+        href={`/san-pham/${product.slug}`}
+        className="relative w-full aspect-square bg-muted/15 overflow-hidden p-3 shrink-0 flex items-center justify-center"
+      >
         {product.primaryImage ? (
           <img
             src={product.primaryImage}
             alt={product.name}
             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            onError={(e) => {
+              (e.currentTarget as HTMLElement).style.display = "none";
+              const nextEl = e.currentTarget.parentElement?.querySelector(".img-fallback");
+              if (nextEl) {
+                (nextEl as HTMLElement).style.display = "flex";
+              }
+            }}
           />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-muted/40 text-placeholder rounded-lg">
-            <ImageOff className="w-8 h-8 mb-1" />
-            <span className="text-[11px]">Chưa có ảnh</span>
-          </div>
-        )}
+        ) : null}
+
+        <div
+          className={`img-fallback w-full h-full flex-col items-center justify-center bg-muted/40 text-placeholder rounded-lg ${
+            product.primaryImage ? "hidden" : "flex"
+          }`}
+        >
+          <ImageOff className="w-8 h-8 mb-1 text-muted-foreground/50" />
+          <span className="text-[11px] text-muted-foreground/70">Chưa có ảnh</span>
+        </div>
 
         {/* Discount Badge */}
         {product.isDiscounted && product.discountPercentage > 0 && (
-          <span className="absolute top-2.5 left-2.5 bg-accent text-accent-foreground font-bold text-xs px-2 py-0.5 rounded-md shadow-xs z-10">
+          <span className="absolute top-2 left-2 bg-accent text-accent-foreground font-bold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
             {formatDiscountPercent(product.discountPercentage)}
           </span>
         )}
 
         {/* Stock Badges (Only shown for Low Stock or Out of Stock) */}
         {isOutOfStock ? (
-          <span className="absolute bottom-2.5 left-2.5 right-2.5 bg-destructive-surface text-destructive border border-destructive/20 font-semibold text-[11px] px-2 py-1 rounded-md text-center shadow-xs">
+          <span className="absolute bottom-2 left-2 right-2 bg-destructive text-white font-bold text-xs py-1 rounded-md text-center shadow-md z-20 pointer-events-none">
             Hết hàng
           </span>
         ) : isLowStock ? (
-          <span className="absolute bottom-2.5 left-2.5 bg-warning-surface text-warning border border-warning/20 font-semibold text-[11px] px-2 py-0.5 rounded-md shadow-xs">
+          <span className="absolute bottom-2 left-2 bg-warning-surface text-warning border border-warning/30 font-semibold text-[11px] px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none">
             {product.stockLabel}
           </span>
         ) : null}

@@ -14,6 +14,7 @@ import {
   type TrackOrderInput,
   type GuestCancelOrderInput,
 } from "./schema";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { promotionRepository } from "@/modules/promotion/promotion.repository";
 import { validateCoupon } from "@/modules/promotion/pricing.engine";
 import type { OrderWithDetails } from "./types";
@@ -146,6 +147,22 @@ export async function validateCouponAction(
   message?: string;
 }> {
   try {
+    const headersList = await headers();
+    const clientIp = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+    const rateLimitRes = checkRateLimit(`coupon_${clientIp}`, {
+      limit: 20,
+      windowMs: 60_000,
+    });
+
+    if (!rateLimitRes.success) {
+      return {
+        isValid: false,
+        discountAmount: 0,
+        message: "Bạn đã thử quá nhiều lần. Vui lòng đợi 1 phút.",
+      };
+    }
+
     const code = couponCode.trim().toUpperCase();
     if (!code) {
       return { isValid: false, discountAmount: 0, message: "Vui lòng nhập mã giảm giá." };

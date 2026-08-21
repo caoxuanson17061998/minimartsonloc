@@ -43,11 +43,11 @@ export default function NotFound() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="tel:0912345678"
+              href="tel:0915142012"
               className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground font-medium"
             >
               <Phone className="w-3.5 h-3.5 text-primary" />
-              <span>0912.345.678</span>
+              <span>0915.142.012</span>
             </Link>
             <Button asChild size="sm" variant="outline" className="rounded-lg text-xs">
               <Link href="/">

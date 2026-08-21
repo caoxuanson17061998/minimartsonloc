@@ -23,7 +23,7 @@ interface OrderSuccessViewProps {
   storePhone?: string;
 }
 
-export function OrderSuccessView({ order, storePhone = "0912345678" }: OrderSuccessViewProps) {
+export function OrderSuccessView({ order, storePhone = "0915142012" }: OrderSuccessViewProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyCode = () => {

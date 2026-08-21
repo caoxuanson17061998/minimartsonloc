@@ -6,6 +6,7 @@ import type { NextAuthConfig } from "next-auth";
  * This config is consumed by middleware running on Edge runtime.
  */
 export const authConfig: NextAuthConfig = {
+  trustHost: true,
   pages: {
     signIn: "/login",
   },
@@ -29,6 +30,7 @@ export const authConfig: NextAuthConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
       const role = auth?.user?.role;
+      const status = auth?.user?.status;
       const isAdminRoute = nextUrl.pathname.startsWith("/admin");
       const isLoginRoute = nextUrl.pathname === "/login";
       const isCustomerAuthRoute =
@@ -36,6 +38,11 @@ export const authConfig: NextAuthConfig = {
         nextUrl.pathname === "/tai-khoan/dang-ky";
       const isCustomerAccountRoute =
         nextUrl.pathname.startsWith("/tai-khoan") && !isCustomerAuthRoute;
+
+      // If user is locked, redirect to account locked page
+      if (isLoggedIn && status === "LOCKED" && nextUrl.pathname !== "/account-locked") {
+        return Response.redirect(new URL("/account-locked", nextUrl));
+      }
 
       // If user is logged in and visits admin login page
       if (isLoginRoute && isLoggedIn) {

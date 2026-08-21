@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { X, Store, Layers, Search, Phone, Clock, MapPin, ShieldCheck, User } from "lucide-react";
+import { X, Store, Layers, Search, Phone, Clock, MapPin, ShieldCheck, User, Mail } from "lucide-react";
 import type { Category } from "@prisma/client";
 
 interface MobileNavDrawerProps {
@@ -12,15 +12,17 @@ interface MobileNavDrawerProps {
   storePhone?: string;
   storeAddress?: string;
   storeHours?: string;
+  storeEmail?: string;
 }
 
 export function MobileNavDrawer({
   isOpen,
   onClose,
   categories = [],
-  storePhone = "0912345678",
-  storeAddress = "123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh",
+  storePhone = "0915142012",
+  storeAddress = "371 Lý Nhân Tông, Hạc Thành, Thanh Hóa",
   storeHours = "8:00 - 21:30",
+  storeEmail = "giadunglocyen@gmail.com",
 }: MobileNavDrawerProps) {
   // Lock body scroll when drawer is open
   useEffect(() => {
@@ -144,12 +146,19 @@ export function MobileNavDrawer({
                 <span>Hotline: {storePhone}</span>
               </a>
               <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                <span>Giờ mở cửa: {storeHours}</span>
-              </div>
-              <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                 <span>{storeAddress}</span>
+              </div>
+              <a
+                href={`mailto:${storeEmail}`}
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary"
+              >
+                <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                <span>{storeEmail}</span>
+              </a>
+              <div className="flex items-start gap-2">
+                <Clock className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                <span>Giờ mở cửa: {storeHours}</span>
               </div>
             </div>
           </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "./cart-context";
@@ -33,7 +32,6 @@ interface CheckoutFormProps {
 }
 
 export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
-  const router = useRouter();
   const { items, clearCart, totalCount } = useCart();
 
   // Form State
@@ -62,6 +60,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
 
   // Submit State
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isOrderCompleted, setIsOrderCompleted] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   // Initialize Idempotency Key
@@ -184,14 +183,14 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
       const result = await createOrderAction(orderPayload);
 
       if (result.success && result.data) {
+        setIsOrderCompleted(true);
         // Clear client cart after order is safely created
         clearCart();
 
-        if (paymentMethod === "SEPAY") {
-          router.push(`/thanh-toan/cho-thanh-toan?code=${result.data.code}`);
-        } else {
-          router.push(`/thanh-toan/thanh-cong?code=${result.data.code}`);
-        }
+        const targetUrl = paymentMethod === "SEPAY"
+          ? `/thanh-toan/cho-thanh-toan?code=${result.data.code}`
+          : `/thanh-toan/thanh-cong?code=${result.data.code}`;
+        window.location.assign(targetUrl);
       } else {
         setFormError(result.error || "Không thể tạo đơn hàng. Vui lòng thử lại.");
         // Reset idempotency key on failure so next attempt won't be blocked
@@ -205,7 +204,17 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
     }
   };
 
-  if (items.length === 0 && !isCartValidating) {
+  if (isOrderCompleted) {
+    return (
+      <div className="bg-card rounded-2xl border border-border p-12 text-center max-w-lg mx-auto shadow-xs space-y-4">
+        <Loader2 className="w-10 h-10 animate-spin text-primary mx-auto" />
+        <h2 className="text-xl font-bold text-foreground">Đang hoàn tất đơn hàng...</h2>
+        <p className="text-sm text-muted-foreground">Vui lòng chờ chuyển hướng đến trang xác nhận.</p>
+      </div>
+    );
+  }
+
+  if (items.length === 0 && !isCartValidating && !isSubmitting) {
     return (
       <div className="bg-card rounded-2xl border border-border p-8 md:p-12 text-center max-w-lg mx-auto shadow-xs">
         <h2 className="text-xl font-bold text-foreground mb-2">Giỏ hàng của bạn đang trống</h2>
@@ -262,6 +271,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 </label>
                 <input
                   id="recipientName"
+                  name="recipientName"
                   type="text"
                   required
                   placeholder="Ví dụ: Nguyễn Văn A"
@@ -281,6 +291,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 </label>
                 <input
                   id="phone"
+                  name="phone"
                   type="tel"
                   required
                   placeholder="Ví dụ: 0912345678"
@@ -303,6 +314,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 </label>
                 <textarea
                   id="address"
+                  name="address"
                   required
                   rows={3}
                   placeholder="Số nhà, tên ngõ/đường, phường/xã, quận/huyện, tỉnh/thành phố"
@@ -322,6 +334,7 @@ export function CheckoutForm({ settings, initialCustomer }: CheckoutFormProps) {
                 </label>
                 <input
                   id="note"
+                  name="note"
                   type="text"
                   placeholder="Ví dụ: Giao hàng giờ hành chính, gọi trước khi giao"
                   value={note}

@@ -5,6 +5,9 @@
 
 # Testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
 
 # Next.js
 /.next/
@@ -32,3 +35,6 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Sentry Config File
+.env.sentry-build-plugin

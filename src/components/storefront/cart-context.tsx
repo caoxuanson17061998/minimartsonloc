@@ -47,22 +47,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (isInitialized) {
       try {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-        // Dispatch storage event for other components/tabs
-        window.dispatchEvent(new Event("cart_updated"));
       } catch (e) {
         console.error("Failed to save cart to localStorage", e);
       }
     }
   }, [items, isInitialized]);
 
-  // Listen to external storage updates
+  // Listen to external storage updates (e.g. from other tabs or e2e test helpers)
   useEffect(() => {
     const handleCartUpdated = () => {
       try {
         const stored = localStorage.getItem(CART_STORAGE_KEY);
-        if (stored) {
-          setItems(JSON.parse(stored));
-        }
+        const parsed: CartItem[] = stored ? JSON.parse(stored) : [];
+        setItems((current) => {
+          if (JSON.stringify(current) === JSON.stringify(parsed)) {
+            return current;
+          }
+          return parsed;
+        });
       } catch (e) {
         console.error("Failed to sync cart", e);
       }

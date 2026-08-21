@@ -11,9 +11,22 @@ interface ErrorProps {
 }
 
 export default function StorefrontError({ error, reset }: ErrorProps) {
+  const isChunkLoadError =
+    error.name === "ChunkLoadError" ||
+    error.message?.includes("Loading chunk") ||
+    error.message?.includes("ChunkLoadError");
+
   useEffect(() => {
     console.error("Storefront Error Boundary caught:", error);
   }, [error]);
+
+  const handleRetry = () => {
+    if (isChunkLoadError) {
+      window.location.reload();
+    } else {
+      reset();
+    }
+  };
 
   return (
     <div className="flex items-center justify-center py-20 px-4">
@@ -24,20 +37,22 @@ export default function StorefrontError({ error, reset }: ErrorProps) {
 
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-foreground">
-            Không thể tải nội dung
+            {isChunkLoadError ? "Phiên bản trang web đã cập nhật" : "Không thể tải nội dung"}
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Đã có lỗi xảy ra khi tải dữ liệu sản phẩm. Vui lòng bấm thử lại hoặc quay về trang chủ.
+            {isChunkLoadError
+              ? "Ứng dụng vừa có bản cập nhật mới. Vui lòng bấm tải lại trang để tiếp tục."
+              : "Đã có lỗi xảy ra khi tải dữ liệu sản phẩm. Vui lòng bấm thử lại hoặc quay về trang chủ."}
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <Button
-            onClick={() => reset()}
+            onClick={handleRetry}
             className="w-full sm:w-auto bg-primary text-white hover:bg-primary-hover"
           >
             <RefreshCw className="w-4 h-4 mr-2" />
-            Thử lại
+            {isChunkLoadError ? "Tải lại trang" : "Thử lại"}
           </Button>
           <Button asChild variant="outline" className="w-full sm:w-auto">
             <Link href="/">

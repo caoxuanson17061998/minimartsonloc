@@ -35,7 +35,7 @@ export default async function OrderTrackingPage({ searchParams }: OrderTrackingP
     <div className="bg-background min-h-screen">
       <OrderTrackingView
         initialOrder={initialOrder}
-        storePhone={settings?.phone || "0912345678"}
+        storePhone={settings?.phone || "0915142012"}
       />
     </div>
   );

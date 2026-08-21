@@ -1,9 +1,17 @@
+import { timingSafeEqual } from "crypto";
 import { paymentRepository, PaymentRepository } from "./payment.repository";
 import { orderRepository, OrderRepository } from "@/modules/order/order.repository";
 import { runInTransaction, PrismaTransactionClient } from "@/lib/transaction";
 import { BusinessRuleError, NotFoundError, UnauthorizedError } from "@/shared/errors";
 import { sepayWebhookSchema } from "./schema";
 import type { CreatePaymentQrResult } from "./types";
+
+function safeTimingCompare(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
 
 export class PaymentService {
   constructor(
@@ -47,17 +55,20 @@ export class PaymentService {
     payload: unknown,
     authHeader?: string | null
   ): Promise<{ success: boolean; message: string }> {
-    // 1. Kiểm tra API Key nếu có cấu hình SEPAY_API_KEY
-    const expectedApiKey = process.env.SEPAY_API_KEY;
-    if (expectedApiKey) {
-      const isHeaderValid =
-        authHeader === `Apikey ${expectedApiKey}` ||
-        authHeader === expectedApiKey ||
-        authHeader === `Bearer ${expectedApiKey}`;
+    // 1. Kiểm tra API Key (Fail-closed)
+    const expectedApiKey = process.env.SEPAY_API_KEY?.trim();
+    if (!expectedApiKey) {
+      throw new UnauthorizedError("Hệ thống thanh toán SePay chưa được cấu hình khóa bảo mật.");
+    }
 
-      if (!isHeaderValid) {
-        throw new UnauthorizedError("Khóa xác thực SePay API Key không hợp lệ.");
-      }
+    const cleanAuth = (authHeader || "").trim();
+    const isHeaderValid =
+      safeTimingCompare(cleanAuth, `Apikey ${expectedApiKey}`) ||
+      safeTimingCompare(cleanAuth, expectedApiKey) ||
+      safeTimingCompare(cleanAuth, `Bearer ${expectedApiKey}`);
+
+    if (!isHeaderValid) {
+      throw new UnauthorizedError("Khóa xác thực SePay API Key không hợp lệ.");
     }
 
     // 2. Validate payload schema

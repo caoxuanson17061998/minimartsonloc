@@ -42,6 +42,7 @@ describe("PaymentService & SePay Webhook (Task 24)", () => {
   };
 
   beforeEach(() => {
+    process.env.SEPAY_API_KEY = "test-sepay-key";
     paymentRepo = new PaymentRepository();
     orderRepo = new OrderRepository();
     service = new PaymentService(paymentRepo, orderRepo);
@@ -84,7 +85,7 @@ describe("PaymentService & SePay Webhook (Task 24)", () => {
         referenceCode: "REF-9999",
       };
 
-      const result = await service.processSepayWebhook(payload);
+      const result = await service.processSepayWebhook(payload, "Apikey test-sepay-key");
 
       expect(result.success).toBe(true);
       expect(updateStatusSpy).toHaveBeenCalledWith("ord-100", "PAID", expect.anything());
@@ -121,7 +122,7 @@ describe("PaymentService & SePay Webhook (Task 24)", () => {
         referenceCode: "REF-DUPLICATE",
       };
 
-      const result = await service.processSepayWebhook(payload);
+      const result = await service.processSepayWebhook(payload, "Apikey test-sepay-key");
 
       expect(result.success).toBe(true);
       expect(result.message).toContain("Idempotent");
@@ -140,7 +141,7 @@ describe("PaymentService & SePay Webhook (Task 24)", () => {
         referenceCode: "REF-UNDERPAID",
       };
 
-      const result = await service.processSepayWebhook(payload);
+      const result = await service.processSepayWebhook(payload, "Apikey test-sepay-key");
 
       expect(result.success).toBe(true);
       expect(updateStatusSpy).not.toHaveBeenCalled(); // Should NOT set to PAID
@@ -153,6 +154,20 @@ describe("PaymentService & SePay Webhook (Task 24)", () => {
         }),
         expect.anything()
       );
+    });
+
+    it("should fail closed if SEPAY_API_KEY is not configured", async () => {
+      delete process.env.SEPAY_API_KEY;
+
+      const payload = {
+        id: "tx-unauth",
+        content: "SL260820-001",
+        transferAmount: 1000000,
+      };
+
+      await expect(
+        service.processSepayWebhook(payload, "Apikey any-key")
+      ).rejects.toThrow(UnauthorizedError);
     });
 
     it("should reject unauthorized request when SEPAY_API_KEY is configured and header is wrong", async () => {

@@ -87,8 +87,8 @@ describe("PromotionService (Task 14)", () => {
         targets: [],
       })),
       updatePromotion: vi.fn().mockImplementation(async (id, data) => ({
-        id,
         ...mockPromotion,
+        id,
         ...data,
       })),
       deletePromotion: vi.fn().mockResolvedValue({ id: "promo-1" }),

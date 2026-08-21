@@ -1,8 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { productService } from "@/modules/catalog/product.service";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function GET(request: NextRequest) {
   try {
+    const clientIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rateLimitRes = checkRateLimit(`suggest_${clientIp}`, {
+      limit: 60,
+      windowMs: 60_000,
+    });
+
+    if (!rateLimitRes.success) {
+      return NextResponse.json(
+        { items: [], error: "Too many requests" },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") ?? "";
 

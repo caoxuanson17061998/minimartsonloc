@@ -38,7 +38,7 @@ export default async function EditPromotionPage({ params }: EditPromotionPagePro
     }));
 
     return (
-      <div className="p-4 md:p-8 max-w-7xl mx-auto">
+      <div className="">
         <PromotionForm
           initialData={promotion}
           categories={simpleCategories}

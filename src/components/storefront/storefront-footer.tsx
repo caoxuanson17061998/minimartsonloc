@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, MapPin, Clock, ShieldCheck, Truck, RotateCcw, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, Clock, ShieldCheck, Truck, RotateCcw, CheckCircle2, Mail } from "lucide-react";
 import type { Category, StoreSettings } from "@prisma/client";
 
 interface StorefrontFooterProps {
@@ -10,9 +10,10 @@ interface StorefrontFooterProps {
 
 export function StorefrontFooter({ categories = [], settings }: StorefrontFooterProps) {
   const storeName = settings?.storeName || "Minimart Sonloc";
-  const phone = settings?.phone || "0912345678";
-  const address = settings?.address || "123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh";
+  const phone = settings?.phone || "0915142012";
+  const address = settings?.address || "371 Lý Nhân Tông, Hạc Thành, Thanh Hóa";
   const openingHours = settings?.openingHours || "8:00 - 21:30 hàng ngày";
+  const email = "giadunglocyen@gmail.com";
 
   return (
     <footer className="bg-card border-t border-border mt-16 text-foreground">
@@ -86,6 +87,13 @@ export function StorefrontFooter({ categories = [], settings }: StorefrontFooter
               <MapPin className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
               <span>{address}</span>
             </div>
+            <a
+              href={`mailto:${email}`}
+              className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+              <span>{email}</span>
+            </a>
             <div className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
               <span>{openingHours}</span>

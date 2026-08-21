@@ -443,7 +443,7 @@ export class ProductRepository {
     };
     const whereOutOfStock: Prisma.ProductWhereInput = {
       ...baseWhere,
-      totalStock: 0,
+      totalStock: { lte: 0 },
     };
 
     const [inStockCount, outOfStockCount] = await Promise.all([

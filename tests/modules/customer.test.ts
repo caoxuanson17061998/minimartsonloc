@@ -122,6 +122,11 @@ describe("Customer Management & Account Linking (Tasks 28 & 29)", () => {
     const unauthActor: CurrentActor = {
       isAuthenticated: false,
       isLocked: false,
+      userId: null,
+      email: null,
+      name: null,
+      role: null,
+      status: null,
     };
 
     await expect(customerService.getCustomerList(unauthActor)).rejects.toThrow(

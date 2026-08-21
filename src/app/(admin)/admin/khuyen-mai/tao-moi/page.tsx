@@ -28,7 +28,7 @@ export default async function CreatePromotionPage() {
   }));
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto">
+    <div className="">
       <PromotionForm
         categories={simpleCategories}
         products={simpleProducts}

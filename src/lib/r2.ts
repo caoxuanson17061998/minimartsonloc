@@ -1,6 +1,7 @@
 import { writeFile, mkdir } from "fs/promises";
-import { join } from "path";
+import { basename, resolve } from "path";
 import { randomUUID } from "crypto";
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 
 export interface PresignUploadRequest {
   filename: string;
@@ -20,11 +21,32 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
 export function validateImageUpload(contentType: string, size: number) {
   if (!ALLOWED_MIME_TYPES.includes(contentType)) {
-    throw new Error("Định dạng ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP.");
+    throw new Error("Định dạng ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, WEBP, GIF.");
   }
   if (size > MAX_FILE_SIZE) {
     throw new Error("Dung lượng ảnh vượt quá giới hạn 5MB.");
   }
+}
+
+/**
+ * Khởi tạo Cloudflare R2 Client (tương thích AWS S3 SDK)
+ */
+export function getR2Client(): S3Client | null {
+  const accountId = process.env.R2_ACCOUNT_ID;
+  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
+  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
+
+  if (accountId && accessKeyId && secretAccessKey) {
+    return new S3Client({
+      region: "auto",
+      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+      },
+    });
+  }
+  return null;
 }
 
 /**
@@ -35,15 +57,21 @@ export async function getPresignedUploadUrl(
 ): Promise<PresignUploadResponse> {
   validateImageUpload(req.contentType, req.size);
 
-  const ext = req.filename.split(".").pop() || "jpg";
+  const rawExt = (req.filename.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const allowedExts = ["jpg", "jpeg", "png", "webp", "gif"];
+  const ext = allowedExts.includes(rawExt) ? rawExt : "jpg";
   const uniqueKey = `products/${Date.now()}-${randomUUID()}.${ext}`;
 
-  // If R2 credentials are configured in environment
   const r2Bucket = process.env.R2_BUCKET_NAME;
   const r2PublicDomain = process.env.R2_PUBLIC_DOMAIN;
+  const isR2Configured = Boolean(
+    r2Bucket &&
+    process.env.R2_ACCOUNT_ID &&
+    process.env.R2_ACCESS_KEY_ID &&
+    process.env.R2_SECRET_ACCESS_KEY
+  );
 
-  if (r2Bucket && process.env.R2_ACCESS_KEY_ID && process.env.R2_SECRET_ACCESS_KEY) {
-    // In production with R2, signed PUT URL would be generated using AWS S3 SDK
+  if (isR2Configured) {
     const publicUrl = r2PublicDomain
       ? `${r2PublicDomain.replace(/\/$/, "")}/${uniqueKey}`
       : `https://${r2Bucket}.r2.dev/${uniqueKey}`;
@@ -64,14 +92,57 @@ export async function getPresignedUploadUrl(
 }
 
 /**
+ * Lưu file lên Cloudflare R2 nếu có cấu hình, hoặc fallback thư mục public/uploads
+ */
+export async function uploadToStorage(
+  key: string,
+  buffer: Buffer,
+  contentType = "image/jpeg"
+): Promise<string> {
+  const s3 = getR2Client();
+  const bucket = process.env.R2_BUCKET_NAME;
+
+  // Sanitize key before writing
+  const safeFilename = basename(key.replace(/^products[\\/]/, "")).replace(/[^a-zA-Z0-9._-]/g, "_");
+  const safeKey = `products/${safeFilename}`;
+
+  if (s3 && bucket) {
+    await s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: safeKey,
+        Body: buffer,
+        ContentType: contentType,
+      })
+    );
+
+    const r2PublicDomain = process.env.R2_PUBLIC_DOMAIN;
+    return r2PublicDomain
+      ? `${r2PublicDomain.replace(/\/$/, "")}/${safeKey}`
+      : `https://${bucket}.r2.dev/${safeKey}`;
+  }
+
+  return saveLocalUpload(safeKey, buffer);
+}
+
+/**
  * Lưu file trực tiếp vào thư mục public/uploads khi chạy local dev
  */
 export async function saveLocalUpload(key: string, buffer: Buffer): Promise<string> {
-  const uploadDir = join(process.cwd(), "public", "uploads", "products");
+  const uploadDir = resolve(process.cwd(), "public", "uploads", "products");
   await mkdir(uploadDir, { recursive: true });
 
-  const filename = key.replace(/^products\//, "");
-  const filePath = join(uploadDir, filename);
+  const rawFilename = basename(key.replace(/^products[\\/]/, ""));
+  const filename = rawFilename.replace(/[^a-zA-Z0-9._-]/g, "_");
+  if (!filename || filename === "." || filename.startsWith("..")) {
+    throw new Error("Tên file không hợp lệ.");
+  }
+
+  const filePath = resolve(uploadDir, filename);
+  if (!filePath.startsWith(uploadDir)) {
+    throw new Error("Đường dẫn file không an toàn.");
+  }
+
   await writeFile(filePath, buffer);
 
   return `/uploads/products/${filename}`;

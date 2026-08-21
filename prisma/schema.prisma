@@ -356,8 +356,8 @@ model StoreSettings {
   id                    Int      @id @default(1)
   storeName             String   @default("Minimart Sonloc")
   logoUrl               String?
-  phone                 String   @default("0912345678")
-  address               String   @default("123 Đường Gia Dụng, Phường 1, TP. Hồ Chí Minh")
+  phone                 String   @default("0915142012")
+  address               String   @default("371 Lý Nhân Tông, Hạc Thành, Thanh Hóa")
   openingHours          String   @default("8:00 - 21:30 hàng ngày")
   shippingFee           Int      @default(30000) // 30.000đ
   freeShippingThreshold Int      @default(500000) // 500.000đ
